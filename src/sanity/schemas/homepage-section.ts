@@ -5,7 +5,7 @@ export const homepageSection = defineType({
   title: "Homepage Section",
   type: "document",
   fields: [
-    defineField({ name: "title", type: "string", validation: "required" }),
+    defineField({ name: "title", type: "string", validation: (Rule) => Rule.required() }),
     defineField({
       name: "sectionType",
       type: "string",

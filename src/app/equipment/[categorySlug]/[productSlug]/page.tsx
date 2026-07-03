@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/json-ld";
+import { RecentlyViewedTracker } from "@/components/rental/recently-viewed-tracker";
 import { RentalFlowPanel } from "@/components/rental/rental-flow-panel";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -57,6 +58,7 @@ export default async function ProductPage({
 
   return (
     <>
+      <RecentlyViewedTracker product={product} />
       {product.status === "ACTIVE" && product.dailyRate > 0 ? <JsonLd data={productJsonLd(product)} /> : null}
       <JsonLd
         data={breadcrumbJsonLd([

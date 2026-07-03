@@ -5,9 +5,9 @@ export const guideArticle = defineType({
   title: "Guide Article",
   type: "document",
   fields: [
-    defineField({ name: "title", type: "string", validation: "required" }),
-    defineField({ name: "slug", type: "slug", options: { source: "title" }, validation: "required" }),
-    defineField({ name: "excerpt", type: "text", validation: "required" }),
+    defineField({ name: "title", type: "string", validation: (Rule) => Rule.required() }),
+    defineField({ name: "slug", type: "slug", options: { source: "title" }, validation: (Rule) => Rule.required() }),
+    defineField({ name: "excerpt", type: "text", validation: (Rule) => Rule.required() }),
     defineField({ name: "body", type: "array", of: [{ type: "block" }] }),
     defineField({ name: "primaryKeyword", type: "string" }),
     defineField({ name: "author", type: "string", initialValue: "ITShop Team" }),

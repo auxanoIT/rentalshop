@@ -1,37 +1,88 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 
 import { JsonLd } from "@/components/json-ld";
-import { ProductCard } from "@/components/rental/product-card";
+import { CategoryListing } from "@/components/rental/category-listing";
+import { RecentlyViewedProducts } from "@/components/rental/recently-viewed-products";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { getRentalCategoryBySlug, rentalCategoryCards } from "@/lib/rental-categories";
 import {
   getPublicCategory,
   getPublicCategoryParams
 } from "@/lib/server/modules/categories/category.service";
-import { getPublicProductsByCategory } from "@/lib/server/modules/products/product.service";
+import { getPublicProducts } from "@/lib/server/modules/products/product.service";
 
 export async function generateStaticParams() {
-  return getPublicCategoryParams();
+  const publicParams = await getPublicCategoryParams();
+  const categoryParams = rentalCategoryCards.map((category) => ({ categorySlug: category.slug }));
+  const seen = new Set<string>();
+
+  return [...publicParams, ...categoryParams].filter((item) => {
+    if (seen.has(item.categorySlug)) return false;
+    seen.add(item.categorySlug);
+    return true;
+  });
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ categorySlug: string }> }) {
   const { categorySlug } = await params;
+  const rentalCategory = getRentalCategoryBySlug(categorySlug);
   const category = await getPublicCategory(categorySlug);
-  if (!category) return {};
+  if (!category && !rentalCategory) return {};
 
   return buildMetadata({
-    title: category.seoTitle,
-    description: category.seoDescription,
-    path: `/equipment/${category.slug}`,
-    noIndex: category.status !== "ACTIVE"
+    title: rentalCategory?.seoTitle ?? category?.seoTitle ?? "Equipment Rental in Nigeria",
+    description:
+      rentalCategory?.seoDescription ??
+      category?.seoDescription ??
+      "Rent IT equipment in Nigeria with flexible terms and admin-reviewed fulfilment.",
+    path: `/equipment/${rentalCategory?.slug ?? category?.slug}`,
+    noIndex: category ? category.status !== "ACTIVE" : false
   });
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ categorySlug: string }> }) {
-  const { categorySlug } = await params;
-  const category = await getPublicCategory(categorySlug);
-  if (!category) notFound();
+function getRentalPlan(searchParams: Record<string, string | string[] | undefined>) {
+  const filter = typeof searchParams.filter === "string" ? searchParams.filter : "";
+  const directPlan = typeof searchParams.rentalPlan === "string" ? searchParams.rentalPlan : "";
+  const filterPlan = filter.match(/rentalPlan=(\d+)/)?.[1] ?? "";
 
-  const products = await getPublicProductsByCategory(category.slug);
+  return directPlan || filterPlan || "24";
+}
+
+export default async function CategoryPage({
+  params,
+  searchParams
+}: {
+  params: Promise<{ categorySlug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { categorySlug } = await params;
+  const resolvedSearchParams = await searchParams;
+  const rentalCategory = getRentalCategoryBySlug(categorySlug);
+  const category = await getPublicCategory(categorySlug);
+  if (!category && !rentalCategory) notFound();
+
+  const allProducts = await getPublicProducts();
+  const categoryProductSlugs = rentalCategory?.productCategorySlugs ?? [category?.slug ?? categorySlug];
+  const matchedProducts = allProducts.filter((product) => categoryProductSlugs.includes(product.categorySlug));
+  const products = rentalCategory && matchedProducts.length === 0 ? allProducts : matchedProducts;
+  const title = rentalCategory?.title ?? `${category?.name ?? "Equipment"} rental`;
+  const description = rentalCategory?.description ?? category?.description ?? "";
+  const routeSlug = rentalCategory?.slug ?? category?.slug ?? categorySlug;
+  const seoSections =
+    rentalCategory?.seoSections ??
+    [
+      {
+        title: `${category?.name ?? "Equipment"} rental for Nigerian teams`,
+        body:
+          "Rent verified IT equipment for trainings, temporary offices, CBT exams, events, field teams, and project work. The page uses admin-managed products so pricing, stock, images, and specifications can be updated without changing the customer experience."
+      },
+      {
+        title: "Flexible rental planning",
+        body:
+          "Choose products, compare specifications, review rental pricing, and continue into checkout or request review for quantities, delivery details, documents, and custom support requirements."
+      }
+    ];
 
   return (
     <>
@@ -39,27 +90,45 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         data={breadcrumbJsonLd([
           { name: "Home", href: "/" },
           { name: "Equipment", href: "/equipment" },
-          { name: category.name, href: `/equipment/${category.slug}` }
+          { name: rentalCategory?.name ?? category?.name ?? "Equipment", href: `/equipment/${routeSlug}` }
         ])}
       />
-      <main className="container-page py-12">
-        <div className="max-w-3xl">
-          <p className="text-sm font-semibold text-primary">Equipment category</p>
-          <h1 className="mt-2 text-4xl font-semibold">{category.name} rental</h1>
-          <p className="mt-4 text-muted-foreground">{category.description}</p>
-        </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {products.length ? (
-            products.map((product, index) => (
-              <ProductCard key={product.id} product={product} priority={index === 0} />
-            ))
-          ) : (
-            <div className="rounded-lg border bg-card p-5 text-sm text-muted-foreground md:col-span-3">
-              This category is available by request. Send the required specifications, quantity, and rental dates for admin review.
+      <main>
+        <section className="border-b bg-[#f7faf8]">
+          <div className="container-page py-10">
+            <div className="max-w-3xl">
+              <LinkBack />
+              <h1 className="mt-4 text-4xl font-semibold md:text-5xl">{title}</h1>
+              <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{description}</p>
             </div>
-          )}
-        </div>
+          </div>
+        </section>
+
+        <section className="container-page py-8">
+          <CategoryListing products={products} initialRentalPlan={getRentalPlan(resolvedSearchParams)} />
+        </section>
+
+        <section className="container-page py-12">
+          <div className="max-w-4xl space-y-8">
+            {seoSections.map((section) => (
+              <div key={section.title}>
+                <h2 className="text-2xl font-semibold">{section.title}</h2>
+                <p className="mt-3 leading-7 text-muted-foreground">{section.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <RecentlyViewedProducts />
       </main>
     </>
+  );
+}
+
+function LinkBack() {
+  return (
+    <Link href="/equipment" className="text-sm font-medium text-muted-foreground hover:text-primary">
+      All products
+    </Link>
   );
 }

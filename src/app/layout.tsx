@@ -2,9 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 import "./globals.css";
 
-import { Providers } from "@/components/providers";
-import { SiteFooter } from "@/components/site/footer";
-import { SiteHeader } from "@/components/site/header";
+import { AppShell } from "@/components/app-shell";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -24,11 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className="min-h-screen antialiased">
-        <Providers>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </Providers>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

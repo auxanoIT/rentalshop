@@ -1,9 +1,10 @@
-import { ArrowRight, BadgeCheck, Banknote, Building2, CalendarDays, ShieldCheck, Truck } from "lucide-react";
-import Image from "next/image";
+import { BadgeCheck, Banknote, Building2, CalendarDays, ShieldCheck, Truck } from "lucide-react";
 import Link from "next/link";
 
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/rental/product-card";
+import { CategoryCarousel } from "@/components/site/category-carousel";
+import { HomeHeroCarousel } from "@/components/site/home-hero-carousel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { organizationJsonLd } from "@/lib/seo";
@@ -26,38 +27,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={organizationJsonLd()} />
       <main>
-        <section className="relative overflow-hidden border-b bg-[#10271b] text-white">
-          <Image
-            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1800&q=80"
-            alt="Nigerian business team using rented laptops for a training session"
-            fill
-            priority
-            className="object-cover opacity-36"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07140d] via-[#07140d]/80 to-[#07140d]/30" />
-          <div className="container-page relative py-20 md:py-24">
-            <p className="text-sm font-semibold text-[#80e0ad]">rent.itshop.ng</p>
-            <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight md:text-6xl">
-              IT equipment rental in Nigeria
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-white/80 md:text-lg">
-              Rent verified business laptops for training, CBT exams, temporary teams, offices, and
-              events. Start with Dell Latitude devices and request bulk or special specifications.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/equipment/laptops">
-                  Rent a laptop
-                  <ArrowRight aria-hidden />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <Link href="/bulk-laptop-rental">Request bulk rental</Link>
-              </Button>
-            </div>
-          </div>
-        </section>
+        <HomeHeroCarousel />
 
         <section className="border-b bg-card">
           <div className="container-page grid gap-3 py-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -69,6 +39,8 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
+
+        <CategoryCarousel />
 
         <section className="container-page py-12">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">

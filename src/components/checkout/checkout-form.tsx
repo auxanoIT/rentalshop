@@ -2,9 +2,9 @@
 
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
+import { CheckoutIdentitySection, type IdentityUiState } from "@/components/checkout/checkout-identity-section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +16,15 @@ import { daysBetween, formatNaira } from "@/lib/utils";
 
 type SubmissionState = "idle" | "submitting" | "success" | "error";
 type PricingState = "idle" | "loading" | "ready" | "error";
+type CustomerType = "INDIVIDUAL" | "COMPANY" | "INSTITUTION";
+
+type UploadedIdentityDocument = {
+  key: string;
+  documentType: "NIN_SLIP" | "REGISTRATION_DOCUMENT" | "AUTHORIZATION_LETTER" | "REPRESENTATIVE_ID";
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+};
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phoneCharactersPattern = /^\+?[0-9()\s-]+$/;
@@ -43,7 +52,6 @@ type PricingQuote = {
 };
 
 export function CheckoutForm() {
-  const router = useRouter();
   const { items, clear } = useCartStore();
   const { startDate, returnDate, purpose, setDates, setPurpose } = useCheckoutStore();
   const [state, setState] = useState<SubmissionState>("idle");
@@ -52,6 +60,11 @@ export function CheckoutForm() {
   const [pricingError, setPricingError] = useState("");
   const [priceQuote, setPriceQuote] = useState<PricingQuote | null>(null);
   const [priceQuoteKey, setPriceQuoteKey] = useState("");
+  const [customerType, setCustomerType] = useState<CustomerType>("INDIVIDUAL");
+  const [identityState, setIdentityState] = useState<IdentityUiState>("idle");
+  const [identityMessage, setIdentityMessage] = useState("");
+  const [identityToken, setIdentityToken] = useState("");
+  const identityRequestId = useRef("");
   const formRef = useRef<HTMLFormElement>(null);
   const rentalDays = daysBetween(startDate, returnDate);
   const orderQuantity = useMemo(() => items.reduce((sum, item) => sum + item.quantity, 0), [items]);
@@ -128,6 +141,137 @@ export function CheckoutForm() {
     return () => controller.abort();
   }, [items.length, quoteItems, quoteRequestKey, rentalDays, returnDate, startDate]);
 
+  function resetIdentity() {
+    setIdentityState("idle");
+    setIdentityMessage("");
+    setIdentityToken("");
+    identityRequestId.current = "";
+  }
+
+  function handleIdentityFieldChange() {
+    if (identityToken) resetIdentity();
+  }
+
+  function ensureRequestId() {
+    if (!identityRequestId.current) identityRequestId.current = window.crypto.randomUUID();
+    return identityRequestId.current;
+  }
+
+  function reportIdentityFields(names: string[]) {
+    const form = formRef.current;
+    if (!form) return false;
+    for (const name of names) {
+      const field = form.elements.namedItem(name);
+      if (field instanceof HTMLInputElement && !field.reportValidity()) return false;
+    }
+    const consent = form.elements.namedItem("identityConsent");
+    if (consent instanceof HTMLInputElement && !consent.reportValidity()) return false;
+    return true;
+  }
+
+  async function verifyIdentity() {
+    const form = formRef.current;
+    if (!form) return;
+    const individualFields = ["firstName", "lastName", "dateOfBirth", "nin"];
+    const organisationFields = ["companyName", "representativeFirstName", "representativeLastName"];
+    if (!reportIdentityFields(customerType === "INDIVIDUAL" ? individualFields : organisationFields)) return;
+
+    const data = new FormData(form);
+    setIdentityState("verifying");
+    setIdentityMessage("");
+
+    try {
+      const individual = customerType === "INDIVIDUAL";
+      const response = await fetch(
+        individual ? "/api/identity-verifications/nin" : "/api/identity-verifications/organisation",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(
+            individual
+              ? {
+                  requestId: ensureRequestId(),
+                  firstName: data.get("firstName"),
+                  middleName: data.get("middleName") || undefined,
+                  lastName: data.get("lastName"),
+                  dateOfBirth: data.get("dateOfBirth"),
+                  nin: data.get("nin"),
+                  consentAccepted: data.get("identityConsent") === "on"
+                }
+              : {
+                  requestId: ensureRequestId(),
+                  customerType,
+                  organisationName: data.get("companyName"),
+                  registrationNumber: data.get("registrationNumber") || undefined,
+                  representativeFirstName: data.get("representativeFirstName"),
+                  representativeLastName: data.get("representativeLastName"),
+                  consentAccepted: data.get("identityConsent") === "on"
+                }
+          )
+        }
+      );
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result?.error?.message ?? "Unable to verify identity");
+      setIdentityToken(result.verification.identityToken);
+      setIdentityState(result.verification.requiresManualReview ? "manual" : "verified");
+      setIdentityMessage(
+        result.verification.requiresManualReview
+          ? "You can pay now. ITShop must approve the uploaded documents before delivery."
+          : "Your NIN details matched. Upload the NIN document for the final admin review."
+      );
+    } catch (verificationError) {
+      setIdentityState("error");
+      setIdentityMessage(verificationError instanceof Error ? verificationError.message : "Identity verification failed");
+    }
+  }
+
+  async function uploadIdentityFile(
+    file: File,
+    documentType: UploadedIdentityDocument["documentType"]
+  ): Promise<UploadedIdentityDocument> {
+    if (!identityToken) throw new Error("Verify identity before uploading documents");
+    if (file.size > 8 * 1024 * 1024) throw new Error(`${file.name} exceeds the 8MB limit`);
+    const allowedTypes = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type)) throw new Error(`${file.name} must be a PDF, JPG, PNG, or WebP file`);
+
+    const presignResponse = await fetch("/api/identity-documents/presign", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        identityToken,
+        fileName: file.name,
+        mimeType: file.type,
+        sizeBytes: file.size
+      })
+    });
+    const presignData = await presignResponse.json().catch(() => ({}));
+    if (!presignResponse.ok) throw new Error(presignData?.error?.message ?? "Unable to prepare document upload");
+    const upload = presignData.upload;
+
+    if (!upload.mock) {
+      const uploadResponse = await fetch(upload.uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": file.type },
+        body: file
+      });
+      if (!uploadResponse.ok) throw new Error(`Unable to upload ${file.name}`);
+    }
+
+    return {
+      key: upload.key,
+      documentType,
+      fileName: upload.fileName,
+      mimeType: file.type,
+      sizeBytes: file.size
+    };
+  }
+
+  function requiredFile(formData: FormData, name: string) {
+    const value = formData.get(name);
+    if (!(value instanceof File) || value.size === 0) throw new Error("Upload all required identity documents");
+    return value;
+  }
+
   async function submitCheckout(formData: FormData) {
     setState("submitting");
     setError("");
@@ -154,30 +298,48 @@ export function CheckoutForm() {
       return;
     }
 
-    const payload = {
-      customerType: formData.get("customerType"),
-      name: formData.get("name"),
-      companyName: formData.get("companyName") || undefined,
-      contactName: formData.get("contactName") || undefined,
-      phone,
-      email,
-      deliveryAddress: formData.get("deliveryAddress"),
-      city: formData.get("city") || undefined,
-      state: formData.get("state") || undefined,
-      purpose,
-      notes: formData.get("notes") || undefined,
-      rentalStartDate: startDate,
-      returnDate,
-      items: items.map((item) => ({
-        productSlug: item.variantSlug ?? item.slug,
-        quantity: item.quantity
-      })),
-      documentsMode: "UPLOAD",
-      paymentMethod: "PAYSTACK",
-      agreementAccepted: formData.get("agreementAccepted") === "on"
-    };
+    if (!identityToken || !["verified", "manual"].includes(identityState)) {
+      setState("error");
+      setError("Complete the identity step before payment.");
+      return;
+    }
 
     try {
+      const identityDocuments = customerType === "INDIVIDUAL"
+        ? [await uploadIdentityFile(requiredFile(formData, "ninDocument"), "NIN_SLIP")]
+        : await Promise.all([
+            uploadIdentityFile(requiredFile(formData, "registrationDocument"), "REGISTRATION_DOCUMENT"),
+            uploadIdentityFile(requiredFile(formData, "authorizationLetter"), "AUTHORIZATION_LETTER"),
+            uploadIdentityFile(requiredFile(formData, "representativeId"), "REPRESENTATIVE_ID")
+          ]);
+      const firstName = String(formData.get(customerType === "INDIVIDUAL" ? "firstName" : "representativeFirstName") ?? "").trim();
+      const middleName = customerType === "INDIVIDUAL" ? String(formData.get("middleName") ?? "").trim() : "";
+      const lastName = String(formData.get(customerType === "INDIVIDUAL" ? "lastName" : "representativeLastName") ?? "").trim();
+      const name = [firstName, middleName, lastName].filter(Boolean).join(" ");
+      const payload = {
+        customerType,
+        name,
+        companyName: customerType === "INDIVIDUAL" ? undefined : formData.get("companyName") || undefined,
+        contactName: customerType === "INDIVIDUAL" ? undefined : name,
+        phone,
+        email,
+        deliveryAddress: formData.get("deliveryAddress"),
+        city: formData.get("city") || undefined,
+        state: formData.get("state") || undefined,
+        purpose,
+        notes: formData.get("notes") || undefined,
+        identityToken,
+        identityDocuments,
+        rentalStartDate: startDate,
+        returnDate,
+        items: items.map((item) => ({
+          productSlug: item.variantSlug ?? item.slug,
+          quantity: item.quantity
+        })),
+        documentsMode: "UPLOAD",
+        paymentMethod: "PAYSTACK",
+        agreementAccepted: formData.get("agreementAccepted") === "on"
+      };
       const orderResponse = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -186,46 +348,18 @@ export function CheckoutForm() {
       const orderData = await orderResponse.json();
       if (!orderResponse.ok) throw new Error(orderData?.error?.message ?? "Unable to create order");
 
-      const documentFile = formData.get("documentFile");
-      if (documentFile instanceof File && documentFile.size > 0) {
-        const uploadForm = new FormData();
-        uploadForm.set("customerId", orderData.order.customerId);
-        uploadForm.set("orderId", orderData.order.id);
-        uploadForm.set("documentType", "Verification document");
-        uploadForm.set("file", documentFile);
-
-        const uploadResponse = await fetch("/api/documents/upload", {
-          method: "POST",
-          body: uploadForm
-        });
-        if (!uploadResponse.ok) {
-          const uploadData = await uploadResponse.json().catch(() => ({}));
-          throw new Error(uploadData?.error?.message ?? "Document upload failed");
-        }
-      }
-
-      if (payload.paymentMethod === "PAYSTACK") {
-        const paymentResponse = await fetch("/api/payments/paystack/initiate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            orderId: orderData.order.id,
-            email: payload.email
-          })
-        });
-        const paymentData = await paymentResponse.json();
-        if (!paymentResponse.ok) throw new Error(paymentData?.error?.message ?? "Unable to start payment");
-        clear();
-        window.location.href = paymentData.payment.authorizationUrl;
-        return;
-      }
-
+      const paymentResponse = await fetch("/api/payments/paystack/initiate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId: orderData.order.id,
+          checkoutToken: orderData.order.checkoutToken
+        })
+      });
+      const paymentData = await paymentResponse.json();
+      if (!paymentResponse.ok) throw new Error(paymentData?.error?.message ?? "Unable to start payment");
       clear();
-      setState("success");
-      const trackingUrl = typeof orderData.order.trackingUrl === "string" ? orderData.order.trackingUrl : "";
-      router.push(
-        `/payment/success?reference=${orderData.order.reference}${trackingUrl ? `&track=${encodeURIComponent(trackingUrl)}` : ""}`
-      );
+      window.location.href = paymentData.payment.authorizationUrl;
     } catch (submissionError) {
       setState("error");
       setError(submissionError instanceof Error ? submissionError.message : "Checkout failed");

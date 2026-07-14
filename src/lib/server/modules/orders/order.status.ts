@@ -17,4 +17,4 @@ export const orderStatuses = [
   "REJECTED"
 ] as const;
 
-export const paymentStatuses = ["PENDING", "PAID", "FAILED", "MANUAL_REVIEW", "REFUNDED"] as const;
+export const paymentStatuses = ["PENDING", "PAID", "FAILED", "MANUAL_REVIEW", "REFUND_PENDING", "REFUNDED"] as const;

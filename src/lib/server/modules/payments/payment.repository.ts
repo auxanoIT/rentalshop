@@ -48,7 +48,14 @@ export async function markPaymentPaid(reference: string, rawResponse: unknown) {
     return { reference, status: "PAID", rawResponse };
   }
 
-  const payment = await getPrisma().payment.update({
+  const prisma = getPrisma();
+  const existing = await prisma.payment.findUnique({
+    where: { reference },
+    include: { order: { include: { identityVerification: true } } }
+  });
+  if (!existing) return null;
+  const identityApproved = existing.order.identityVerification?.status === "ADMIN_APPROVED";
+  const payment = await prisma.payment.update({
     where: { reference },
     data: {
       status: "PAID",
@@ -56,7 +63,7 @@ export async function markPaymentPaid(reference: string, rawResponse: unknown) {
       order: {
         update: {
           paymentStatus: "PAID",
-          status: "PAID"
+          status: identityApproved ? "APPROVED" : "UNDER_REVIEW"
         }
       }
     }
@@ -99,7 +106,7 @@ export async function updatePaymentStatus(id: string, payload: unknown) {
       where: { id: payment.orderId },
       data: {
         paymentStatus: status,
-        ...(status === "PAID" ? { status: "PAID" } : {})
+        ...(status === "PAID" ? { status: payment.order.status === "APPROVED" ? "APPROVED" : "UNDER_REVIEW" } : {})
       }
     });
 

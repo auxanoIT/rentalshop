@@ -12,6 +12,7 @@ import {
 } from "@/lib/server/modules/categories/category.service";
 import { updateDelivery } from "@/lib/server/modules/deliveries/delivery.service";
 import { updateAdminDocumentReview } from "@/lib/server/modules/documents/document.service";
+import { reviewIdentityVerification } from "@/lib/server/modules/identity/identity-review.service";
 import { updateInventoryUnit } from "@/lib/server/modules/inventory/inventory.service";
 import { updateAdminOrder } from "@/lib/server/modules/orders/order.service";
 import { updatePaymentStatus } from "@/lib/server/modules/payments/payment.repository";
@@ -365,6 +366,32 @@ export async function updateOrderAction(id: string, formData: FormData) {
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
   redirect(`/admin/orders/${id}?saved=1`);
+}
+
+export async function reviewIdentityAction(orderId: string, formData: FormData) {
+  const session = await requireAdminPage();
+  redirectIfNoDatabase(`/admin/orders/${orderId}`);
+
+  const order = await reviewIdentityVerification({
+    orderId,
+    adminId: session.adminId,
+    payload: {
+      action: text(formData, "identityAction"),
+      adminNote: optionalText(formData, "identityAdminNote")
+    }
+  });
+
+  await recordAuditLog(session, {
+    action: `identity.${text(formData, "identityAction").toLowerCase()}`,
+    entityType: "IdentityVerification",
+    entityId: orderId,
+    metadata: { reference: order.reference }
+  });
+
+  revalidatePath("/admin/orders");
+  revalidatePath(`/admin/orders/${orderId}`);
+  revalidatePath("/admin/documents");
+  redirect(`/admin/orders/${orderId}?identitySaved=1`);
 }
 
 export async function updateInventoryAction(id: string, formData: FormData) {

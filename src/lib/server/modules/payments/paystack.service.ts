@@ -3,29 +3,48 @@ import crypto from "node:crypto";
 import { z } from "zod";
 
 import { getPrisma, hasDatabaseUrl } from "@/lib/server/db/prisma";
-import { badRequest, notFound } from "@/lib/server/errors";
+import { badRequest, conflict, notFound, unauthorized } from "@/lib/server/errors";
 import { createPaystackPaymentRecord, markPaymentPaid } from "@/lib/server/modules/payments/payment.repository";
 
 export const paystackInitiateSchema = z.object({
   orderId: z.string().min(1),
-  email: z.string().email()
+  checkoutToken: z.string().min(20)
 });
 
 export async function initiatePaystackPayment(payload: unknown) {
   const input = paystackInitiateSchema.parse(payload);
-  const reference = `PS-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-
   let amount = 0;
+  let email = "";
   if (hasDatabaseUrl()) {
     const order = await getPrisma().rentalOrder.findUnique({
       where: { id: input.orderId },
-      select: { total: true }
+      include: {
+        customer: { select: { email: true } },
+        identityVerification: { select: { status: true } },
+        payments: { where: { provider: "PAYSTACK" }, orderBy: { createdAt: "desc" }, take: 1 }
+      }
     });
     if (!order) throw notFound("Order not found");
+    if (order.trackingToken !== input.checkoutToken) throw unauthorized("Invalid checkout session");
+    if (!order.identityVerification || !["VERIFIED", "MANUAL_REVIEW", "ADMIN_APPROVED"].includes(order.identityVerification.status)) {
+      throw conflict("Identity review must be prepared before payment");
+    }
+    if (order.paymentStatus === "PAID" || order.payments.some((payment) => payment.status === "PAID")) {
+      throw conflict("This order has already been paid");
+    }
+    const pendingPayment = order.payments.find((payment) => payment.status === "PENDING");
+    if (pendingPayment?.rawResponse && typeof pendingPayment.rawResponse === "object") {
+      const response = pendingPayment.rawResponse as { data?: { authorization_url?: unknown } };
+      if (typeof response.data?.authorization_url === "string") {
+        return { reference: pendingPayment.reference, authorizationUrl: response.data.authorization_url, reused: true };
+      }
+    }
     amount = Number(order.total);
+    email = order.customer.email;
   } else {
-    amount = 5000;
+    throw new Error("DATABASE_URL is required to initialize payment");
   }
+  const reference = `PS-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 
   if (!process.env.PAYSTACK_SECRET_KEY) {
     await createPaystackPaymentRecord({
@@ -48,7 +67,7 @@ export async function initiatePaystackPayment(payload: unknown) {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      email: input.email,
+      email,
       amount: Math.round(amount * 100),
       reference,
       callback_url: `${process.env.NEXT_PUBLIC_SITE_URL}/payment/success?paystackReference=${encodeURIComponent(reference)}`

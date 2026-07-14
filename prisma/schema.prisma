@@ -72,7 +72,22 @@ enum PaymentStatus {
   PAID
   FAILED
   MANUAL_REVIEW
+  REFUND_PENDING
   REFUNDED
+}
+
+enum IdentityVerificationStatus {
+  PENDING
+  VERIFIED
+  MANUAL_REVIEW
+  ADMIN_APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum IdentityVerificationMethod {
+  NIN_LOOKUP
+  ORGANISATION_DOCUMENTS
 }
 
 enum PaymentProvider {
@@ -139,6 +154,7 @@ model AdminUser {
   role         AdminRole  @default(ADMIN)
   isActive     Boolean    @default(true)
   auditLogs    AuditLog[]
+  identityReviews IdentityVerification[] @relation("IdentityReviewAdmin")
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 }
@@ -166,6 +182,7 @@ model Customer {
   address      String?
   city         String?
   state        String?
+  dateOfBirth  DateTime?
   orders       RentalOrder[]
   documents    CustomerDocument[]
   createdAt    DateTime           @default(now())
@@ -305,6 +322,7 @@ model RentalOrder {
   returnRecord        ReturnRecord?
   timelineEvents      OrderTimelineEvent[]
   notificationLogs    NotificationLog[]
+  identityVerification IdentityVerification?
   createdAt           DateTime             @default(now())
   updatedAt           DateTime             @updatedAt
 
@@ -347,6 +365,8 @@ model CustomerDocument {
   customer     Customer             @relation(fields: [customerId], references: [id])
   orderId      String?
   order        RentalOrder?         @relation(fields: [orderId], references: [id])
+  identityVerificationId String?
+  identityVerification IdentityVerification? @relation(fields: [identityVerificationId], references: [id])
   documentType String
   fileKey      String
   fileName     String
@@ -359,7 +379,45 @@ model CustomerDocument {
 
   @@index([customerId])
   @@index([orderId])
+  @@index([identityVerificationId])
   @@index([reviewStatus])
+}
+
+model IdentityVerification {
+  id                  String                     @id @default(cuid())
+  requestId           String                     @unique
+  orderId             String?                    @unique
+  order               RentalOrder?               @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  method              IdentityVerificationMethod
+  status              IdentityVerificationStatus @default(PENDING)
+  ninHash             String?
+  ninLast4            String?
+  ipHash              String?
+  submittedFirstName  String?
+  submittedMiddleName String?
+  submittedLastName   String?
+  dateOfBirth         DateTime?
+  organisationName    String?
+  registrationNumber  String?
+  firstNameMatch      Boolean?
+  lastNameMatch       Boolean?
+  dateOfBirthMatch    Boolean?
+  providerReference   String?
+  failureCategory     String?
+  consentAt           DateTime
+  verifiedAt          DateTime?
+  reviewedAt          DateTime?
+  reviewedByAdminId   String?
+  reviewedByAdmin     AdminUser?                 @relation("IdentityReviewAdmin", fields: [reviewedByAdminId], references: [id])
+  adminNote           String?
+  expiresAt           DateTime
+  documents           CustomerDocument[]
+  createdAt           DateTime                   @default(now())
+  updatedAt           DateTime                   @updatedAt
+
+  @@index([status, createdAt])
+  @@index([ninHash, createdAt])
+  @@index([ipHash, createdAt])
 }
 
 model Delivery {

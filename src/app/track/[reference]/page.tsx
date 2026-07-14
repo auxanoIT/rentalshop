@@ -78,9 +78,10 @@ export default async function TrackOrderPage({
           <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
             Follow your rental request, identity review, delivery, rental duration, and return progress.
           </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
               { label: "Order", value: statusLabel(order.status), icon: CheckCircle2 },
+              { label: "Identity", value: statusLabel(order.identityVerification?.status ?? "not submitted"), icon: ShieldCheck },
               { label: "Payment", value: statusLabel(order.paymentStatus), icon: ShieldCheck },
               { label: "Delivery", value: statusLabel(order.delivery?.status ?? "not ready"), icon: Truck },
               { label: "Return", value: statusLabel(order.returnRecord?.status ?? "not due"), icon: PackageCheck }
@@ -92,6 +93,16 @@ export default async function TrackOrderPage({
               </div>
             ))}
           </div>
+          {order.paymentStatus === "PAID" && order.identityVerification?.status !== "ADMIN_APPROVED" ? (
+            <div className="mt-4 rounded-md border border-[#f0d48a] bg-[#fff9e8] p-3 text-sm leading-6 text-[#6f4a00]">
+              Payment is confirmed. Your identity documents are still being reviewed before delivery can be prepared.
+            </div>
+          ) : null}
+          {order.paymentStatus === "REFUND_PENDING" ? (
+            <div className="mt-4 rounded-md border border-[#fecdd3] bg-[#fff1f2] p-3 text-sm leading-6 text-[#9f1239]">
+              This order requires a refund after identity review. ITShop will complete the refund manually and update this page.
+            </div>
+          ) : null}
         </div>
 
         <aside className="rounded-lg bg-primary p-5 text-primary-foreground">

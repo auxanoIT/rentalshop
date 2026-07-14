@@ -132,6 +132,9 @@ export async function getPublicTrackedOrder(reference: string, token: string) {
         items: { include: { variant: { include: { product: { include: { images: true } } } } } },
         payments: true,
         documents: true,
+        identityVerification: {
+          select: { status: true, method: true, failureCategory: true, verifiedAt: true, reviewedAt: true }
+        },
         delivery: true,
         returnRecord: true,
         timelineEvents: {

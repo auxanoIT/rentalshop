@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { getPrisma, hasDatabaseUrl } from "@/lib/server/db/prisma";
+import { conflict } from "@/lib/server/errors";
 import { sendCustomerTrackingUpdate } from "@/lib/server/modules/orders/tracking.service";
 
 export const deliveryStatuses = ["NOT_READY", "SCHEDULED", "OUT_FOR_DELIVERY", "DELIVERED", "FAILED"] as const;
@@ -25,6 +26,15 @@ export async function listDeliveries() {
 export async function updateDelivery(id: string, payload: unknown) {
   const input = deliveryUpdateSchema.parse(payload);
   const prisma = getPrisma();
+  if (["SCHEDULED", "OUT_FOR_DELIVERY", "DELIVERED"].includes(input.status)) {
+    const current = await prisma.delivery.findUnique({
+      where: { id },
+      include: { order: { include: { identityVerification: true } } }
+    });
+    if (current?.order.identityVerification?.status !== "ADMIN_APPROVED" || current.order.paymentStatus !== "PAID") {
+      throw conflict("Identity approval and confirmed payment are required before delivery");
+    }
+  }
 
   const delivery = await prisma.$transaction(async (tx) => {
     const updated = await tx.delivery.update({

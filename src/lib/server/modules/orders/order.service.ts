@@ -1,6 +1,8 @@
 import { getProductBySlug } from "@/lib/catalog";
 import { getPrisma, hasDatabaseUrl } from "@/lib/server/db/prisma";
-import { notFound } from "@/lib/server/errors";
+import { AppError, conflict, notFound } from "@/lib/server/errors";
+import { MAX_IDENTITY_FILE_SIZE } from "@/lib/server/modules/identity/identity-document.service";
+import { getUsableIdentityVerification } from "@/lib/server/modules/identity/identity.service";
 import {
   sendAdminOrderAlert,
   sendOrderConfirmation
@@ -12,6 +14,8 @@ import {
   getTrackingUrl,
   sendCustomerTrackingUpdate
 } from "@/lib/server/modules/orders/tracking.service";
+import { finalizePrivateIdentityUpload } from "@/lib/server/modules/storage/r2.service";
+import { getPrivateSignedUrl } from "@/lib/server/modules/storage/r2.service";
 
 function makeReference() {
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, "");
@@ -85,6 +89,23 @@ async function notifyCustomerOrderStatus(orderId: string, status: string) {
 
 export async function createGuestOrder(payload: unknown) {
   const input = createOrderSchema.parse(payload);
+  if (!hasDatabaseUrl()) {
+    throw new AppError("Checkout requires the configured database", 503, "DATABASE_REQUIRED");
+  }
+  const identity = await getUsableIdentityVerification(input.identityToken);
+  const isIndividual = input.customerType === "INDIVIDUAL";
+  if (isIndividual !== (identity.method === "NIN_LOOKUP")) {
+    throw conflict("Identity verification does not match the selected customer type");
+  }
+
+  const customerName = isIndividual
+    ? [identity.submittedFirstName, identity.submittedMiddleName, identity.submittedLastName].filter(Boolean).join(" ")
+    : [identity.submittedFirstName, identity.submittedLastName].filter(Boolean).join(" ");
+  if (!customerName) throw conflict("Identity verification is missing the customer name");
+  if (!isIndividual && identity.organisationName !== input.companyName) {
+    throw conflict("Organisation details changed after verification. Verify the documents again.");
+  }
+
   const quote = await calculateRentalCartPrice({
     items: input.items,
     startDate: input.rentalStartDate,
@@ -96,44 +117,38 @@ export async function createGuestOrder(payload: unknown) {
   const trackingToken = createTrackingToken();
   const trackingUrl = getTrackingUrl(reference, trackingToken);
 
-  if (!hasDatabaseUrl()) {
-    const order = {
-      id: `local_${reference}`,
-      reference,
-      customerId: `local_customer_${Date.now()}`,
-      status: input.paymentMethod === "PAYSTACK" ? "PAYMENT_PENDING" : "UNDER_REVIEW",
-      paymentStatus: input.paymentMethod === "PAYSTACK" ? "PENDING" : "MANUAL_REVIEW",
-      trackingUrl,
-      total,
-      subtotal,
-      discount,
-      deliveryFeeEstimate,
-      rentalDays,
-      customer: {
-        name: input.name,
-        email: input.email,
-        phone: input.phone
-      },
-      items: pricedItems
-    };
-    await sendOrderConfirmation({ to: input.email, name: input.name, reference, total, trackingUrl });
-    await sendAdminOrderAlert({ reference, customerName: input.name, total });
-    return order;
-  }
+  const finalizedDocuments = await Promise.all(
+    input.identityDocuments.map(async (document) => {
+      const finalized = await finalizePrivateIdentityUpload({
+        sourceKey: document.key,
+        verificationId: identity.id,
+        fileName: document.fileName,
+        mimeType: document.mimeType,
+        maximumBytes: MAX_IDENTITY_FILE_SIZE
+      });
+      return {
+        ...document,
+        key: finalized.key,
+        sizeBytes: finalized.mock ? document.sizeBytes : finalized.sizeBytes,
+        mimeType: finalized.mimeType
+      };
+    })
+  );
 
   const prisma = getPrisma();
   const order = await prisma.$transaction(async (tx) => {
     const customer = await tx.customer.create({
       data: {
         customerType: input.customerType,
-        name: input.name,
-        companyName: input.companyName,
-        contactName: input.contactName,
+        name: customerName,
+        companyName: isIndividual ? null : identity.organisationName,
+        contactName: isIndividual ? null : customerName,
         phone: input.phone,
         email: input.email,
         address: input.deliveryAddress,
         city: input.city,
-        state: input.state
+        state: input.state,
+        dateOfBirth: isIndividual ? identity.dateOfBirth : null
       }
     });
 
@@ -142,7 +157,7 @@ export async function createGuestOrder(payload: unknown) {
         reference,
         trackingToken,
         customerId: customer.id,
-        status: input.paymentMethod === "PAYSTACK" ? "PAYMENT_PENDING" : "UNDER_REVIEW",
+        status: "UNDER_REVIEW",
         paymentStatus: input.paymentMethod === "PAYSTACK" ? "PENDING" : "MANUAL_REVIEW",
         rentalStartDate: input.rentalStartDate,
         returnDate: input.returnDate,
@@ -170,14 +185,49 @@ export async function createGuestOrder(payload: unknown) {
           }
         },
         timelineEvents: {
-          create: {
-            key: "order-submitted",
-            title: "Rental request received",
-            body: "Your rental request has been received. ITShop will review payment, documents, stock, and delivery details."
-          }
+          create: [
+            {
+              key: "identity-submitted",
+              title: identity.status === "VERIFIED" ? "NIN record verified" : "Identity submitted for manual review",
+              body: identity.status === "VERIFIED"
+                ? "Your NIN name and date of birth matched. ITShop will also review the uploaded document."
+                : "Automated verification was unavailable or not required. ITShop will review the uploaded documents."
+            },
+            {
+              key: "order-submitted",
+              title: "Rental request received",
+              body: "Your rental request has been received. Payment starts immediately while identity documents, stock, and delivery details remain under review."
+            }
+          ]
         }
       }
     });
+
+    const claimed = await tx.identityVerification.updateMany({
+      where: {
+        id: identity.id,
+        orderId: null,
+        expiresAt: { gt: new Date() },
+        status: { in: ["VERIFIED", "MANUAL_REVIEW"] }
+      },
+      data: { orderId: dbOrder.id }
+    });
+    if (claimed.count !== 1) throw conflict("Identity verification session has already been used");
+
+    for (const document of finalizedDocuments) {
+      await tx.customerDocument.create({
+        data: {
+          customerId: customer.id,
+          orderId: dbOrder.id,
+          identityVerificationId: identity.id,
+          documentType: document.documentType.replace(/_/g, " "),
+          fileKey: document.key,
+          fileName: document.fileName,
+          mimeType: document.mimeType,
+          sizeBytes: document.sizeBytes
+        }
+      });
+    }
 
     for (const item of pricedItems) {
       const variant = await tx.productVariant.findUnique({
@@ -216,10 +266,10 @@ export async function createGuestOrder(payload: unknown) {
     return dbOrder;
   });
 
-  await sendOrderConfirmation({ to: input.email, name: input.name, reference, total, trackingUrl });
-  await sendAdminOrderAlert({ reference, customerName: input.name, total });
+  await sendOrderConfirmation({ to: input.email, name: customerName, reference, total, trackingUrl });
+  await sendAdminOrderAlert({ reference, customerName, total });
 
-  return { ...order, trackingUrl };
+  return { ...order, checkoutToken: trackingToken, trackingUrl };
 }
 
 export async function listAdminOrders() {
@@ -252,12 +302,21 @@ export async function getAdminOrder(id: string) {
       documents: true,
       delivery: true,
       returnRecord: true,
+      identityVerification: { include: { reviewedByAdmin: true } },
       timelineEvents: { orderBy: { occurredAt: "asc" } }
     }
   });
 
   if (!order) throw notFound("Order not found");
-  return order;
+  return {
+    ...order,
+    documents: await Promise.all(
+      order.documents.map(async (document) => ({
+        ...document,
+        signedUrl: await getPrivateSignedUrl(document.fileKey)
+      }))
+    )
+  };
 }
 
 export async function updateAdminOrder(id: string, payload: unknown) {
@@ -267,7 +326,18 @@ export async function updateAdminOrder(id: string, payload: unknown) {
   }
 
   const prisma = getPrisma();
-  const previous = await prisma.rentalOrder.findUnique({ where: { id }, select: { status: true } });
+  const previous = await prisma.rentalOrder.findUnique({
+    where: { id },
+    include: { identityVerification: { select: { status: true } } }
+  });
+  const fulfilmentStatuses = ["APPROVED", "DEPOSIT_PENDING", "READY_FOR_DELIVERY", "OUT_FOR_DELIVERY", "ACTIVE_RENTAL"];
+  if (
+    input.status &&
+    fulfilmentStatuses.includes(input.status) &&
+    previous?.identityVerification?.status !== "ADMIN_APPROVED"
+  ) {
+    throw conflict("Approve identity documents before moving this order to fulfilment");
+  }
   const order = await prisma.rentalOrder.update({
     where: { id },
     data: input

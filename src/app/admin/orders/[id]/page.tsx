@@ -1,4 +1,4 @@
-import { updateOrderAction } from "@/app/admin/actions";
+import { reviewIdentityAction, updateOrderAction } from "@/app/admin/actions";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,23 @@ type AdminOrderDetail = {
     variant?: { name?: string | null; product?: { name?: string | null } | null } | null;
   }>;
   payments?: Array<{ id: string; method: string; status: string; amount: unknown; reference: string }>;
-  documents?: Array<{ id: string; documentType: string; reviewStatus: string; fileName: string }>;
+  documents?: Array<{ id: string; documentType: string; reviewStatus: string; fileName: string; signedUrl?: string }>;
+  identityVerification?: {
+    id: string;
+    method: string;
+    status: string;
+    ninLast4?: string | null;
+    firstNameMatch?: boolean | null;
+    lastNameMatch?: boolean | null;
+    dateOfBirthMatch?: boolean | null;
+    providerReference?: string | null;
+    failureCategory?: string | null;
+    consentAt: Date | string;
+    verifiedAt?: Date | string | null;
+    reviewedAt?: Date | string | null;
+    adminNote?: string | null;
+    reviewedByAdmin?: { name?: string | null } | null;
+  } | null;
   delivery?: { status: string; address: string; scheduledAt?: Date | string | null } | null;
   returnRecord?: { status: string; dueDate: Date | string; damageFee?: unknown } | null;
   timelineEvents?: Array<{
@@ -45,13 +61,13 @@ export default async function AdminOrderDetailPage({
   searchParams
 }: {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<{ error?: string; saved?: string }>;
+  searchParams?: Promise<{ error?: string; saved?: string; identitySaved?: string }>;
 }) {
   const session = await requireAdminPage();
   const { id } = await params;
   const [order, query] = await Promise.all([
     getAdminOrder(id) as Promise<AdminOrderDetail>,
-    searchParams ? searchParams : Promise.resolve({} as { error?: string; saved?: string })
+    searchParams ? searchParams : Promise.resolve({} as { error?: string; saved?: string; identitySaved?: string })
   ]);
   const databaseReady = hasDatabaseUrl();
   const updateAction = updateOrderAction.bind(null, id);
@@ -66,6 +82,11 @@ export default async function AdminOrderDetailPage({
       {query.saved ? (
         <div className="mt-4 rounded-md border border-[#b8e2c7] bg-[#edfdf3] px-4 py-3 text-sm text-[#166534]">
           Order updated.
+        </div>
+      ) : null}
+      {query.identitySaved ? (
+        <div className="mt-4 rounded-md border border-[#b8e2c7] bg-[#edfdf3] px-4 py-3 text-sm text-[#166534]">
+          Identity review updated.
         </div>
       ) : null}
       {query.error === "database" ? (
@@ -126,9 +147,14 @@ export default async function AdminOrderDetailPage({
                 <div className="mt-2 grid gap-1 text-muted-foreground">
                   {order.documents?.length ? (
                     order.documents.map((document) => (
-                      <p key={document.id}>
-                        {document.documentType} - {document.reviewStatus}
-                      </p>
+                      <div key={document.id} className="flex flex-wrap items-center gap-2">
+                        <span>{document.documentType} - {document.reviewStatus}</span>
+                        {document.signedUrl ? (
+                          <a className="font-medium text-primary underline" href={document.signedUrl} target="_blank" rel="noreferrer">
+                            View
+                          </a>
+                        ) : null}
+                      </div>
                     ))
                   ) : (
                     <p>No documents uploaded yet.</p>
@@ -147,6 +173,65 @@ export default async function AdminOrderDetailPage({
                   {order.returnRecord ? `${order.returnRecord.status} - due ${new Date(order.returnRecord.dueDate).toLocaleDateString("en-NG")}` : "No return record"}
                 </p>
               </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="font-semibold">Identity verification</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Automated identity matching and the uploaded documents are separate checks.
+                  </p>
+                </div>
+                <Badge
+                  variant={
+                    order.identityVerification?.status === "ADMIN_APPROVED"
+                      ? "success"
+                      : order.identityVerification?.status === "REJECTED"
+                        ? "destructive"
+                        : "warning"
+                  }
+                >
+                  {order.identityVerification?.status ?? "NOT SUBMITTED"}
+                </Badge>
+              </div>
+              {order.paymentStatus === "PAID" && order.identityVerification?.status !== "ADMIN_APPROVED" ? (
+                <div className="mt-4 rounded-md border border-[#f0d48a] bg-[#fff9e8] p-3 text-sm text-[#6f4a00]">
+                  Payment is confirmed, but identity review is still pending. Do not schedule delivery yet.
+                </div>
+              ) : null}
+              {order.paymentStatus === "REFUND_PENDING" ? (
+                <div className="mt-4 rounded-md border border-[#fecdd3] bg-[#fff1f2] p-3 text-sm text-[#9f1239]">
+                  Identity was rejected after payment. Complete the refund in Paystack, then mark the payment as refunded.
+                </div>
+              ) : null}
+              {order.identityVerification ? (
+                <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                  <div><span className="text-muted-foreground">Method</span><p className="font-medium">{order.identityVerification.method.replace(/_/g, " ")}</p></div>
+                  <div><span className="text-muted-foreground">NIN</span><p className="font-medium">{order.identityVerification.ninLast4 ? `*******${order.identityVerification.ninLast4}` : "Not collected"}</p></div>
+                  <div><span className="text-muted-foreground">Provider reference</span><p className="break-all font-medium">{order.identityVerification.providerReference ?? "-"}</p></div>
+                  <div><span className="text-muted-foreground">First name match</span><p className="font-medium">{order.identityVerification.firstNameMatch == null ? "Manual" : order.identityVerification.firstNameMatch ? "Yes" : "No"}</p></div>
+                  <div><span className="text-muted-foreground">Last name match</span><p className="font-medium">{order.identityVerification.lastNameMatch == null ? "Manual" : order.identityVerification.lastNameMatch ? "Yes" : "No"}</p></div>
+                  <div><span className="text-muted-foreground">Date of birth match</span><p className="font-medium">{order.identityVerification.dateOfBirthMatch == null ? "Manual" : order.identityVerification.dateOfBirthMatch ? "Yes" : "No"}</p></div>
+                  {order.identityVerification.failureCategory ? (
+                    <div className="sm:col-span-2 lg:col-span-3"><span className="text-muted-foreground">Review reason</span><p className="font-medium">{order.identityVerification.failureCategory.replace(/_/g, " ")}</p></div>
+                  ) : null}
+                </div>
+              ) : (
+                <p className="mt-4 text-sm text-muted-foreground">This is an older order without an identity verification record.</p>
+              )}
+              {order.identityVerification ? (
+                <form action={reviewIdentityAction.bind(null, id)} className="mt-5 grid gap-3 border-t pt-5 md:grid-cols-[220px_1fr_auto]">
+                  <Select name="identityAction" defaultValue="APPROVE">
+                    <option value="APPROVE">Approve identity</option>
+                    <option value="REQUEST_RESUBMISSION">Request resubmission</option>
+                    <option value="REJECT">Reject and flag refund</option>
+                  </Select>
+                  <Textarea name="identityAdminNote" placeholder="Review note for this decision" defaultValue={order.identityVerification.adminNote ?? ""} />
+                  <Button type="submit" disabled={!databaseReady}>Save identity review</Button>
+                </form>
+              ) : null}
             </CardContent>
           </Card>
           <Card>

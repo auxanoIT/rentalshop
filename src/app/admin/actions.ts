@@ -23,6 +23,7 @@ import { updateAdminPricingRules } from "@/lib/server/modules/pricing/pricing.se
 import { updateReturnRecord } from "@/lib/server/modules/returns/return.service";
 import { updateBusinessSettings } from "@/lib/server/modules/settings/settings.service";
 import { updateSpecialRequest } from "@/lib/server/modules/special-requests/special-request.service";
+import { uploadPublicObject } from "@/lib/server/modules/storage/r2.service";
 
 function text(formData: FormData, key: string) {
   const value = formData.get(key);
@@ -39,17 +40,140 @@ function optionalNumber(formData: FormData, key: string) {
   return value.length > 0 ? Number(value) : undefined;
 }
 
+function lineItems(formData: FormData, key: string) {
+  return text(formData, key)
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function splitPair(line: string) {
+  const [first, ...rest] = line.includes("|") ? line.split("|") : line.split(":");
+  return {
+    first: first?.trim() ?? "",
+    second: rest.join(line.includes("|") ? "|" : ":").trim()
+  };
+}
+
+function galleryImagesFromForm(formData: FormData) {
+  return lineItems(formData, "galleryImages")
+    .map((line) => {
+      const { first, second } = splitPair(line);
+      return { src: first, alt: second };
+    })
+    .filter((image) => image.src);
+}
+
+function fileFromForm(formData: FormData, key: string) {
+  const value = formData.get(key);
+  return isUploadFile(value) ? value : null;
+}
+
+function filesFromForm(formData: FormData, key: string) {
+  return formData.getAll(key).filter(isUploadFile);
+}
+
+function isUploadFile(value: FormDataEntryValue | null): value is File {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "arrayBuffer" in value &&
+    "name" in value &&
+    "size" in value &&
+    "type" in value &&
+    Number((value as File).size) > 0
+  );
+}
+
+const allowedProductImageTypes = new Set(["image/avif", "image/jpeg", "image/png", "image/webp"]);
+const productImageMaxBytes = 5 * 1024 * 1024;
+
+function sanitizeFilePart(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 80);
+}
+
+function extensionForImage(file: File) {
+  const byType: Record<string, string> = {
+    "image/avif": "avif",
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp"
+  };
+  return byType[file.type] ?? sanitizeFilePart(file.name.split(".").pop() ?? "webp");
+}
+
+async function uploadProductImage(file: File, productSlug: string, index: number) {
+  if (!allowedProductImageTypes.has(file.type)) {
+    throw new Error("Product images must be WebP, JPG, PNG, or AVIF files.");
+  }
+
+  if (file.size > productImageMaxBytes) {
+    throw new Error("Product images must be 5MB or smaller.");
+  }
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const safeSlug = sanitizeFilePart(productSlug) || "product";
+  const safeName = sanitizeFilePart(file.name.replace(/\.[^.]+$/, "")) || "image";
+  const key = `products/${safeSlug}/${Date.now()}-${index}-${safeName}.${extensionForImage(file)}`;
+
+  return uploadPublicObject({
+    key,
+    body: buffer,
+    contentType: file.type
+  });
+}
+
+function productDetailsFromForm(formData: FormData) {
+  return lineItems(formData, "productDetails")
+    .map((line) => {
+      const { first, second } = splitPair(line);
+      return { label: first, value: second };
+    })
+    .filter((detail) => detail.label && detail.value);
+}
+
+function faqsFromForm(formData: FormData) {
+  return lineItems(formData, "productFaqs")
+    .map((line) => {
+      const { first, second } = splitPair(line);
+      return { question: first, answer: second };
+    })
+    .filter((faq) => faq.question && faq.answer);
+}
+
 function redirectIfNoDatabase(path: string) {
   if (!hasDatabaseUrl()) {
     redirect(`${path}?error=database`);
   }
 }
 
-function productPayloadFromForm(formData: FormData) {
+async function productPayloadFromForm(formData: FormData) {
+  const name = text(formData, "name");
+  const slug = text(formData, "slug");
+  const primaryUpload = fileFromForm(formData, "primaryImageFile");
+  const galleryUploads = filesFromForm(formData, "galleryImageFiles");
+  const uploadedPrimary = primaryUpload ? await uploadProductImage(primaryUpload, slug, 0) : null;
+  const uploadedGallery = await Promise.all(
+    galleryUploads.map((file, index) => uploadProductImage(file, slug, index + 1))
+  );
+  const galleryImages = galleryImagesFromForm(formData);
+  const existingGalleryCount = galleryImages.length;
+  uploadedGallery.forEach((image, index) => {
+    galleryImages.push({
+      src: image.url,
+      alt: `${name} product image ${existingGalleryCount + index + 2}`
+    });
+  });
+
   return {
     categoryId: text(formData, "categoryId"),
-    name: text(formData, "name"),
-    slug: text(formData, "slug"),
+    name,
+    slug,
     shortDesc: optionalText(formData, "shortDesc"),
     description: optionalText(formData, "description"),
     status: text(formData, "status"),
@@ -57,8 +181,12 @@ function productPayloadFromForm(formData: FormData) {
     sellable: formData.has("sellable"),
     seoTitle: optionalText(formData, "seoTitle"),
     seoDescription: optionalText(formData, "seoDescription"),
-    imageUrl: optionalText(formData, "imageUrl"),
+    imageUrl: uploadedPrimary?.url ?? optionalText(formData, "imageUrl"),
     imageAlt: optionalText(formData, "imageAlt"),
+    galleryImages,
+    productDetails: productDetailsFromForm(formData),
+    scopeOfDelivery: lineItems(formData, "scopeOfDelivery"),
+    faqs: faqsFromForm(formData),
     variantName: optionalText(formData, "variantName"),
     variantSlug: optionalText(formData, "variantSlug"),
     dailyRate: Number(text(formData, "dailyRate")),
@@ -82,7 +210,7 @@ export async function createProductAction(formData: FormData) {
   const session = await requireAdminPage();
   redirectIfNoDatabase("/admin/products/new");
 
-  const product = await createAdminProduct(productPayloadFromForm(formData));
+  const product = await createAdminProduct(await productPayloadFromForm(formData));
   await recordAuditLog(session, {
     action: "product.create",
     entityType: "Product",
@@ -99,7 +227,7 @@ export async function updateProductAction(id: string, formData: FormData) {
   const session = await requireAdminPage();
   redirectIfNoDatabase(`/admin/products/${id}`);
 
-  const product = await updateAdminProduct(id, productPayloadFromForm(formData));
+  const product = await updateAdminProduct(id, await productPayloadFromForm(formData));
   await recordAuditLog(session, {
     action: "product.update",
     entityType: "Product",

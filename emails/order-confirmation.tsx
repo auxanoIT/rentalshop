@@ -1,5 +1,6 @@
 import {
   Body,
+  Button,
   Container,
   Head,
   Heading,
@@ -14,11 +15,13 @@ import { formatNaira } from "@/lib/utils";
 export default function OrderConfirmationEmail({
   name,
   reference,
-  total
+  total,
+  trackingUrl
 }: {
   name: string;
   reference: string;
   total: number;
+  trackingUrl?: string;
 }) {
   return (
     <Html>
@@ -37,9 +40,31 @@ export default function OrderConfirmationEmail({
             <Text style={{ fontSize: 24, fontWeight: 700, margin: "8px 0 0" }}>{formatNaira(total)}</Text>
           </Section>
           <Text>
-            An admin will review payment, documents, inventory, delivery, and any security deposit
+            An admin will review payment, documents, inventory, and delivery
             requirement before fulfilment.
           </Text>
+          {trackingUrl ? (
+            <>
+              <Button
+                href={trackingUrl}
+                style={{
+                  backgroundColor: "#087443",
+                  borderRadius: 8,
+                  color: "#ffffff",
+                  display: "inline-block",
+                  fontWeight: 700,
+                  marginTop: 12,
+                  padding: "12px 18px",
+                  textDecoration: "none"
+                }}
+              >
+                Track your rental
+              </Button>
+              <Text style={{ color: "#5d6a62", fontSize: 13 }}>
+                Keep this private link. It lets you view order updates without creating an account.
+              </Text>
+            </>
+          ) : null}
         </Container>
       </Body>
     </Html>

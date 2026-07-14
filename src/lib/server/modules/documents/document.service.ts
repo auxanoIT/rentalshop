@@ -7,6 +7,10 @@ import {
   listDocuments,
   updateDocumentReview
 } from "@/lib/server/modules/documents/document.repository";
+import {
+  addOrderTimelineEvent,
+  sendCustomerTrackingUpdate
+} from "@/lib/server/modules/orders/tracking.service";
 import { getPrivateSignedUrl, uploadPrivateObject } from "@/lib/server/modules/storage/r2.service";
 
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
@@ -50,13 +54,24 @@ export async function uploadCustomerDocument(formData: FormData) {
   const key = `documents/${fields.customerId}/${Date.now()}-${safeName}`;
   await uploadPrivateObject({ key, body: buffer, contentType: file.type });
 
-  return createDocumentRecord({
+  const document = await createDocumentRecord({
     ...fields,
     fileKey: key,
     fileName: safeName,
     mimeType: file.type,
     sizeBytes: file.size
   });
+
+  if (fields.orderId) {
+    await addOrderTimelineEvent({
+      orderId: fields.orderId,
+      key: "document-uploaded",
+      title: "Document received",
+      body: "Your identity document has been received and is waiting for admin review."
+    });
+  }
+
+  return document;
 }
 
 const documentReviewSchema = z.object({
@@ -65,7 +80,43 @@ const documentReviewSchema = z.object({
 });
 
 export async function updateAdminDocumentReview(id: string, payload: unknown) {
-  return updateDocumentReview(id, documentReviewSchema.parse(payload));
+  const document = await updateDocumentReview(id, documentReviewSchema.parse(payload));
+
+  if (document.orderId) {
+    const messages = {
+      VALID: {
+        title: "Identity approved",
+        message: "your identity document has been approved by ITShop.",
+        eventTitle: "Identity approved"
+      },
+      INVALID: {
+        title: "Identity document not approved",
+        message: "your identity document could not be approved. ITShop may request another document.",
+        eventTitle: "Document not approved"
+      },
+      NEEDS_RESUBMISSION: {
+        title: "Identity document needs resubmission",
+        message: "please resubmit your identity document so ITShop can continue reviewing your rental.",
+        eventTitle: "Document resubmission needed"
+      },
+      SENT_BY_EMAIL: {
+        title: "Document received by email",
+        message: "ITShop has marked your identity document as received by email.",
+        eventTitle: "Document received by email"
+      }
+    } as const;
+    const update = messages[document.reviewStatus as keyof typeof messages];
+    if (update) {
+      await sendCustomerTrackingUpdate({
+        orderId: document.orderId,
+        key: `document-${document.reviewStatus.toLowerCase()}`,
+        ...update,
+        skipIfAlreadySent: true
+      });
+    }
+  }
+
+  return document;
 }
 
 export async function listAdminDocuments() {

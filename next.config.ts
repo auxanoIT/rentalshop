@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "20mb"
+    }
+  },
   images: {
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",
@@ -14,6 +20,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "rent.itshop.ng"
+      },
+      {
+        protocol: "https",
+        hostname: "assets.rent.itshop.ng"
       }
     ]
   }

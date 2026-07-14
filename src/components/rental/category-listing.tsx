@@ -247,7 +247,7 @@ export function CategoryListing({ products, initialRentalPlan = "24" }: Category
               >
                 <div className="relative aspect-[4/3] bg-muted">
                   {product.monthlyRate ? (
-                    <Badge className="absolute left-3 top-3 z-10 bg-rose-600 text-white">Deal</Badge>
+                    <Badge className="absolute left-3 top-3 z-10 bg-primary text-primary-foreground">Deal</Badge>
                   ) : null}
                   <Image
                     src={product.image}

@@ -47,6 +47,16 @@ export function RentalFlowPanel({ product }: { product: LaunchProduct }) {
     [defaultVariant, product.variants, selectedVariantSlug]
   );
   const localDays = daysBetween(startDate, returnDate);
+  const availableQty = selectedVariant?.availableQty ?? product.availableQty;
+  const hasKnownStock = product.status === "ACTIVE" && Number.isFinite(availableQty);
+  const isOutOfStock = hasKnownStock && availableQty <= 0;
+  const exceedsStock = hasKnownStock && availableQty > 0 && quantity > availableQty;
+  const needsStockRequest = isOutOfStock || exceedsStock;
+  const stockMessage = isOutOfStock
+    ? "This item is currently out of stock. You can still submit a request and admin will confirm availability or suggest an alternative."
+    : exceedsStock
+      ? `Only ${availableQty} ${availableQty === 1 ? "unit is" : "units are"} currently shown in stock. You can still request ${quantity}; admin will confirm availability before delivery.`
+      : "";
 
   async function validateSelection() {
     setError("");
@@ -97,7 +107,8 @@ export function RentalFlowPanel({ product }: { product: LaunchProduct }) {
         name: selectedVariant?.name ?? product.name,
         dailyRate: selectedVariant?.dailyRate ?? product.dailyRate,
         image: product.image,
-        quantity
+        quantity,
+        availableQty
       });
       if (action === "rent") {
         router.push("/checkout");
@@ -141,8 +152,15 @@ export function RentalFlowPanel({ product }: { product: LaunchProduct }) {
             type="number"
             min={1}
             value={quantity}
+            className={needsStockRequest ? "border-destructive focus-visible:ring-destructive" : undefined}
             onChange={(event) => setQuantity(Math.max(1, Number(event.target.value)))}
           />
+          {needsStockRequest ? <p className="text-sm leading-6 text-destructive">{stockMessage}</p> : null}
+          {hasKnownStock && !needsStockRequest ? (
+            <p className="text-xs text-muted-foreground">
+              {availableQty} {availableQty === 1 ? "unit" : "units"} currently in stock.
+            </p>
+          ) : null}
         </div>
         <div className="grid gap-2">
           <Label htmlFor={`purpose-${product.id}`}>Purpose</Label>
@@ -208,9 +226,7 @@ export function RentalFlowPanel({ product }: { product: LaunchProduct }) {
               <span>{formatNaira(result.total)}</span>
             </div>
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            Security deposit is reviewed separately by admin and is not included in this total.
-          </p>
+         
         </div>
       ) : null}
 
@@ -222,11 +238,11 @@ export function RentalFlowPanel({ product }: { product: LaunchProduct }) {
           disabled={!!loadingAction || localDays <= 0}
         >
           {loadingAction === "add" ? <Loader2 className="animate-spin" aria-hidden /> : <ShoppingCart aria-hidden />}
-          Add to cart
+          {needsStockRequest ? "Add stock request" : "Add to cart"}
         </Button>
         <Button type="button" onClick={() => addConfiguredItem("rent")} disabled={!!loadingAction || localDays <= 0}>
           {loadingAction === "rent" ? <Loader2 className="animate-spin" aria-hidden /> : null}
-          Rent now
+          {needsStockRequest ? "Request extra units" : "Rent now"}
         </Button>
       </div>
     </div>

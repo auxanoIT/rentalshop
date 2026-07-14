@@ -1,5 +1,6 @@
 import { createCategoryAction, updateCategoryAction } from "@/app/admin/actions";
 import { AdminShell } from "@/components/admin/admin-shell";
+import { AutoSlugInput } from "@/components/admin/auto-slug-input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -58,7 +59,14 @@ export default async function AdminCategoriesPage({
                       </div>
                       <div className="grid gap-2">
                         <Label htmlFor={`category-slug-${category.id}`}>Slug</Label>
-                        <Input id={`category-slug-${category.id}`} name="slug" defaultValue={category.slug} disabled={!databaseReady} required />
+                        <AutoSlugInput
+                          id={`category-slug-${category.id}`}
+                          name="slug"
+                          sourceInputId={`category-name-${category.id}`}
+                          defaultValue={category.slug}
+                          disabled={!databaseReady}
+                          required
+                        />
                       </div>
                     </div>
                     <div className="grid gap-2">
@@ -101,7 +109,7 @@ export default async function AdminCategoriesPage({
           </div>
           <div className="grid gap-2">
             <Label htmlFor="slug">Slug</Label>
-            <Input id="slug" name="slug" required />
+            <AutoSlugInput id="slug" name="slug" sourceInputId="name" required />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="description">Description</Label>

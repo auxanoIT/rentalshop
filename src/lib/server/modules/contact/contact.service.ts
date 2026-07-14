@@ -32,3 +32,39 @@ export async function createContactSubmission(payload: unknown) {
 
   return submission;
 }
+
+export async function listContactSubmissions({
+  page = 1,
+  pageSize = 20,
+}: {
+  page?: number;
+  pageSize?: number;
+} = {}) {
+  const safePage = Math.max(1, Math.floor(page));
+  const safePageSize = Math.min(50, Math.max(1, Math.floor(pageSize)));
+
+  if (!hasDatabaseUrl()) {
+    return { items: [], page: safePage, hasNext: false };
+  }
+
+  const submissions = await getPrisma().contactSubmission.findMany({
+    orderBy: { createdAt: "desc" },
+    skip: (safePage - 1) * safePageSize,
+    take: safePageSize + 1,
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      phone: true,
+      subject: true,
+      message: true,
+      createdAt: true,
+    },
+  });
+
+  return {
+    items: submissions.slice(0, safePageSize),
+    page: safePage,
+    hasNext: submissions.length > safePageSize,
+  };
+}

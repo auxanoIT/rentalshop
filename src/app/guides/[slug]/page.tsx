@@ -32,7 +32,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       ? sanityGuide.body
       : [
           "Start by confirming quantity, rental dates, delivery city, software requirements, and the specification level each participant needs. For business and training rentals, standardising specifications reduces setup friction.",
-          "Use the calculator on product pages to estimate rental charges, then submit checkout details with the rental agreement accepted. Admin review covers documents, security deposit, delivery, and return logistics."
+          "Use the calculator on product pages to estimate rental charges, then submit checkout details with the rental agreement accepted. Admin review covers documents,  delivery, and return logistics."
         ];
   const relatedPages =
     sanityGuide?.relatedPages.length

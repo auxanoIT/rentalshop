@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { getPrisma, hasDatabaseUrl } from "@/lib/server/db/prisma";
+import { sendCustomerTrackingUpdate } from "@/lib/server/modules/orders/tracking.service";
 import { paymentStatuses } from "@/lib/server/modules/orders/order.status";
 
 export { paymentStatuses };
@@ -61,6 +62,15 @@ export async function markPaymentPaid(reference: string, rawResponse: unknown) {
     }
   });
 
+  await sendCustomerTrackingUpdate({
+    orderId: payment.orderId,
+    key: "payment-paid",
+    title: "Payment confirmed",
+    message: "your rental payment has been confirmed.",
+    eventTitle: "Payment confirmed",
+    skipIfAlreadySent: true
+  });
+
   return payment;
 }
 
@@ -78,7 +88,7 @@ export async function updatePaymentStatus(id: string, payload: unknown) {
   const { status } = paymentStatusUpdateSchema.parse(payload);
   const prisma = getPrisma();
 
-  return prisma.$transaction(async (tx) => {
+  const payment = await prisma.$transaction(async (tx) => {
     const payment = await tx.payment.update({
       where: { id },
       data: { status },
@@ -98,4 +108,17 @@ export async function updatePaymentStatus(id: string, payload: unknown) {
       include: { order: { include: { customer: true } } }
     });
   });
+
+  if (status === "PAID") {
+    await sendCustomerTrackingUpdate({
+      orderId: payment.orderId,
+      key: "payment-paid",
+      title: "Payment confirmed",
+      message: "your rental payment has been confirmed.",
+      eventTitle: "Payment confirmed",
+      skipIfAlreadySent: true
+    });
+  }
+
+  return payment;
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { getTrackingUrlByReference } from "@/lib/server/modules/orders/tracking.service";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -13,9 +14,14 @@ export const metadata = buildMetadata({
 export default async function PaymentSuccessPage({
   searchParams
 }: {
-  searchParams: Promise<{ reference?: string }>;
+  searchParams: Promise<{ reference?: string; track?: string; trxref?: string; paystackReference?: string }>;
 }) {
   const params = await searchParams;
+  const reference = params.reference ?? params.paystackReference ?? params.trxref;
+  const trackingUrl =
+    params.track ??
+    (reference ? await getTrackingUrlByReference(reference) : null) ??
+    null;
 
   return (
     <main className="container-page py-16">
@@ -25,12 +31,19 @@ export default async function PaymentSuccessPage({
         <p className="mt-3 leading-7 text-muted-foreground">
           Admin will verify payment, documents, inventory, delivery, and deposit details before fulfilment.
         </p>
-        {params.reference ? (
-          <p className="mt-4 rounded-md bg-secondary p-3 font-mono text-sm">Reference: {params.reference}</p>
+        {reference ? (
+          <p className="mt-4 rounded-md bg-secondary p-3 font-mono text-sm">Reference: {reference}</p>
         ) : null}
-        <Button asChild className="mt-6">
-          <Link href="/equipment/laptops">Browse laptops</Link>
-        </Button>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {trackingUrl ? (
+            <Button asChild>
+              <Link href={trackingUrl}>Track your rental</Link>
+            </Button>
+          ) : null}
+          <Button asChild variant={trackingUrl ? "outline" : "default"}>
+            <Link href="/equipment/laptops">Browse laptops</Link>
+          </Button>
+        </div>
       </div>
     </main>
   );

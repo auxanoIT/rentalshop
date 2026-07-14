@@ -4,6 +4,7 @@ import {
   CreditCard,
   FileCheck,
   Home,
+  Inbox,
   Laptop,
   PackageCheck,
   RotateCcw,
@@ -14,6 +15,7 @@ import {
 import Link from "next/link";
 
 import { AdminLogoutButton } from "@/components/admin/admin-logout-button";
+import { SiteLogo } from "@/components/site/site-logo";
 import { type AdminSession } from "@/lib/server/auth/session";
 
 const adminNav = [
@@ -23,6 +25,7 @@ const adminNav = [
   { href: "/admin/pricing-rules", label: "Pricing", icon: ClipboardList },
   { href: "/admin/inventory", label: "Inventory", icon: PackageCheck },
   { href: "/admin/orders", label: "Orders", icon: ClipboardList },
+  { href: "/admin/enquiries", label: "Enquiries", icon: Inbox },
   { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/documents", label: "Documents", icon: FileCheck },
   { href: "/admin/payments", label: "Payments", icon: CreditCard },
@@ -44,7 +47,9 @@ export function AdminShell({
       <div className="mb-6 flex flex-col gap-4 rounded-lg border bg-card p-4 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-sm text-muted-foreground">Admin dashboard</p>
-          <h1 className="text-xl font-semibold">ITShop Equipment Leasing</h1>
+          <h1 className="mt-1">
+            <SiteLogo imageClassName="h-10" />
+          </h1>
         </div>
         <div className="flex items-center gap-3">
           <span className="text-sm text-muted-foreground">{session.name}</span>

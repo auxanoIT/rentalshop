@@ -1,40 +1,47 @@
-import { Laptop, Menu, ShoppingCart } from "lucide-react";
+import { Menu, Phone, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 
+import { HeaderSearch } from "@/components/site/header-search";
+import { SiteLogo } from "@/components/site/site-logo";
 import { Button } from "@/components/ui/button";
+import { launchProducts } from "@/lib/catalog";
+import { rentalCategoryCards } from "@/lib/rental-categories";
 
 const navItems = [
   { href: "/equipment/laptops", label: "Laptops" },
   { href: "/laptop-rental-lagos", label: "Lagos" },
   { href: "/bulk-laptop-rental", label: "Bulk rental" },
   { href: "/laptop-rental-price", label: "Prices" },
-  { href: "/how-it-works", label: "How it works" },
   { href: "/faq", label: "FAQ" }
 ];
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-      <div className="container-page flex min-h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <Laptop className="h-5 w-5" aria-hidden />
-          </span>
-          <span className="leading-tight">
-            ITShop
-            <span className="block text-xs font-normal text-muted-foreground">Equipment Leasing</span>
-          </span>
+    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
+      <div className="container-page flex min-h-[92px] flex-wrap items-center justify-between gap-4 py-3 lg:flex-nowrap">
+        <Link href="/" className="flex shrink-0 items-center">
+          <SiteLogo imageClassName="h-12" />
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium lg:flex">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="text-muted-foreground hover:text-foreground">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <a
+          href="tel:+2348062218546"
+          className="hidden shrink-0 items-center gap-3 text-sm font-medium xl:flex"
+        >
+          <Phone className="h-8 w-8" aria-hidden />
+          <span className="leading-tight">
+            <span className="block text-xs text-muted-foreground">Contact us 24/7</span>
+            <span className="block text-base font-semibold">+234 806 221 8546</span>
+          </span>
+        </a>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="order-3 w-full lg:order-none lg:flex lg:flex-1 lg:justify-center">
+          <HeaderSearch products={launchProducts} categories={rentalCategoryCards} />
+        </div>
+
+        <div className="hidden shrink-0 items-center gap-2 md:flex">
+          <Button asChild variant="outline">
+            <Link href="/how-it-works">How it works</Link>
+          </Button>
           <Button asChild variant="outline">
             <Link href="/cart">
               <ShoppingCart aria-hidden />
@@ -58,6 +65,9 @@ export function SiteHeader() {
                   {item.label}
                 </Link>
               ))}
+              <Link href="/how-it-works" className="rounded-md px-3 py-2 text-sm hover:bg-muted">
+                How it works
+              </Link>
               <Link href="/cart" className="rounded-md px-3 py-2 text-sm hover:bg-muted">
                 Cart
               </Link>

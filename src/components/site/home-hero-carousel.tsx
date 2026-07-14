@@ -34,7 +34,7 @@ const heroSlides = [
       "Need stronger specs for design, coding, business tasks, or team projects? Request the right laptop for the job.",
     cta: "Request Special Specs",
     href: "/equipment/laptops/special-laptop-specification-request",
-    image: "/images/hero/power-heavy-work.webp",
+    image: "/images/hero/power-heavy-work-v3.png",
     alt: "African software and design professionals using high-performance laptops"
   }
 ];
@@ -81,7 +81,7 @@ export function HomeHeroCarousel() {
                       sizes="(min-width: 768px) 1180px, 100vw"
                     />
                   </div>
-                  <div className="absolute inset-0 hidden bg-gradient-to-r from-white via-white/90 to-white/10 md:block" />
+                  <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,#fff_0%,rgba(255,255,255,0.96)_32%,rgba(255,255,255,0.68)_43%,transparent_58%)] md:block" />
                   <div className="relative z-10 flex flex-col justify-center p-6 sm:p-8 md:min-h-[520px] md:max-w-[560px] lg:p-12">
                     <h1 className="max-w-xl text-4xl font-semibold leading-tight text-foreground md:text-5xl lg:text-6xl">
                       {slide.title}

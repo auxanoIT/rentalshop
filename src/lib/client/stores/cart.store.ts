@@ -12,6 +12,7 @@ export type CartItem = {
   dailyRate: number;
   image: string;
   quantity: number;
+  availableQty?: number;
 };
 
 type CartStore = {

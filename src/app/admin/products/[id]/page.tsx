@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 
 import { updateProductAction } from "@/app/admin/actions";
 import { AdminShell } from "@/components/admin/admin-shell";
+import { AutoSlugInput } from "@/components/admin/auto-slug-input";
+import { ProductImageFields } from "@/components/admin/product-image-fields";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,6 +16,23 @@ import { hasDatabaseUrl } from "@/lib/server/db/prisma";
 import { getCategories } from "@/lib/server/modules/categories/category.service";
 import { getAdminProduct } from "@/lib/server/modules/products/product.service";
 import { formatNaira } from "@/lib/utils";
+
+function formatExtraGalleryImages(product: Awaited<ReturnType<typeof getAdminProduct>>) {
+  const images = product.galleryImages?.slice(1) ?? [];
+  return images.map((image) => `${image.src} | ${image.alt}`).join("\n");
+}
+
+function formatProductDetails(product: Awaited<ReturnType<typeof getAdminProduct>>) {
+  return product.productDetails?.map((detail) => `${detail.label}: ${detail.value}`).join("\n") ?? "";
+}
+
+function formatScopeOfDelivery(product: Awaited<ReturnType<typeof getAdminProduct>>) {
+  return product.scopeOfDelivery?.join("\n") ?? "";
+}
+
+function formatProductFaqs(product: Awaited<ReturnType<typeof getAdminProduct>>) {
+  return product.faqs?.map((faq) => `${faq.question} | ${faq.answer}`).join("\n") ?? "";
+}
 
 export default async function AdminProductDetailPage({
   params,
@@ -80,7 +99,7 @@ export default async function AdminProductDetailPage({
         <div className="grid gap-2 md:grid-cols-2">
           <div className="grid gap-2">
             <Label htmlFor="slug">Slug</Label>
-            <Input id="slug" name="slug" defaultValue={product.slug} required />
+            <AutoSlugInput id="slug" name="slug" sourceInputId="name" defaultValue={product.slug} required />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="categoryId">Category</Label>
@@ -140,15 +159,40 @@ export default async function AdminProductDetailPage({
             <Input id="seoDescription" name="seoDescription" defaultValue={product.seoDescription} />
           </div>
         </div>
-        <div className="grid gap-2 md:grid-cols-2">
-          <div className="grid gap-2">
-            <Label htmlFor="imageUrl">Primary image URL</Label>
-            <Input id="imageUrl" name="imageUrl" type="url" defaultValue={product.image} />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="imageAlt">Image alt text</Label>
-            <Input id="imageAlt" name="imageAlt" defaultValue={product.imageAlt} />
-          </div>
+        <ProductImageFields
+          primaryImageUrl={product.image}
+          primaryImageAlt={product.imageAlt}
+          galleryImages={formatExtraGalleryImages(product)}
+        />
+        <div className="grid gap-2">
+          <Label htmlFor="productDetails">Product details</Label>
+          <Textarea
+            id="productDetails"
+            name="productDetails"
+            defaultValue={formatProductDetails(product)}
+            placeholder={"Processor: Intel Core i5\nMemory: 8GB RAM\nStorage: 256GB SSD"}
+          />
+          <p className="text-xs text-muted-foreground">One detail per line. Use Label: value.</p>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="scopeOfDelivery">Scope of delivery</Label>
+          <Textarea
+            id="scopeOfDelivery"
+            name="scopeOfDelivery"
+            defaultValue={formatScopeOfDelivery(product)}
+            placeholder={"Laptop\nPower adapter\nProtective delivery bag"}
+          />
+          <p className="text-xs text-muted-foreground">One included item per line.</p>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="productFaqs">Product FAQs</Label>
+          <Textarea
+            id="productFaqs"
+            name="productFaqs"
+            defaultValue={formatProductFaqs(product)}
+            placeholder={"Can I rent this laptop for exams? | Yes, it is suitable for CBT exams and standard school work.\nIs delivery included? | Delivery is reviewed separately before final confirmation."}
+          />
+          <p className="text-xs text-muted-foreground">One FAQ per line. Use Question | Answer.</p>
         </div>
         <div className="grid gap-2 md:grid-cols-2">
           <div className="grid gap-2">
@@ -157,7 +201,12 @@ export default async function AdminProductDetailPage({
           </div>
           <div className="grid gap-2">
             <Label htmlFor="variantSlug">Primary variant slug</Label>
-            <Input id="variantSlug" name="variantSlug" defaultValue={primaryVariant?.slug ?? product.slug} />
+            <AutoSlugInput
+              id="variantSlug"
+              name="variantSlug"
+              sourceInputId="variantName"
+              defaultValue={primaryVariant?.slug ?? product.slug}
+            />
           </div>
         </div>
         <div className="grid gap-2 md:grid-cols-4">

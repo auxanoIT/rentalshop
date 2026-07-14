@@ -13,6 +13,31 @@ export const productCreateSchema = z.object({
   seoDescription: z.string().optional(),
   imageUrl: z.string().url().optional().or(z.literal("")),
   imageAlt: z.string().optional(),
+  galleryImages: z
+    .array(
+      z.object({
+        src: z.string().url(),
+        alt: z.string().optional().default("")
+      })
+    )
+    .default([]),
+  productDetails: z
+    .array(
+      z.object({
+        label: z.string().min(1),
+        value: z.string().min(1)
+      })
+    )
+    .default([]),
+  scopeOfDelivery: z.array(z.string().min(1)).default([]),
+  faqs: z
+    .array(
+      z.object({
+        question: z.string().min(1),
+        answer: z.string().min(1)
+      })
+    )
+    .default([]),
   variantName: z.string().optional(),
   variantSlug: z.string().optional(),
   dailyRate: z.coerce.number().nonnegative(),

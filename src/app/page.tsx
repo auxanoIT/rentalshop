@@ -1,13 +1,32 @@
-import { BadgeCheck, Banknote, Building2, CalendarDays, ShieldCheck, Truck } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Banknote,
+  Building2,
+  CalendarDays,
+  Laptop,
+  Monitor,
+  Printer,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
 import Link from "next/link";
 
 import { JsonLd } from "@/components/json-ld";
-import { ProductCard } from "@/components/rental/product-card";
+import { HowItWorksSteps } from "@/components/seo/how-it-works-steps";
+import { BrandCarousel } from "@/components/site/brand-carousel";
 import { CategoryCarousel } from "@/components/site/category-carousel";
+import { HomeFaqAiSeo, homeRentalFaqs } from "@/components/site/home-faq-ai-seo";
+import { HomeCustomSpecPromo } from "@/components/site/home-custom-spec-promo";
+import { HomePopularProducts } from "@/components/site/home-popular-products";
 import { HomeHeroCarousel } from "@/components/site/home-hero-carousel";
+import { HomeRentSafely } from "@/components/site/home-rent-safely";
+import { HomeRentalEstimator } from "@/components/site/home-rental-estimator";
+import { LeadMagnetPopup } from "@/components/site/lead-magnet-popup";
+import { UseCaseStrip } from "@/components/site/use-case-strip";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { organizationJsonLd } from "@/lib/seo";
+import { faqJsonLd, organizationJsonLd } from "@/lib/seo";
+import { getActiveLeadMagnetFromSanity } from "@/lib/sanity/queries";
 import { getPublicProducts } from "@/lib/server/modules/products/product.service";
 
 const trustItems = [
@@ -15,24 +34,80 @@ const trustItems = [
   { icon: BadgeCheck, label: "Verified devices" },
   { icon: Truck, label: "Delivery support" },
   { icon: CalendarDays, label: "Flexible rental dates" },
-  { icon: ShieldCheck, label: "Document review" }
+  { icon: ShieldCheck, label: "Document review" },
 ];
 
+const gettingStartedSteps = [
+  {
+    title: "Choose your tech",
+    description:
+      "Pick the laptop or IT equipment, quantity, and rental period that fits your work.",
+    image: "/images/how-it-works/step-choose-clean.webp",
+    imageAlt:
+      "Nigerian professional comparing rental laptop options before placing an ITShop order",
+    badge: "Flexible terms",
+  },
+  {
+    title: "Check out",
+    description:
+      "Submit your contact details, delivery address, rental purpose, and payment preference.",
+    image: "/images/how-it-works/step-checkout-clean.webp",
+    imageAlt:
+      "Nigerian customer completing identity and checkout details for a laptop rental",
+    badge: "No account needed",
+  },
+  {
+    title: "Use it, love it",
+    description:
+      "ITShop confirms your order, prepares the devices, and coordinates delivery.",
+    image: "/images/how-it-works/step-delivery-clean.webp",
+    imageAlt:
+      "ITShop delivery support handing a laptop rental package to a Nigerian business customer",
+    badge: "Delivery support",
+  },
+  {
+    title: "Return and review",
+    description:
+      "Return the equipment on the agreed date for inspection and order closure.",
+    image: "/images/how-it-works/step-return-clean.webp",
+    imageAlt:
+      "ITShop technician inspecting a returned laptop before closing a rental order",
+    badge: "Checked returns",
+  },
+];
+
+function isoDateAfter(days: number) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
 export default async function HomePage() {
-  const products = (await getPublicProducts()).filter(
-    (product) => product.categorySlug === "laptops" && product.status === "ACTIVE"
+  const [products, leadMagnet] = await Promise.all([
+    getPublicProducts(),
+    getActiveLeadMagnetFromSanity()
+  ]);
+  const rentalProducts = products.filter(
+    (product) =>
+      product.categorySlug === "laptops" &&
+      ["ACTIVE", "REQUEST_ONLY"].includes(product.status),
   );
+  const popularProducts = rentalProducts.slice(0, 4);
 
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={faqJsonLd(homeRentalFaqs)} />
       <main>
         <HomeHeroCarousel />
 
         <section className="border-b bg-card">
           <div className="container-page grid gap-3 py-5 sm:grid-cols-2 lg:grid-cols-5">
             {trustItems.map((item) => (
-              <div key={item.label} className="flex items-center gap-2 text-sm font-medium">
+              <div
+                key={item.label}
+                className="flex items-center gap-2 text-sm font-medium"
+              >
                 <item.icon className="h-4 w-4 text-primary" aria-hidden />
                 {item.label}
               </div>
@@ -42,89 +117,80 @@ export default async function HomePage() {
 
         <CategoryCarousel />
 
-        <section className="container-page py-12">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="text-sm font-semibold text-primary">Laptop rental Nigeria</p>
-              <h2 className="mt-2 text-2xl font-semibold md:text-3xl">Launch laptop rental products</h2>
-            </div>
-            <Button asChild variant="outline">
-              <Link href="/laptop-rental-price">View pricing page</Link>
-            </Button>
-          </div>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {products.map((product, index) => (
-              <ProductCard key={product.id} product={product} priority={index === 0} />
-            ))}
-          </div>
-        </section>
+        <UseCaseStrip />
 
-        <section className="border-y bg-card">
-          <div className="container-page py-12">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-primary">How it works</p>
-              <h2 className="mt-2 text-2xl font-semibold md:text-3xl">A direct rental flow for busy teams</h2>
-            </div>
-            <div className="mt-6 grid gap-4 md:grid-cols-4">
-              {[
-                "Choose equipment and dates",
-                "Submit guest checkout details",
-                "Pay online or request bank transfer",
-                "Admin verifies, delivers, and tracks return"
-              ].map((step, index) => (
-                <Card key={step}>
-                  <CardContent className="p-5">
-                    <span className="font-mono text-sm text-primary">0{index + 1}</span>
-                    <h3 className="mt-3 font-semibold">{step}</h3>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
+        <HomePopularProducts products={popularProducts} />
 
-        <section className="container-page grid gap-6 py-12 lg:grid-cols-[0.8fr_1fr]">
-          <div>
-            <p className="text-sm font-semibold text-primary">SEO rental cluster</p>
-            <h2 className="mt-2 text-2xl font-semibold md:text-3xl">Built for laptop rental searches</h2>
-            <p className="mt-3 text-muted-foreground">
-              The site launches with commercial pages for Lagos rental, training, CBT exams, bulk laptop
-              rental, rental pricing, and broader IT equipment rental in Nigeria.
-            </p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {[
-              ["/laptop-rental-lagos", "Laptop rental Lagos"],
-              ["/laptop-rental-for-training", "Training laptop rental"],
-              ["/bulk-laptop-rental", "Bulk laptop rental"],
-              ["/laptop-rental-for-cbt-exams", "CBT exam laptop rental"],
-              ["/laptop-rental-price", "Laptop rental price"],
-              ["/it-equipment-rental-nigeria", "IT equipment rental Nigeria"]
-            ].map(([href, label]) => (
-              <Link key={href} href={href} className="rounded-lg border bg-card p-4 font-medium hover:border-primary">
-                {label}
-              </Link>
-            ))}
-          </div>
-        </section>
+        <BrandCarousel />
 
-        <section className="border-t bg-card">
-          <div className="container-page flex flex-col justify-between gap-6 py-10 md:flex-row md:items-center">
-            <div>
-              <h2 className="text-2xl font-semibold">Need 10+ laptops or a custom spec?</h2>
-              <p className="mt-2 text-muted-foreground">
-                Send quantity, dates, city, software needs, and preferred specifications for admin review.
+        <HomeCustomSpecPromo />
+
+        <HomeRentSafely />
+
+        <HowItWorksSteps
+          heading="Getting Started with ITShop"
+          steps={gettingStartedSteps}
+          ctaLabel="Find out more"
+          ctaHref="/how-it-works"
+        />
+
+        <HomeRentalEstimator
+          products={rentalProducts}
+          defaultStartDate={isoDateAfter(1)}
+          defaultReturnDate={isoDateAfter(8)}
+        />
+
+        <HomeFaqAiSeo />
+
+        <section className="relative isolate overflow-hidden border-y border-[#0e6943] bg-[#075b37] text-white">
+          <div
+            className="pointer-events-none absolute inset-0 -z-10 opacity-[0.08]"
+            aria-hidden
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
+              backgroundSize: "42px 42px",
+            }}
+          />
+
+          <div className="container-page grid gap-8 py-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-14">
+            <div className="max-w-3xl">
+              <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
+                Need 10+ laptops or a custom spec?
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-white/75 md:text-lg">
+                Send quantity, dates, city, software needs, and preferred
+                specifications for admin review.
               </p>
             </div>
-            <Button asChild size="lg">
-              <Link href="/contact">
-                Send request
-                <Building2 aria-hidden />
-              </Link>
-            </Button>
+
+            <div className="flex flex-col items-start gap-5 lg:items-end">
+              <div className="flex items-center gap-2" aria-hidden>
+                {[Laptop, Monitor, Printer, Building2].map((Icon, index) => (
+                  <span
+                    key={index}
+                    className="grid h-10 w-10 place-items-center border border-white/20 bg-white/10 text-white/90"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                ))}
+              </div>
+
+              <Button
+                asChild
+                size="lg"
+                className="min-h-14 bg-white px-7 text-base text-[#075b37] shadow-lg shadow-black/10 hover:bg-[#e9f5ef]"
+              >
+                <Link href="/contact">
+                  Send request
+                  <ArrowRight aria-hidden />
+                </Link>
+              </Button>
+            </div>
           </div>
         </section>
       </main>
+      <LeadMagnetPopup offer={leadMagnet} />
     </>
   );
 }

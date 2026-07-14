@@ -25,7 +25,7 @@ export default function Image() {
         <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.05, marginTop: 28 }}>
           IT equipment rental in Nigeria
         </div>
-        <div style={{ fontSize: 30, color: "#46524a", marginTop: 28 }}>
+        <div style={{ fontSize: 30, color: "#647067", marginTop: 28 }}>
           Laptop rental, bulk rental, training, CBT exams, and temporary teams.
         </div>
       </div>

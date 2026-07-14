@@ -1,6 +1,10 @@
 import { formatNaira } from "@/lib/utils";
 
-export function orderConfirmationText(params: { name: string; reference: string; total: number }) {
+export function orderConfirmationText(params: {
+  name: string;
+  reference: string;
+  total: number;
+}) {
   return `Hello ${params.name},
 
 Your ITShop rental request ${params.reference} has been received.

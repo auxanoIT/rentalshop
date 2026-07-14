@@ -1,0 +1,131 @@
+export type PolicyBlock = {
+  style?: string;
+  listItem?: string;
+  text: string;
+};
+
+export type PolicyPageContent = {
+  title: string;
+  slug: string;
+  seoTitle: string;
+  seoDescription: string;
+  body: PolicyBlock[];
+  lastUpdated?: string;
+  version?: string;
+  noIndex?: boolean;
+};
+
+export const fallbackPolicyPages: Record<string, PolicyPageContent> = {
+  "terms-and-conditions": {
+    title: "Terms and Conditions",
+    slug: "terms-and-conditions",
+    seoTitle: "Terms and Conditions | ITShop Equipment Leasing",
+    seoDescription:
+      "Read the terms and conditions for renting laptops and IT equipment from ITShop Equipment Leasing in Nigeria.",
+    lastUpdated: "2026-07-07",
+    version: "1.0",
+    body: [
+      {
+        style: "h2",
+        text: "Use of ITShop rental services"
+      },
+      {
+        text:
+          "By using ITShop Equipment Leasing, requesting a quote, submitting checkout details, or renting equipment, you agree to provide accurate contact, delivery, rental-purpose, and payment information."
+      },
+      {
+        text:
+          "ITShop may review each order before approval. Availability, delivery schedule, payment confirmation, document review, security deposit, and device suitability may be confirmed by admin before release."
+      },
+      {
+        style: "h2",
+        text: "Rental pricing and payment"
+      },
+      {
+        text:
+          "Prices displayed on the website are rental estimates unless expressly confirmed in writing. Delivery fees, security deposits, damage fees, special configuration charges, and overdue fees may be reviewed separately where applicable."
+      },
+      {
+        text:
+          "Orders are not considered confirmed until payment, stock, rental dates, customer details, and any required documents have been reviewed and accepted."
+      },
+      {
+        style: "h2",
+        text: "Customer responsibility"
+      },
+      {
+        text:
+          "Customers are responsible for using rented equipment carefully, keeping it secure, and returning it on or before the agreed return date in the same working condition, subject to normal usage."
+      },
+      {
+        text:
+          "Loss, avoidable damage, late return, missing accessories, or unauthorised transfer of equipment may attract additional charges after inspection."
+      },
+      {
+        style: "h2",
+        text: "Returns, inspection, and order closure"
+      },
+      {
+        text:
+          "Returned devices may be inspected before an order is fully closed. ITShop may record device condition, missing items, damage, overdue days, or final settlement notes before confirming closure."
+      },
+      {
+        style: "h2",
+        text: "Changes to these terms"
+      },
+      {
+        text:
+          "ITShop may update these terms as the service grows. The latest version published on this page applies to website use and new rental requests."
+      }
+    ]
+  },
+  "rental-agreement": {
+    title: "Rental Agreement",
+    slug: "rental-agreement",
+    seoTitle: "Rental Agreement | ITShop Equipment Leasing",
+    seoDescription: "Read the rental agreement terms for ITShop Equipment Leasing.",
+    lastUpdated: "2026-07-07",
+    version: "1.0",
+    body: [
+      {
+        text:
+          "Customers must provide accurate rental details, contact information, delivery address, and verification documents when requested. Equipment remains the property of ITShop.ng or its equipment partners during the rental period."
+      },
+      {
+        text:
+          "Checkout totals estimate rental charges. Security deposit, delivery charges, damage fees, loss fees, and special configuration charges may be reviewed and communicated separately by admin."
+      },
+      {
+        text:
+          "Customers must return equipment on or before the return date in the same condition received, subject to normal usage. Admin inspection determines final closure."
+      }
+    ]
+  },
+  "delivery-return-policy": {
+    title: "Delivery and Return Policy",
+    slug: "delivery-return-policy",
+    seoTitle: "Delivery and Return Policy | ITShop Equipment Leasing",
+    seoDescription:
+      "Delivery, return, inspection, and closure policy for ITShop Equipment Leasing rentals.",
+    lastUpdated: "2026-07-07",
+    version: "1.0",
+    body: [
+      {
+        text:
+          "Delivery availability, schedule, and delivery fee are confirmed during admin review. Orders are not considered ready for delivery until payment, documents, inventory, and deposit notes are resolved."
+      },
+      {
+        text:
+          "Return schedules are tracked by admin. Returned devices may be marked as returned, under inspection, cleared, damaged, or lost depending on inspection outcome."
+      },
+      {
+        text:
+          "Overdue, damaged, or missing equipment can attract additional charges according to the final agreement communicated for the order."
+      }
+    ]
+  }
+};
+
+export function getFallbackPolicyPage(slug: string) {
+  return fallbackPolicyPages[slug] ?? null;
+}

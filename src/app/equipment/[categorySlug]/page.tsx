@@ -1,9 +1,11 @@
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
 import { JsonLd } from "@/components/json-ld";
 import { CategoryListing } from "@/components/rental/category-listing";
 import { RecentlyViewedProducts } from "@/components/rental/recently-viewed-products";
+import type { LaunchProduct } from "@/lib/catalog";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { getRentalCategoryBySlug, rentalCategoryCards } from "@/lib/rental-categories";
 import {
@@ -49,6 +51,21 @@ function getRentalPlan(searchParams: Record<string, string | string[] | undefine
   return directPlan || filterPlan || "24";
 }
 
+function getRecentlyViewedProducts(products: LaunchProduct[], cookieValue?: string) {
+  if (!cookieValue) return [];
+
+  try {
+    const parsed = JSON.parse(decodeURIComponent(cookieValue));
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed
+      .map((item) => products.find((product) => product.id === item?.id))
+      .filter((product): product is LaunchProduct => Boolean(product));
+  } catch {
+    return [];
+  }
+}
+
 export default async function CategoryPage({
   params,
   searchParams
@@ -58,6 +75,7 @@ export default async function CategoryPage({
 }) {
   const { categorySlug } = await params;
   const resolvedSearchParams = await searchParams;
+  const cookieStore = await cookies();
   const rentalCategory = getRentalCategoryBySlug(categorySlug);
   const category = await getPublicCategory(categorySlug);
   if (!category && !rentalCategory) notFound();
@@ -66,6 +84,10 @@ export default async function CategoryPage({
   const categoryProductSlugs = rentalCategory?.productCategorySlugs ?? [category?.slug ?? categorySlug];
   const matchedProducts = allProducts.filter((product) => categoryProductSlugs.includes(product.categorySlug));
   const products = rentalCategory && matchedProducts.length === 0 ? allProducts : matchedProducts;
+  const recentlyViewedProducts = getRecentlyViewedProducts(
+    allProducts,
+    cookieStore.get("itshop_recently_viewed")?.value
+  );
   const title = rentalCategory?.title ?? `${category?.name ?? "Equipment"} rental`;
   const description = rentalCategory?.description ?? category?.description ?? "";
   const routeSlug = rentalCategory?.slug ?? category?.slug ?? categorySlug;
@@ -94,7 +116,7 @@ export default async function CategoryPage({
         ])}
       />
       <main>
-        <section className="border-b bg-[#f7faf8]">
+        <section className="border-b bg-[#f6fbf8]">
           <div className="container-page py-10">
             <div className="max-w-3xl">
               <LinkBack />
@@ -113,13 +135,17 @@ export default async function CategoryPage({
             {seoSections.map((section) => (
               <div key={section.title}>
                 <h2 className="text-2xl font-semibold">{section.title}</h2>
-                <p className="mt-3 leading-7 text-muted-foreground">{section.body}</p>
+                <div className="mt-3 space-y-4 leading-7 text-muted-foreground">
+                  {(Array.isArray(section.body) ? section.body : [section.body]).map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
         </section>
 
-        <RecentlyViewedProducts />
+        <RecentlyViewedProducts products={recentlyViewedProducts} />
       </main>
     </>
   );

@@ -17,6 +17,9 @@ import { daysBetween, formatNaira } from "@/lib/utils";
 type SubmissionState = "idle" | "submitting" | "success" | "error";
 type PricingState = "idle" | "loading" | "ready" | "error";
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneCharactersPattern = /^\+?[0-9()\s-]+$/;
+
 type PricingLine = {
   productSlug: string;
   quantity: number;
@@ -52,6 +55,11 @@ export function CheckoutForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const rentalDays = daysBetween(startDate, returnDate);
   const orderQuantity = useMemo(() => items.reduce((sum, item) => sum + item.quantity, 0), [items]);
+  const stockRequestItems = useMemo(
+    () => items.filter((item) => item.availableQty !== undefined && item.quantity > item.availableQty),
+    [items]
+  );
+  const hasStockRequest = stockRequestItems.length > 0;
   const quoteItems = useMemo(
     () =>
       items.map((item) => ({
@@ -124,6 +132,22 @@ export function CheckoutForm() {
     setState("submitting");
     setError("");
 
+    const email = String(formData.get("email") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const phoneDigitCount = phone.replace(/\D/g, "").length;
+
+    if (!emailPattern.test(email)) {
+      setState("error");
+      setError("Enter a valid email address before continuing.");
+      return;
+    }
+
+    if (!phoneCharactersPattern.test(phone) || phoneDigitCount < 7 || phoneDigitCount > 15) {
+      setState("error");
+      setError("Enter a valid phone number containing 7 to 15 digits.");
+      return;
+    }
+
     if (effectivePricingState !== "ready" || !activePriceQuote) {
       setState("error");
       setError(effectivePricingError || "Checkout total is not ready yet.");
@@ -135,8 +159,8 @@ export function CheckoutForm() {
       name: formData.get("name"),
       companyName: formData.get("companyName") || undefined,
       contactName: formData.get("contactName") || undefined,
-      phone: formData.get("phone"),
-      email: formData.get("email"),
+      phone,
+      email,
       deliveryAddress: formData.get("deliveryAddress"),
       city: formData.get("city") || undefined,
       state: formData.get("state") || undefined,
@@ -148,8 +172,8 @@ export function CheckoutForm() {
         productSlug: item.variantSlug ?? item.slug,
         quantity: item.quantity
       })),
-      documentsMode: formData.get("documentsMode"),
-      paymentMethod: formData.get("paymentMethod"),
+      documentsMode: "UPLOAD",
+      paymentMethod: "PAYSTACK",
       agreementAccepted: formData.get("agreementAccepted") === "on"
     };
 
@@ -198,7 +222,10 @@ export function CheckoutForm() {
 
       clear();
       setState("success");
-      router.push(`/payment/success?reference=${orderData.order.reference}`);
+      const trackingUrl = typeof orderData.order.trackingUrl === "string" ? orderData.order.trackingUrl : "";
+      router.push(
+        `/payment/success?reference=${orderData.order.reference}${trackingUrl ? `&track=${encodeURIComponent(trackingUrl)}` : ""}`
+      );
     } catch (submissionError) {
       setState("error");
       setError(submissionError instanceof Error ? submissionError.message : "Checkout failed");
@@ -300,11 +327,22 @@ export function CheckoutForm() {
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="phone">Phone</Label>
-                <Input id="phone" name="phone" required />
+                <Input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  minLength={7}
+                  maxLength={20}
+                  pattern="\+?[0-9()\s-]+"
+                  title="Enter a valid phone number using 7 to 15 digits."
+                  required
+                />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" name="email" type="email" required />
+                <Input id="email" name="email" type="email" autoComplete="email" required />
               </div>
             </div>
           </section>
@@ -327,15 +365,17 @@ export function CheckoutForm() {
                 </div>
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="documentsMode">Documents</Label>
-                <Select id="documentsMode" name="documentsMode">
-                  <option value="EMAIL_LATER">I will send documents by email</option>
-                  <option value="UPLOAD">Upload verification document now</option>
-                </Select>
-              </div>
-              <div className="grid gap-2">
                 <Label htmlFor="documentFile">Verification document</Label>
-                <Input id="documentFile" name="documentFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" />
+                <Input
+                  id="documentFile"
+                  name="documentFile"
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png,.webp"
+                  required
+                />
+                <p className="text-xs leading-5 text-muted-foreground">
+                  Upload a PDF or image verification document to continue.
+                </p>
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="notes">Notes</Label>
@@ -352,17 +392,33 @@ export function CheckoutForm() {
               const itemKey = getCartItemKey(item);
               const priceLine = priceLinesBySlug.get(itemKey);
               const lineTotal = priceLine?.total ?? item.dailyRate * item.quantity * Math.max(1, rentalDays);
+              const exceedsStock = item.availableQty !== undefined && item.quantity > item.availableQty;
 
               return (
-                <div key={itemKey} className="flex justify-between gap-4">
-                  <span>
-                    {item.quantity} x {item.name}
-                  </span>
-                  <span className="font-medium">{formatNaira(lineTotal)}</span>
+                <div key={itemKey} className="grid gap-1">
+                  <div className="flex justify-between gap-4">
+                    <span>
+                      {item.quantity} x {item.name}
+                    </span>
+                    <span className="font-medium">{formatNaira(lineTotal)}</span>
+                  </div>
+                  {exceedsStock ? (
+                    <p className="text-xs leading-5 text-destructive">
+                      {item.availableQty && item.availableQty > 0
+                        ? `${item.availableQty} currently in stock; extra units will be reviewed.`
+                        : "Currently out of stock; admin will review availability."}
+                    </p>
+                  ) : null}
                 </div>
               );
             })}
           </div>
+          {hasStockRequest ? (
+            <div className="mt-4 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm leading-6 text-destructive">
+              This order includes a quantity above current stock. Submit it as a stock request and ITShop will confirm
+              availability, delivery timing, or close alternatives before release.
+            </div>
+          ) : null}
           <div className="mt-5 border-t pt-5">
             <div className="flex justify-between text-sm">
               <span>Rental days</span>
@@ -397,15 +453,18 @@ export function CheckoutForm() {
             </p>
           </div>
           <div className="mt-5 grid gap-3">
-            <Label htmlFor="paymentMethod">Payment method</Label>
-            <Select id="paymentMethod" name="paymentMethod">
-              <option value="PAYSTACK">Paystack online payment</option>
-              <option value="BANK_TRANSFER">Bank transfer review</option>
-            </Select>
+            <div className="grid gap-1">
+              <p className="text-sm font-medium">Payment method</p>
+              <p className="text-sm text-muted-foreground">Secure online payment with Paystack</p>
+            </div>
             <label className="flex items-start gap-3 text-sm">
               <input name="agreementAccepted" type="checkbox" className="mt-1" required />
               <span>
                 I accept the{" "}
+                <Link href="/terms-and-conditions" className="text-primary underline">
+                  terms and conditions
+                </Link>
+                {" "}and{" "}
                 <Link href="/rental-agreement" className="text-primary underline">
                   rental agreement
                 </Link>
@@ -419,7 +478,7 @@ export function CheckoutForm() {
               disabled={state === "submitting" || effectivePricingState !== "ready" || rentalDays <= 0}
             >
               {state === "submitting" ? <Loader2 className="animate-spin" aria-hidden /> : null}
-              Submit rental order
+              {hasStockRequest ? "Submit stock request" : "Submit rental order"}
             </Button>
           </div>
         </aside>

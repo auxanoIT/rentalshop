@@ -28,7 +28,8 @@ export function RentActions({ product }: { product: LaunchProduct }) {
       name: selectedVariant?.name ?? product.name,
       dailyRate: selectedVariant?.dailyRate ?? product.dailyRate,
       image: product.image,
-      quantity: 1
+      quantity: 1,
+      availableQty: selectedVariant?.availableQty ?? product.availableQty
     });
   }
 

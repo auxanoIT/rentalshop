@@ -36,7 +36,7 @@ export async function initiatePaystackPayment(payload: unknown) {
     });
     return {
       reference,
-      authorizationUrl: `/payment/success?reference=${reference}`,
+      authorizationUrl: `/payment/success?paystackReference=${encodeURIComponent(reference)}`,
       mock: true
     };
   }
@@ -51,7 +51,7 @@ export async function initiatePaystackPayment(payload: unknown) {
       email: input.email,
       amount: Math.round(amount * 100),
       reference,
-      callback_url: `${process.env.NEXT_PUBLIC_SITE_URL}/payment/success`
+      callback_url: `${process.env.NEXT_PUBLIC_SITE_URL}/payment/success?paystackReference=${encodeURIComponent(reference)}`
     })
   });
 

@@ -1,5 +1,7 @@
 import { createProductAction } from "@/app/admin/actions";
 import { AdminShell } from "@/components/admin/admin-shell";
+import { AutoSlugInput } from "@/components/admin/auto-slug-input";
+import { ProductImageFields } from "@/components/admin/product-image-fields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,7 +37,7 @@ export default async function NewProductPage({
         <div className="grid gap-2 md:grid-cols-2">
           <div className="grid gap-2">
             <Label htmlFor="slug">Slug</Label>
-            <Input id="slug" name="slug" required />
+            <AutoSlugInput id="slug" name="slug" sourceInputId="name" required />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="categoryId">Category</Label>
@@ -95,15 +97,33 @@ export default async function NewProductPage({
             <Input id="seoDescription" name="seoDescription" />
           </div>
         </div>
-        <div className="grid gap-2 md:grid-cols-2">
-          <div className="grid gap-2">
-            <Label htmlFor="imageUrl">Primary image URL</Label>
-            <Input id="imageUrl" name="imageUrl" type="url" />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="imageAlt">Image alt text</Label>
-            <Input id="imageAlt" name="imageAlt" />
-          </div>
+        <ProductImageFields />
+        <div className="grid gap-2">
+          <Label htmlFor="productDetails">Product details</Label>
+          <Textarea
+            id="productDetails"
+            name="productDetails"
+            placeholder={"Processor: Intel Core i5\nMemory: 8GB RAM\nStorage: 256GB SSD"}
+          />
+          <p className="text-xs text-muted-foreground">One detail per line. Use Label: value.</p>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="scopeOfDelivery">Scope of delivery</Label>
+          <Textarea
+            id="scopeOfDelivery"
+            name="scopeOfDelivery"
+            placeholder={"Laptop\nPower adapter\nProtective delivery bag"}
+          />
+          <p className="text-xs text-muted-foreground">One included item per line.</p>
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="productFaqs">Product FAQs</Label>
+          <Textarea
+            id="productFaqs"
+            name="productFaqs"
+            placeholder={"Can I rent this laptop for exams? | Yes, it is suitable for CBT exams and standard school work.\nIs delivery included? | Delivery is reviewed separately before final confirmation."}
+          />
+          <p className="text-xs text-muted-foreground">One FAQ per line. Use Question | Answer.</p>
         </div>
         <div className="grid gap-2 md:grid-cols-2">
           <div className="grid gap-2">
@@ -112,7 +132,12 @@ export default async function NewProductPage({
           </div>
           <div className="grid gap-2">
             <Label htmlFor="variantSlug">Primary variant slug</Label>
-            <Input id="variantSlug" name="variantSlug" placeholder="Defaults to product slug" />
+            <AutoSlugInput
+              id="variantSlug"
+              name="variantSlug"
+              sourceInputId="variantName"
+              placeholder="Defaults to product slug"
+            />
           </div>
         </div>
         <div className="grid gap-2 md:grid-cols-4">

@@ -80,19 +80,34 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
       "Request TV and projector rental in Nigeria for business meetings, classrooms, training programmes, events, and presentations.",
     seoSections: [
       {
-        title: "Display equipment for presentations and events",
-        body:
-          "TV and projector rental supports teams that need clear visuals for product demos, training slides, board meetings, classrooms, conferences, and event screens without buying equipment for one-off use."
+        title: "Why Rent a TV or Projector Instead of Buying?",
+        body: [
+          "A clear, properly sized display can make a major difference to a presentation, training session, exhibition, or event. However, buying a television or projector may not make financial sense when you only need it for a few days, several weeks, or a temporary programme.",
+          "TV and projector rental gives businesses, schools, trainers, event organisers, and project teams access to display equipment for the period they actually need it. Once the meeting, class, activation, or event is complete, the equipment can be returned instead of becoming another item to store and maintain.",
+          "Renting also makes it easier to plan around the venue and audience. A boardroom presentation may need a different display from a large training room, exhibition stand, conference stage, or customer-facing product demonstration.",
+          "With ITShop, you can describe the type of event, preferred display, venue, dates, and quantity required. The request can then be reviewed against available equipment, delivery details, and any supporting accessories your setup may need.",
+          "This provides a practical alternative to making an urgent purchase for equipment that may not be used regularly after the programme ends."
+        ]
       },
       {
-        title: "Useful for Lagos and wider Nigerian operations",
-        body:
-          "Use the rental flow to share the venue, dates, quantity, and preferred display size so fulfilment can be reviewed against availability, delivery needs, and setup requirements."
+        title: "TV and Projector Rental for Meetings, Training, Classes, and Events",
+        body: [
+          "Businesses can rent televisions or projectors for board meetings, staff training, strategy sessions, product demonstrations, temporary offices, and client presentations. A shared display helps everyone in the room follow documents, dashboards, videos, and presentation slides more clearly.",
+          "Training centres and schools can request projectors for workshops, software classes, academic programmes, seminars, and instructor-led learning. Event organisers can use display equipment for conference presentations, speaker sessions, registration information, exhibition content, brand videos, and audience engagement.",
+          "Televisions can be useful in smaller rooms, exhibition booths, reception areas, or locations where a bright direct-view screen is preferred. Projectors may be more suitable when a larger image is required and the venue has an appropriate projection surface, viewing distance, and lighting conditions.",
+          "The right option depends on the room, audience size, available space, ambient light, source device, and type of content. Sharing these details early helps the ITShop team review a more suitable equipment request instead of treating every venue as the same.",
+          "Whether you need one display for a focused meeting or multiple screens for a wider programme, the rental period and equipment request can be planned around the actual dates of use."
+        ]
       },
       {
-        title: "Pair displays with computers",
-        body:
-          "Display rentals often work best with laptops, HDMI accessories, backup devices, and support notes captured in one admin-reviewed order."
+        title: "Plan the Complete Display Setup, Not Just the Screen",
+        body: [
+          "A successful display setup involves more than choosing a TV or projector. Before requesting a rental, consider the venue size, expected audience, screen position, viewing distance, available power, room lighting, and how the content will connect to the display.",
+          "It is also useful to state whether your source will be a laptop, media device, presentation system, or another input. Cable type, adapter needs, resolution, mounting or table placement, and access to a suitable projection surface can all affect the final setup.",
+          "If your team also needs computers, you can plan laptops and display equipment within the same rental workflow. This is useful for training rooms, conferences, workshops, temporary offices, and presentations where the content device and the main screen must work together.",
+          "Include the event date, delivery location, setup window, programme duration, quantity, and any special instructions in your request. Clear information allows availability, pricing, accessories, and fulfilment requirements to be reviewed before confirmation.",
+          "ITShop helps you request display equipment around the work you need to complete, so your team can focus on the presentation, class, meeting, or event rather than purchasing equipment for short-term use."
+        ]
       }
     ]
   },
@@ -111,19 +126,34 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
       "Request gaming and VR rental in Nigeria for events, exhibitions, brand activations, team sessions, and immersive experiences.",
     seoSections: [
       {
-        title: "Interactive equipment for events",
-        body:
-          "Gaming and VR rentals help brands, event planners, schools, and teams create interactive experiences without keeping specialist devices in storage after the programme ends."
+        title: "Why Rent Gaming and VR Equipment for a Short-Term Experience?",
+        body: [
+          "Gaming and virtual reality equipment can turn an ordinary event, exhibition, activation, or team session into a more interactive experience. Because this technology is often needed for a specific campaign or programme, buying every device may create unnecessary cost, storage, and maintenance after the event ends.",
+          "Gaming and VR rental allows event planners, brands, schools, entertainment teams, and organisations to request specialist devices for a defined period. The equipment can support the experience while it is active and be returned when the project is complete.",
+          "This approach is useful when you want to test an experience, run a limited campaign, support a temporary gaming area, or serve additional participants without permanently expanding your equipment inventory.",
+          "The best device mix depends on the intended activity, number of users, session length, available space, power, displays, and software requirements. Providing a clear brief helps the request move beyond simply asking for a headset or console.",
+          "ITShop reviews rental requests around the actual programme so availability, equipment type, quantities, timing, and operational requirements can be considered before confirmation."
+        ]
       },
       {
-        title: "Plan devices around the event brief",
-        body:
-          "Share dates, venue, user volume, device preference, and support requirements so the admin team can review the rental plan and confirm the right equipment mix."
+        title: "Gaming and VR Rental for Activations, Exhibitions, and Team Events",
+        body: [
+          "Brands can use gaming and VR equipment for customer activations, product launches, campaign experiences, exhibition booths, and promotional events. Interactive content can encourage visitors to participate rather than only watch a static display.",
+          "Event organisers can request equipment for gaming zones, competitions, entertainment lounges, private celebrations, conferences, and technology showcases. Schools and training organisations may also use VR for demonstrations, digital learning programmes, innovation events, and supervised educational experiences.",
+          "Companies can include gaming activities in team engagement days, staff events, retreats, or temporary recreation spaces. The rental model keeps the equipment period aligned with the programme instead of requiring a permanent purchase for occasional use.",
+          "Different experiences may require VR headsets, gaming systems, controllers, suitable computers, televisions or monitors, networking equipment, and an organised participant flow. The exact combination should be based on the content and expected users.",
+          "From a small supervised demonstration to a larger multi-device activity, sharing the purpose and scale of the event helps the ITShop team review the request in the right context."
+        ]
       },
       {
-        title: "Good fit for activations and exhibitions",
-        body:
-          "The rental process works for short activations, exhibition stands, private events, school demos, entertainment lounges, and team engagement sessions."
+        title: "How to Plan a Gaming or Virtual Reality Rental",
+        body: [
+          "Start with the experience you want participants to have. Explain whether the equipment is for free play, a competition, a guided VR demonstration, a branded activation, education, or a team session. This helps identify the devices and supporting setup that may be required.",
+          "Include the venue, dates, operating hours, expected number of participants, preferred games or applications, age group, and estimated session time. For VR activities, available floor space, supervision, movement area, and participant management should also be considered.",
+          "Power supply, internet access, screens, audio, controllers, computers, charging, and connections may be part of the wider setup. If you need laptops, displays, or Wi-Fi alongside the gaming equipment, note them in the same request so the full requirement can be reviewed together.",
+          "It is also important to allow time for delivery, setup checks, content preparation, and testing before participants arrive. Equipment availability and compatibility should be confirmed rather than assumed from the device name alone.",
+          "A detailed brief helps ITShop assess the rental period, quantity, equipment options, and fulfilment needs for a smoother interactive programme."
+        ]
       }
     ]
   },
@@ -142,19 +172,34 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
       "Request WiFi rental in Nigeria for temporary offices, trainings, events, project teams, and field operations.",
     seoSections: [
       {
-        title: "Temporary internet support for busy locations",
-        body:
-          "WiFi rental is useful when a training room, pop-up office, event venue, or field team needs temporary connectivity without a long installation cycle."
+        title: "Why Choose Wi-Fi Rental for Temporary Internet Access?",
+        body: [
+          "Reliable internet access is essential for many trainings, events, temporary offices, field projects, and team operations. But a permanent broadband installation may not be practical when the location is only being used for a short period or the team needs to move between sites.",
+          "Wi-Fi rental provides a flexible way to request MiFi devices, routers, and temporary networking equipment around the dates of a project. Instead of purchasing devices for occasional use, organisations can plan connectivity for the active period and return the equipment afterward.",
+          "This can be useful when a venue has no suitable guest network, a temporary office needs connectivity while longer-term arrangements are being made, or a project team needs portable internet access for field coordination and cloud-based work.",
+          "Internet performance depends on factors such as network coverage, location, connected users, device capability, data requirements, and local conditions. A good rental request should therefore describe the work being done rather than focus only on the number of routers required.",
+          "ITShop uses the information provided to review device availability, rental duration, delivery needs, and the connectivity requirement before the request is confirmed."
+        ]
       },
       {
-        title: "Networking requests with clearer details",
-        body:
-          "The order flow can capture location, dates, device count, expected users, and delivery notes so availability and fulfilment can be reviewed before confirmation."
+        title: "Wi-Fi Rental for Training, Events, Offices, and Field Teams",
+        body: [
+          "Training centres can request temporary Wi-Fi for software classes, digital skills programmes, workshops, onboarding sessions, and learning platforms that require participants to work online. Schools and exam teams may also need managed connectivity for approved digital activities and temporary computer rooms.",
+          "Event organisers can use portable internet equipment for registration desks, ticket validation, exhibitor coordination, speaker support, payment devices, and event administration. Because event venues vary, the expected users and critical online tasks should be stated in advance.",
+          "Businesses can request Wi-Fi devices for pop-up offices, temporary staff, project locations, meetings, remote teams, or office transitions. Field teams may need portable connectivity for reporting, communication, document access, and data submission while working away from a permanent office.",
+          "Some projects need one portable device for a small team, while others require several access points or routers serving different rooms or work groups. The suitable arrangement depends on coverage area, walls, floors, user density, and the type of online activity.",
+          "Planning the connection around the real workload helps avoid treating light browsing, video meetings, cloud applications, large downloads, and multi-user training as if they have identical requirements."
+        ]
       },
       {
-        title: "Works alongside laptop rental",
-        body:
-          "Many training, CBT, and temporary office projects need computers and connectivity together. Keeping both in one rental workflow improves planning and accountability."
+        title: "Plan Devices, Coverage, and Data Requirements Together",
+        body: [
+          "Before requesting Wi-Fi rental, share the exact address, indoor or outdoor setting, rental dates, expected number of users, number of connected devices, and the online applications the team will use. These details help provide a clearer picture of the expected demand.",
+          "Consider whether users will browse websites, access email, join video calls, stream content, use cloud software, upload files, or complete online assessments. Also state whether the connection is the main service for the project or an additional option supporting another available network.",
+          "Many temporary operations need laptops and internet access together. A training programme may require computers for every participant and connectivity for course platforms. An event may combine Wi-Fi with registration laptops, printers, barcode scanners, or display equipment.",
+          "Keeping related equipment in one request makes it easier to review quantities, dates, delivery details, and device responsibilities across the project. It also helps the admin team identify where compatibility or additional information may be needed.",
+          "Network coverage and speed cannot be judged from a device name alone, so final availability and suitability should be reviewed for the location. Give ITShop a detailed brief to help plan a more appropriate temporary connectivity request."
+        ]
       }
     ]
   },
@@ -173,19 +218,34 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
       "Request printer rental in Nigeria for short-term offices, events, registration desks, trainings, and project teams.",
     seoSections: [
       {
-        title: "Printer rental for temporary operations",
-        body:
-          "Printer rental helps teams handle registration sheets, receipts, labels, handouts, and office paperwork during events, trainings, and temporary projects."
+        title: "Why Rent a Printer Instead of Buying One?",
+        body: [
+          "A temporary office, event desk, training programme, registration centre, or short-term project may need dependable printing without needing another permanent machine. Buying a printer for limited use can add the cost of purchase, storage, maintenance, and idle equipment after the work is complete.",
+          "Printer rental allows organisations to request equipment for the actual project period. When the event, programme, or temporary operation ends, the printer can be returned instead of remaining unused at the venue or office.",
+          "This option is useful when an existing printer cannot handle an increase in workload, a team is opening a temporary location, or a programme needs additional printing capacity for a defined number of days, weeks, or months.",
+          "The right printer depends on what you need to produce. Black-and-white office documents, colour materials, receipts, labels, certificates, training handouts, and high-volume forms may require different printer capabilities and consumables.",
+          "With ITShop, you can describe the workload, location, dates, paper needs, and quantity required so the request can be reviewed against available printer options and fulfilment requirements."
+        ]
       },
       {
-        title: "Match printer needs to the workload",
-        body:
-          "Share expected print volume, rental dates, location, paper size, and document type so the admin team can review the request and plan suitable equipment."
+        title: "Printer Rental for Offices, Events, Training, and Registration",
+        body: [
+          "Businesses can rent printers for temporary offices, project teams, audit rooms, recruitment exercises, seasonal operations, staff onboarding, and periods when the normal office printer is not enough for the workload.",
+          "Event organisers can use rental printers at registration desks, accreditation points, production offices, exhibitor support areas, and administrative stations. Depending on the event workflow, teams may need to print attendee lists, passes, receipts, schedules, forms, labels, or last-minute documents.",
+          "Training centres, schools, and institutions can request printers for course materials, assessment documents, certificates, class lists, forms, and programme administration. NGOs and field projects may also need temporary printing at project offices or operational locations.",
+          "Some teams only need straightforward A4 black-and-white printing, while others may require colour output, automatic double-sided printing, copying, scanning, or support for a particular paper size. Stating these needs early helps narrow the request.",
+          "Whether the requirement is for one desk or several workstations, the printer quantity and rental duration should reflect the number of users, expected daily output, and importance of printed documents to the operation."
+        ]
       },
       {
-        title: "A cleaner alternative to emergency purchases",
-        body:
-          "For short-term use, renting keeps the project focused on output instead of buying, storing, and maintaining equipment after the need has passed."
+        title: "Choose a Printer Based on Volume, Paper, and Workflow",
+        body: [
+          "Before requesting a printer, estimate how many pages the team expects to print each day and across the full rental period. Include whether the output is mainly text or graphics, black-and-white or colour, single-sided or double-sided, and the paper sizes you plan to use.",
+          "State whether printing is the only requirement or if the team also needs scanning and copying. If the workflow uses special applications, network printing, USB connections, or multiple computers, include those details so compatibility can be considered.",
+          "Consumables are an important part of printer planning. Clarify expected print volume and ask what is included with the rental, how additional toner or ink is handled, and whether your team will provide paper or request it as part of the arrangement.",
+          "Printers often form part of a wider temporary setup. Registration teams may also need laptops, barcode scanners, internet access, and display equipment. Offices and training centres may combine printers with rented computers for a complete working environment.",
+          "Provide the rental dates, delivery address, access instructions, required quantity, and setup deadline. ITShop can then review the equipment request, availability, pricing, and operational details before the rental is confirmed."
+        ]
       }
     ]
   },
@@ -204,19 +264,34 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
       "Request barcode scanner rental in Nigeria for inventory counts, retail projects, event check-in, warehouses, and short-term operations.",
     seoSections: [
       {
-        title: "Barcode scanner rental for inventory and check-in",
-        body:
-          "Barcode scanner rental supports retail teams, warehouses, event organisers, schools, and operations teams that need fast scanning for a defined project window."
+        title: "Why Rent Barcode Scanners for a Temporary Project?",
+        body: [
+          "Barcode scanners help teams capture product, asset, ticket, and identification data faster than entering every code manually. However, buying a large number of scanners may not make sense when the equipment is only needed for a stock count, event, rollout, audit, or seasonal operation.",
+          "Barcode scanner rental gives retailers, warehouses, event organisers, schools, and project teams access to scanning devices for a defined period. The quantity can be planned around the active workforce and returned when the temporary workflow is complete.",
+          "This approach can help organisations add short-term scanning capacity without permanently expanding their device inventory. It is also useful when a project involves multiple locations, additional temporary staff, or a deadline that requires more people to scan at the same time.",
+          "Not every scanner works with every barcode, device, or software platform. The request should identify what will be scanned, where the data needs to go, and the computers or applications the scanners must work with.",
+          "ITShop reviews the project details, rental dates, quantities, and equipment availability before confirmation, helping the request focus on the operational workflow rather than the scanner name alone."
+        ]
       },
       {
-        title: "Useful for retail, events, and stock counts",
-        body:
-          "Short-term scanning equipment can help with stocktaking, registration desks, asset tagging, ticket validation, and temporary point-of-service workflows."
+        title: "Barcode Scanner Rental for Stocktaking, Retail, and Events",
+        body: [
+          "Retail teams can request barcode scanners for inventory counts, new-store setup, product verification, temporary sales locations, promotional activations, and seasonal stock checks. Additional devices allow more staff to work through items during a limited counting window.",
+          "Warehouses and operations teams can use rented scanners for cycle counts, asset checks, goods receiving, dispatch preparation, relocation projects, and temporary increases in inventory activity. The correct setup depends on the barcode format and the system used to record each scan.",
+          "Event organisers may need scanners for ticket validation, attendee check-in, access control workflows, badge processing, or tracking event materials. Schools, offices, and institutions can also use scanning devices during asset tagging, audits, and equipment verification exercises.",
+          "Some workflows require scanners to stay connected to a laptop at a desk, while others need wireless movement across shelves, entrances, or storage areas. The physical environment and working distance should be included in the request.",
+          "From a small registration desk to a multi-person stocktaking project, the rental quantity should be based on expected scan volume, available staff, workstations, and the time allowed to complete the task."
+        ]
       },
       {
-        title: "Request by workflow, not only by device",
-        body:
-          "Share what you need to scan, the expected volume, rental dates, software requirements, and location so the order can be reviewed with the right operational context."
+        title: "Check Barcode, Software, and Device Compatibility",
+        body: [
+          "Before requesting barcode scanners, identify the barcode types used in your workflow and whether the codes are printed on products, labels, tickets, badges, screens, or documents. One-dimensional barcodes and two-dimensional codes such as QR codes may require different scanner capabilities.",
+          "Explain whether the scanners need to connect through USB, Bluetooth, or another supported method. Include the operating system, application, inventory platform, event software, or spreadsheet workflow that will receive the scanned information.",
+          "If the project also needs laptops, printers, labels, or Wi-Fi, include them in the same equipment request. A registration setup may combine scanners with computers and printers, while a stocktaking team may need several laptops and portable connectivity across the location.",
+          "Share the delivery location, rental dates, daily operating hours, number of users, expected scan volume, and any setup or testing deadline. Testing the intended workflow before full operations begin can help identify compatibility issues early.",
+          "A clear technical and operational brief allows ITShop to review available options, quantities, pricing, and fulfilment needs for your barcode scanner rental request in Nigeria."
+        ]
       }
     ]
   }

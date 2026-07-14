@@ -1,4 +1,4 @@
-import type { Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 
 import {
   getActiveProducts,
@@ -31,6 +31,10 @@ type ProductMutationData = {
   seoDescription?: string;
   imageUrl?: string;
   imageAlt?: string;
+  galleryImages?: Array<{ src: string; alt: string }>;
+  productDetails?: Array<{ label: string; value: string }>;
+  scopeOfDelivery?: string[];
+  faqs?: Array<{ question: string; answer: string }>;
   variantName?: string;
   variantSlug?: string;
   dailyRate?: number;
@@ -46,12 +50,85 @@ function listFallbackPublicProducts() {
   return launchProducts.filter((product) => publicProductStatuses.includes(product.status));
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function asString(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function readProductDetails(value: Prisma.JsonValue | null | undefined) {
+  if (!Array.isArray(value)) return undefined;
+
+  const details = value
+    .map((item) => {
+      if (!isRecord(item)) return null;
+      const label = asString(item.label);
+      const detailValue = asString(item.value);
+      return label && detailValue ? { label, value: detailValue } : null;
+    })
+    .filter((item): item is { label: string; value: string } => Boolean(item));
+
+  return details.length ? details : undefined;
+}
+
+function readStringList(value: Prisma.JsonValue | null | undefined) {
+  if (!Array.isArray(value)) return undefined;
+
+  const items = value.map(asString).filter(Boolean);
+  return items.length ? items : undefined;
+}
+
+function readProductFaqs(value: Prisma.JsonValue | null | undefined) {
+  if (!Array.isArray(value)) return undefined;
+
+  const faqs = value
+    .map((item) => {
+      if (!isRecord(item)) return null;
+      const question = asString(item.question);
+      const answer = asString(item.answer);
+      return question && answer ? { question, answer } : null;
+    })
+    .filter((item): item is { question: string; answer: string } => Boolean(item));
+
+  return faqs.length ? faqs : undefined;
+}
+
+function jsonOrNull<T>(value: T[] | undefined) {
+  return value && value.length ? (value as Prisma.InputJsonValue) : Prisma.DbNull;
+}
+
+function buildImageInputs(
+  data: Pick<ProductMutationData, "imageUrl" | "imageAlt" | "galleryImages">,
+  fallbackAlt: string
+) {
+  const seen = new Set<string>();
+  const images: Array<{ url: string; alt: string; sortOrder: number }> = [];
+  const pushImage = (url?: string, alt?: string) => {
+    const cleanUrl = url?.trim();
+    if (!cleanUrl || seen.has(cleanUrl)) return;
+    seen.add(cleanUrl);
+    images.push({
+      url: cleanUrl,
+      alt: alt?.trim() || fallbackAlt,
+      sortOrder: images.length
+    });
+  };
+
+  pushImage(data.imageUrl, data.imageAlt);
+  data.galleryImages?.forEach((image) => pushImage(image.src, image.alt));
+
+  return images;
+}
+
 function mapDbProduct(product: ProductWithRelations, options: { publicView?: boolean } = {}): LaunchProduct {
   const variants = [...product.variants].sort(
     (a, b) => Number(a.dailyRate ?? 0) - Number(b.dailyRate ?? 0)
   );
   const variant = variants[0];
-  const image = product.images[0];
+  const images = [...product.images].sort((a, b) => a.sortOrder - b.sortOrder);
+  const image = images[0];
   const status =
     options.publicView && product.status === "INACTIVE" ? "COMING_SOON" : product.status;
 
@@ -67,6 +144,7 @@ function mapDbProduct(product: ProductWithRelations, options: { publicView?: boo
     sellable: product.sellable,
     image: image?.url ?? "/placeholder-product.jpg",
     imageAlt: image?.alt ?? product.name,
+    galleryImages: images.map((item) => ({ src: item.url, alt: item.alt || product.name })),
     dailyRate: Number(variant?.dailyRate ?? 0),
     weeklyRate: variant?.weeklyRate ? Number(variant.weeklyRate) : undefined,
     monthlyRate: variant?.monthlyRate ? Number(variant.monthlyRate) : undefined,
@@ -98,6 +176,9 @@ function mapDbProduct(product: ProductWithRelations, options: { publicView?: boo
       screenSize: variant?.screenSize ?? "",
       condition: variant?.condition ?? ""
     },
+    productDetails: readProductDetails(product.details),
+    scopeOfDelivery: readStringList(product.scopeOfDelivery),
+    faqs: readProductFaqs(product.faqs),
     seoTitle: product.seoTitle ?? product.name,
     seoDescription: product.seoDescription ?? product.shortDesc ?? ""
   };
@@ -332,15 +413,14 @@ export async function createProduct(data: ProductMutationData & {
       status: data.status ?? "ACTIVE",
       rentable: data.rentable ?? true,
       sellable: data.sellable ?? false,
+      details: jsonOrNull(data.productDetails),
+      scopeOfDelivery: jsonOrNull(data.scopeOfDelivery),
+      faqs: jsonOrNull(data.faqs),
       seoTitle: data.seoTitle,
       seoDescription: data.seoDescription,
-      images: data.imageUrl
+      images: buildImageInputs(data, data.name).length
         ? {
-            create: {
-              url: data.imageUrl,
-              alt: data.imageAlt || data.name,
-              sortOrder: 0
-            }
+            create: buildImageInputs(data, data.name)
           }
         : undefined,
       variants: {
@@ -377,6 +457,9 @@ export async function updateProduct(id: string, data: ProductMutationData) {
   if (data.status !== undefined) productData.status = data.status;
   if (data.rentable !== undefined) productData.rentable = data.rentable;
   if (data.sellable !== undefined) productData.sellable = data.sellable;
+  if (data.productDetails !== undefined) productData.details = jsonOrNull(data.productDetails);
+  if (data.scopeOfDelivery !== undefined) productData.scopeOfDelivery = jsonOrNull(data.scopeOfDelivery);
+  if (data.faqs !== undefined) productData.faqs = jsonOrNull(data.faqs);
   if (data.seoTitle !== undefined) productData.seoTitle = data.seoTitle;
   if (data.seoDescription !== undefined) productData.seoDescription = data.seoDescription;
 
@@ -448,28 +531,14 @@ export async function updateProduct(id: string, data: ProductMutationData) {
     }
   }
 
-  const hasImagePatch = data.imageUrl !== undefined || data.imageAlt !== undefined;
+  const hasImagePatch =
+    data.imageUrl !== undefined || data.imageAlt !== undefined || data.galleryImages !== undefined;
   if (hasImagePatch) {
-    const image = product.images[0];
-    const imageUrl = data.imageUrl?.trim();
-    const imageAlt = data.imageAlt?.trim();
-
-    if (image) {
-      await prisma.productImage.update({
-        where: { id: image.id },
-        data: {
-          ...(imageUrl ? { url: imageUrl } : {}),
-          ...(imageAlt ? { alt: imageAlt } : {})
-        }
-      });
-    } else if (imageUrl) {
-      await prisma.productImage.create({
-        data: {
-          productId: product.id,
-          url: imageUrl,
-          alt: imageAlt || data.name || product.name,
-          sortOrder: 0
-        }
+    const images = buildImageInputs(data, data.name || product.name);
+    await prisma.productImage.deleteMany({ where: { productId: product.id } });
+    if (images.length) {
+      await prisma.productImage.createMany({
+        data: images.map((image) => ({ ...image, productId: product.id }))
       });
     }
   }

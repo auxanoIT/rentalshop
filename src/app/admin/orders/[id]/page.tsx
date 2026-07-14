@@ -9,6 +9,7 @@ import { requireAdminPage } from "@/lib/server/auth/page";
 import { hasDatabaseUrl } from "@/lib/server/db/prisma";
 import { orderStatuses, paymentStatuses } from "@/lib/server/modules/orders/order.status";
 import { getAdminOrder } from "@/lib/server/modules/orders/order.service";
+import { getTrackingUrl } from "@/lib/server/modules/orders/tracking.service";
 import { formatNaira } from "@/lib/utils";
 
 type AdminOrderDetail = {
@@ -16,6 +17,7 @@ type AdminOrderDetail = {
   reference: string;
   status: string;
   paymentStatus: string;
+  trackingToken?: string;
   total?: unknown;
   adminNotes?: string | null;
   customer?: { name?: string | null; email?: string | null; phone?: string | null } | null;
@@ -29,6 +31,13 @@ type AdminOrderDetail = {
   documents?: Array<{ id: string; documentType: string; reviewStatus: string; fileName: string }>;
   delivery?: { status: string; address: string; scheduledAt?: Date | string | null } | null;
   returnRecord?: { status: string; dueDate: Date | string; damageFee?: unknown } | null;
+  timelineEvents?: Array<{
+    id: string;
+    title: string;
+    body?: string | null;
+    visibility: string;
+    occurredAt: Date | string;
+  }>;
 };
 
 export default async function AdminOrderDetailPage({
@@ -46,6 +55,7 @@ export default async function AdminOrderDetailPage({
   ]);
   const databaseReady = hasDatabaseUrl();
   const updateAction = updateOrderAction.bind(null, id);
+  const trackingUrl = order.trackingToken ? getTrackingUrl(order.reference, order.trackingToken) : null;
 
   return (
     <AdminShell session={session}>
@@ -136,6 +146,39 @@ export default async function AdminOrderDetailPage({
                 <p className="mt-2 text-muted-foreground">
                   {order.returnRecord ? `${order.returnRecord.status} - due ${new Date(order.returnRecord.dueDate).toLocaleDateString("en-NG")}` : "No return record"}
                 </p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-5">
+              <h3 className="font-semibold">Customer tracking</h3>
+              {trackingUrl ? (
+                <>
+                  <p className="mt-2 break-all rounded-md bg-secondary p-3 font-mono text-xs">{trackingUrl}</p>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                    This private link lets the customer track the order without creating an account.
+                  </p>
+                </>
+              ) : (
+                <p className="mt-2 text-sm text-muted-foreground">Tracking link appears for database-backed orders.</p>
+              )}
+              <div className="mt-5 grid gap-4">
+                {order.timelineEvents?.length ? (
+                  order.timelineEvents.map((event) => (
+                    <div key={event.id} className="border-l-2 border-primary pl-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="font-medium">{event.title}</p>
+                        <Badge variant="outline">{event.visibility}</Badge>
+                      </div>
+                      {event.body ? <p className="mt-1 text-sm text-muted-foreground">{event.body}</p> : null}
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {new Date(event.occurredAt).toLocaleString("en-NG")}
+                      </p>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground">No timeline events yet.</p>
+                )}
               </div>
             </CardContent>
           </Card>

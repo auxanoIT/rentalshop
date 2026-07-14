@@ -112,9 +112,7 @@ export function RentalCalculator({ product }: { product: LaunchProduct }) {
               <span>{formatNaira(result.total)}</span>
             </div>
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            Security deposit is reviewed separately by admin and is not included in this total.
-          </p>
+         
         </div>
       ) : null}
     </div>

@@ -12,8 +12,17 @@ export const createOrderSchema = z.object({
   name: z.string().min(2),
   companyName: z.string().optional(),
   contactName: z.string().optional(),
-  phone: z.string().min(7),
-  email: z.string().email(),
+  phone: z
+    .string()
+    .trim()
+    .min(7)
+    .max(20)
+    .regex(/^\+?[0-9()\s-]+$/, "Enter a valid phone number")
+    .refine((phone) => {
+      const digitCount = phone.replace(/\D/g, "").length;
+      return digitCount >= 7 && digitCount <= 15;
+    }, "Phone number must contain 7 to 15 digits"),
+  email: z.string().trim().email(),
   deliveryAddress: z.string().min(5),
   city: z.string().optional(),
   state: z.string().optional(),

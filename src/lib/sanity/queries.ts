@@ -1,6 +1,7 @@
 import { getSanityClient } from "@/lib/sanity/client";
 import type { SeoLandingPage } from "@/lib/catalog";
 import type { PolicyPageContent } from "@/lib/policies";
+import type { PortableTextBlock as RichPortableTextBlock } from "@portabletext/react";
 
 type PortableTextBlock = {
   style?: string;
@@ -25,10 +26,28 @@ export type SanityGuideArticle = {
   title: string;
   slug: string;
   excerpt: string;
-  body: string[];
+  body: GuideBodyBlock[];
+  primaryKeyword?: string;
+  author?: string;
+  publishedAt?: string;
   relatedPages: Array<{ href: string; label: string }>;
   faqs: Array<{ question: string; answer: string }>;
 };
+
+export type SanityGuideImage = {
+  _type: "image";
+  _key: string;
+  url: string;
+  alt?: string;
+  caption?: string;
+  dimensions?: {
+    width?: number;
+    height?: number;
+    aspectRatio?: number;
+  };
+};
+
+export type GuideBodyBlock = RichPortableTextBlock | SanityGuideImage;
 
 export type PublicLeadMagnet = {
   id: string;
@@ -324,7 +343,17 @@ export async function getGuideArticleFromSanity(slug: string) {
     title,
     "slug": slug.current,
     excerpt,
-    body[]{ children[]{ text } },
+    body[]{
+      ...,
+      _type == "image" => {
+        ...,
+        "url": asset->url,
+        "dimensions": asset->metadata.dimensions
+      }
+    },
+    primaryKeyword,
+    author,
+    publishedAt,
     relatedPages[]{ href, label },
     faqs[]{ question, answer }
   }`;
@@ -333,20 +362,24 @@ export async function getGuideArticleFromSanity(slug: string) {
     title?: string;
     slug?: string;
     excerpt?: string;
-    body?: PortableTextBlock[];
+    body?: GuideBodyBlock[];
+    primaryKeyword?: string;
+    author?: string;
+    publishedAt?: string;
     relatedPages?: Array<{ href?: string; label?: string }>;
     faqs?: Array<{ question?: string; answer?: string }>;
   } | null>(query, { slug }, { next: { tags: ["sanity-pages", `sanity-guide-${slug}`] } });
 
   if (!guide?.title || !guide.slug || !guide.excerpt) return null;
 
-  const bodyText = blockText(guide.body);
-
   return {
     title: guide.title,
     slug: guide.slug,
     excerpt: guide.excerpt,
-    body: bodyText ? bodyText.split(/\n{2,}/).filter(Boolean) : [],
+    body: guide.body ?? [],
+    primaryKeyword: guide.primaryKeyword,
+    author: guide.author,
+    publishedAt: guide.publishedAt,
     relatedPages:
       guide.relatedPages
         ?.map((link) => ({ href: link.href ?? "", label: link.label ?? "" }))

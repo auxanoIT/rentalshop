@@ -5,7 +5,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 import { CheckoutIdentitySection, type IdentityUiState } from "@/components/checkout/checkout-identity-section";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -216,7 +216,7 @@ export function CheckoutForm() {
       setIdentityState(result.verification.requiresManualReview ? "manual" : "verified");
       setIdentityMessage(
         result.verification.requiresManualReview
-          ? "You can pay now. ITShop must approve the uploaded documents before delivery."
+          ? "You can pay now. ITShop team will contact you immediately for your verify location"
           : "Your NIN details matched. Upload the NIN document for the final admin review."
       );
     } catch (verificationError) {
@@ -391,9 +391,9 @@ export function CheckoutForm() {
       <main className="container-page py-12">
         <h1 className="text-3xl font-semibold">Checkout</h1>
         <p className="mt-3 text-muted-foreground">Your cart is empty.</p>
-        <Button asChild className="mt-6">
-          <Link href="/equipment/laptops">Browse laptops</Link>
-        </Button>
+        <Link href="/equipment/laptops" className={buttonVariants({ className: "mt-6" })}>
+          Browse laptops
+        </Link>
       </main>
     );
   }

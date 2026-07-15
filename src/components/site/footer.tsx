@@ -1,3 +1,4 @@
+import { MapPin } from "lucide-react";
 import Link from "next/link";
 
 import { SiteLogo } from "@/components/site/site-logo";
@@ -74,6 +75,13 @@ export function SiteFooter() {
             affordable IT equipment rental services for trainings, exams,
             offices, events, and short-term projects.
           </p>
+          <address className="mt-5 flex max-w-md items-start gap-3 text-sm not-italic leading-6 text-muted-foreground">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+            <span>
+              26A Adeshina Street, Off Oluwole Phillips, Obafemi Awolowo Way,
+              Ikeja, Lagos, Nigeria.
+            </span>
+          </address>
         </div>
         <div className="grid gap-6 sm:grid-cols-3">
           {footerSections.map((section) => (

@@ -2,9 +2,9 @@ import { UseCasePageTemplate } from "@/components/seo/use-case-page-template";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Laptop Rental for Schools and Exams in Nigeria | CBT Laptop Rental",
+  title: "Laptop Rental for Schools and Exams Nigeria | ITShop",
   description:
-    "Rent laptops for schools, CBT exams, university programmes, e-learning, digital assessments, and academic projects in Nigeria. ITShop supports flexible laptop rental for education.",
+    "Rent laptops for schools, CBT exams, university programmes, e-learning, digital assessments, and short-term academic projects across Nigeria.",
   path: "/laptop-rental-for-schools-exams-nigeria",
 });
 

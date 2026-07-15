@@ -304,7 +304,8 @@ export async function listActiveProductPaths() {
   if (!hasDatabaseUrl()) {
     return getActiveProducts().map((product) => ({
       categorySlug: product.categorySlug,
-      productSlug: product.slug
+      productSlug: product.slug,
+      lastModified: undefined as Date | undefined
     }));
   }
 
@@ -317,18 +318,21 @@ export async function listActiveProductPaths() {
       },
       select: {
         slug: true,
+        updatedAt: true,
         category: { select: { slug: true } }
       }
     });
 
     return products.map((product) => ({
       categorySlug: product.category.slug,
-      productSlug: product.slug
+      productSlug: product.slug,
+      lastModified: product.updatedAt
     }));
   } catch {
     return getActiveProducts().map((product) => ({
       categorySlug: product.categorySlug,
-      productSlug: product.slug
+      productSlug: product.slug,
+      lastModified: undefined as Date | undefined
     }));
   }
 }

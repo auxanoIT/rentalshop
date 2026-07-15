@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     title: `${page.title} | ITShop Equipment Leasing`,
     description: page.body,
-    path: `/locations/${slug}`
+    path: `/locations/${slug}`,
+    noIndex: true
   });
 }
 

@@ -34,6 +34,8 @@ export type SanityGuideArticle = {
   faqs: Array<{ question: string; answer: string }>;
 };
 
+export type SanityGuideSummary = Pick<SanityGuideArticle, "title" | "slug" | "excerpt">;
+
 export type SanityGuideImage = {
   _type: "image";
   _key: string;
@@ -209,7 +211,7 @@ export async function getLeadMagnetForDeliveryFromSanity(id: string) {
   return normalizeLeadMagnetDelivery(offer);
 }
 
-export async function getPublishedIndexableSanitySlugs() {
+export async function getPublishedIndexableSanityPaths() {
   const client = getSanityClient();
   if (!client) return [];
 
@@ -217,10 +219,22 @@ export async function getPublishedIndexableSanitySlugs() {
     (_type == "seoLandingPage" || _type == "guideArticle" || _type == "policyPage")
     && defined(slug.current)
     && (indexStatus == "index" || !defined(indexStatus))
-  ]{ "slug": slug.current }`;
+  ]{
+    _type,
+    "slug": slug.current,
+    _updatedAt
+  }`;
 
-  const pages = await client.fetch<Array<{ slug: string }>>(query, {}, { next: { tags: ["sanity-pages"] } });
-  return pages.map((page) => page.slug);
+  const pages = await client.fetch<Array<{ _type: string; slug: string; _updatedAt?: string }>>(
+    query,
+    {},
+    { next: { tags: ["sanity-pages"] } }
+  );
+
+  return pages.map((page) => ({
+    path: page._type === "guideArticle" ? `/guides/${page.slug}` : `/${page.slug}`,
+    lastModified: page._updatedAt ? new Date(page._updatedAt) : undefined
+  }));
 }
 
 export async function getSeoLandingPageFromSanity(slug: string, fallback: SeoLandingPage) {
@@ -244,11 +258,17 @@ export async function getSeoLandingPageFromSanity(slug: string, fallback: SeoLan
     "links": internalLinks[]{ href, label }
   }`;
 
-  const page = await client.fetch<SanitySeoLandingPage | null>(
-    query,
-    { slug },
-    { next: { tags: ["sanity-pages", `sanity-page-${slug}`] } }
-  );
+  let page: SanitySeoLandingPage | null;
+  try {
+    page = await client.fetch<SanitySeoLandingPage | null>(
+      query,
+      { slug },
+      { next: { tags: ["sanity-pages", `sanity-page-${slug}`] } }
+    );
+  } catch (error) {
+    console.error(`Unable to load SEO landing page from Sanity: ${slug}`, error);
+    return fallback;
+  }
 
   if (!page) return fallback;
 
@@ -358,7 +378,7 @@ export async function getGuideArticleFromSanity(slug: string) {
     faqs[]{ question, answer }
   }`;
 
-  const guide = await client.fetch<{
+  let guide: {
     title?: string;
     slug?: string;
     excerpt?: string;
@@ -368,7 +388,18 @@ export async function getGuideArticleFromSanity(slug: string) {
     publishedAt?: string;
     relatedPages?: Array<{ href?: string; label?: string }>;
     faqs?: Array<{ question?: string; answer?: string }>;
-  } | null>(query, { slug }, { next: { tags: ["sanity-pages", `sanity-guide-${slug}`] } });
+  } | null;
+
+  try {
+    guide = await client.fetch<typeof guide>(
+      query,
+      { slug },
+      { next: { tags: ["sanity-pages", `sanity-guide-${slug}`] } }
+    );
+  } catch (error) {
+    console.error(`Unable to load guide from Sanity: ${slug}`, error);
+    return null;
+  }
 
   if (!guide?.title || !guide.slug || !guide.excerpt) return null;
 
@@ -389,4 +420,32 @@ export async function getGuideArticleFromSanity(slug: string) {
         ?.map((faq) => ({ question: faq.question ?? "", answer: faq.answer ?? "" }))
         .filter((faq) => faq.question && faq.answer) ?? []
   } satisfies SanityGuideArticle;
+}
+
+export async function getPublishedGuideSummariesFromSanity() {
+  const client = getSanityClient();
+  if (!client) return [];
+
+  const query = `*[
+    _type == "guideArticle"
+    && defined(slug.current)
+    && defined(title)
+    && defined(excerpt)
+    && (indexStatus == "index" || !defined(indexStatus))
+  ] | order(coalesce(publishedAt, _createdAt) desc){
+    title,
+    "slug": slug.current,
+    excerpt
+  }`;
+
+  try {
+    return await client.fetch<SanityGuideSummary[]>(
+      query,
+      {},
+      { next: { tags: ["sanity-pages", "sanity-guides"] } }
+    );
+  } catch (error) {
+    console.error("Unable to load guide summaries from Sanity", error);
+    return [];
+  }
 }

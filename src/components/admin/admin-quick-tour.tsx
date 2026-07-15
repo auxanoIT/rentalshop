@@ -1,155 +1,249 @@
 "use client";
 
-import {
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  ClipboardCheck,
-  LayoutDashboard,
-  PackageSearch,
-  ShieldCheck,
-  Truck,
-  X
-} from "lucide-react";
-import { useState } from "react";
+import { CheckCircle2, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
 const tourSteps = [
   {
-    icon: LayoutDashboard,
-    eyebrow: "Welcome",
-    title: "Your rental operation at a glance",
-    description:
-      "The dashboard brings orders, active rentals, inventory, documents, returns, and revenue into one clear starting point.",
-    points: ["Review urgent counts first", "Use the navigation to open detailed records"]
+    target: "dashboard",
+    title: "Dashboard",
+    description: "Your daily starting point for orders, active rentals, inventory, pending documents, returns, and revenue."
   },
   {
-    icon: PackageSearch,
-    eyebrow: "Build your catalogue",
-    title: "Manage products, pricing, and stock",
-    description:
-      "Products and Categories control what customers see. Pricing holds rental rules, while Inventory shows what is available or already rented.",
-    points: ["Add images and specifications under Products", "Keep available quantities accurate in Inventory"]
+    target: "products",
+    title: "Products",
+    description: "Create and update rental equipment, specifications, images, availability, and customer-facing product information."
   },
   {
-    icon: ClipboardCheck,
-    eyebrow: "Process orders",
-    title: "Move every request through one workflow",
-    description:
-      "Orders are the operational centre. Open an order to review customer details, equipment, dates, payment state, verification, and status updates.",
-    points: ["Check new and pending orders regularly", "Use Enquiries and Requests for pre-order conversations"]
+    target: "categories",
+    title: "Categories",
+    description: "Organise products into the equipment groups customers browse on the storefront."
   },
   {
-    icon: ShieldCheck,
-    eyebrow: "Verify safely",
-    title: "Review documents and payments before release",
-    description:
-      "Documents keeps identity files organised, while Payments helps confirm that an order is financially ready before equipment leaves your control.",
-    points: ["Resolve pending documents", "Confirm payment status before delivery"]
+    target: "pricing-rules",
+    title: "Pricing rules",
+    description: "Control rental pricing logic, durations, quantity rules, discounts, and other price calculations."
   },
   {
-    icon: Truck,
-    eyebrow: "Complete fulfilment",
-    title: "Coordinate delivery, return, and closure",
-    description:
-      "Deliveries tracks the handover. Returns records what came back, inspection results, and any action required before an order is closed.",
-    points: ["Record delivery timing and status", "Inspect returned equipment before closure"]
+    target: "inventory",
+    title: "Inventory",
+    description: "See what is available, rented, or unavailable and keep equipment quantities accurate."
   },
   {
-    icon: CheckCircle2,
-    eyebrow: "You are ready",
-    title: "Start with the items that need attention",
-    description:
-      "Use the dashboard each day, then move from orders to verification, delivery, and returns. You can replay this tour anytime from the top bar.",
-    points: ["Review Settings before launch", "Use the storefront link to check the customer experience"]
+    target: "orders",
+    title: "Orders",
+    description: "Review customer orders, rental dates, items, payment state, verification, and the complete order workflow."
+  },
+  {
+    target: "enquiries",
+    title: "Enquiries",
+    description: "Respond to questions and early customer conversations before they become confirmed rental orders."
+  },
+  {
+    target: "special-requests",
+    title: "Special requests",
+    description: "Handle bulk quantities, unusual specifications, and equipment needs that are not covered by standard products."
+  },
+  {
+    target: "deliveries",
+    title: "Deliveries",
+    description: "Coordinate dispatch dates, locations, handovers, and delivery status for approved orders."
+  },
+  {
+    target: "returns",
+    title: "Returns",
+    description: "Record returned equipment, inspection results, damage notes, and final order closure."
+  },
+  {
+    target: "customers",
+    title: "Customers",
+    description: "View the individuals, businesses, and institutions connected to rental orders and enquiries."
+  },
+  {
+    target: "documents",
+    title: "Documents",
+    description: "Review verification files securely before equipment is approved for release."
+  },
+  {
+    target: "payments",
+    title: "Payments",
+    description: "Confirm transaction status, references, amounts, and the financial readiness of each order."
+  },
+  {
+    target: "settings",
+    title: "Settings",
+    description: "Manage the operational defaults and configuration used across the rental platform."
   }
 ];
 
+type TargetRect = {
+  top: number;
+  left: number;
+  right: number;
+  bottom: number;
+  width: number;
+  height: number;
+};
+
+function findVisibleTarget(target: string) {
+  const candidates = Array.from(document.querySelectorAll<HTMLElement>(`[data-admin-tour="${target}"]`));
+  return candidates.find((element) => {
+    const rect = element.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  });
+}
+
 export function AdminQuickTour({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [stepIndex, setStepIndex] = useState(0);
+  const [targetRect, setTargetRect] = useState<TargetRect | null>(null);
+  const popoverRef = useRef<HTMLElement>(null);
   const step = tourSteps[stepIndex];
 
-  if (!open) return null;
+  useEffect(() => {
+    if (!open) return;
+
+    const element = findVisibleTarget(step.target);
+    if (!element) {
+      setTargetRect(null);
+      return;
+    }
+
+    element.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+
+    const updatePosition = () => {
+      const activeElement = findVisibleTarget(step.target);
+      if (!activeElement) return;
+      const rect = activeElement.getBoundingClientRect();
+      setTargetRect({
+        top: rect.top,
+        left: rect.left,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height
+      });
+    };
+
+    const timer = window.setTimeout(updatePosition, 280);
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [open, step.target]);
+
+  if (!open || !targetRect) return null;
 
   function closeTour() {
     setStepIndex(0);
     onClose();
   }
 
+  const viewportWidth = typeof window === "undefined" ? 1280 : window.innerWidth;
+  const viewportHeight = typeof window === "undefined" ? 800 : window.innerHeight;
+  const popoverWidth = Math.min(380, viewportWidth - 32);
+  const estimatedPopoverHeight = popoverRef.current?.offsetHeight ?? 330;
+  const roomOnRight = viewportWidth - targetRect.right;
+  const roomBelow = viewportHeight - targetRect.bottom;
+  const popoverLeft =
+    roomOnRight >= popoverWidth + 28
+      ? targetRect.right + 18
+      : Math.max(16, Math.min(targetRect.left, viewportWidth - popoverWidth - 16));
+  const popoverTop =
+    roomOnRight >= popoverWidth + 28
+      ? Math.max(16, Math.min(targetRect.top - 12, viewportHeight - estimatedPopoverHeight - 16))
+      : roomBelow >= estimatedPopoverHeight + 24
+        ? targetRect.bottom + 14
+        : Math.max(16, targetRect.top - estimatedPopoverHeight - 14);
+
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#071b14]/70 p-4 backdrop-blur-sm" role="presentation">
+    <div className="fixed inset-0 z-[80]" role="presentation">
+      <div className="fixed left-0 right-0 top-0 bg-[#061811]/72 backdrop-blur-[1px]" style={{ height: Math.max(0, targetRect.top - 7) }} />
+      <div
+        className="fixed left-0 bg-[#061811]/72 backdrop-blur-[1px]"
+        style={{ top: Math.max(0, targetRect.top - 7), width: Math.max(0, targetRect.left - 7), height: targetRect.height + 14 }}
+      />
+      <div
+        className="fixed right-0 bg-[#061811]/72 backdrop-blur-[1px]"
+        style={{
+          top: Math.max(0, targetRect.top - 7),
+          left: targetRect.right + 7,
+          height: targetRect.height + 14
+        }}
+      />
+      <div className="fixed bottom-0 left-0 right-0 bg-[#061811]/72 backdrop-blur-[1px]" style={{ top: targetRect.bottom + 7 }} />
+
+      <div
+        className="pointer-events-none fixed rounded-xl border-2 border-[#8ce0b0] shadow-[0_0_0_4px_rgba(140,224,176,0.2),0_0_30px_rgba(140,224,176,0.35)]"
+        style={{
+          top: targetRect.top - 5,
+          left: targetRect.left - 5,
+          width: targetRect.width + 10,
+          height: targetRect.height + 10
+        }}
+      />
+
       <section
+        ref={popoverRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="admin-tour-title"
-        className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-white/10 bg-white shadow-[0_30px_100px_rgba(0,0,0,0.3)]"
+        className="fixed overflow-hidden rounded-2xl border bg-white shadow-[0_25px_80px_rgba(0,0,0,0.3)]"
+        style={{ top: popoverTop, left: popoverLeft, width: popoverWidth }}
       >
-        <button
-          type="button"
-          onClick={closeTour}
-          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/5 text-muted-foreground transition hover:bg-black/10 hover:text-foreground"
-          aria-label="Close admin tour"
-        >
-          <X className="h-4 w-4" aria-hidden />
-        </button>
-
-        <div className="bg-[linear-gradient(135deg,#073d2d_0%,#087443_100%)] px-6 py-7 text-white sm:px-8">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/65">
-            <span>Quick tour</span>
-            <span aria-hidden>•</span>
-            <span>
-              {stepIndex + 1} of {tourSteps.length}
-            </span>
+        <div className="border-b bg-[#f4f8f5] px-5 py-4">
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              Admin tour · {stepIndex + 1} of {tourSteps.length}
+            </p>
+            <button
+              type="button"
+              onClick={closeTour}
+              className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-black/5 hover:text-foreground"
+              aria-label="Close admin tour"
+            >
+              <X className="h-4 w-4" aria-hidden />
+            </button>
           </div>
-          <div className="mt-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10">
-            <step.icon className="h-6 w-6 text-[#a7edc3]" aria-hidden />
-          </div>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-[#a7edc3]">{step.eyebrow}</p>
-          <h2 id="admin-tour-title" className="mt-2 max-w-md text-2xl font-semibold leading-tight sm:text-3xl">
-            {step.title}
-          </h2>
+          <h2 id="admin-tour-title" className="mt-3 text-xl font-semibold">{step.title}</h2>
         </div>
 
-        <div className="px-6 py-7 sm:px-8">
-          <p className="leading-7 text-muted-foreground">{step.description}</p>
-          <div className="mt-6 grid gap-3">
-            {step.points.map((point) => (
-              <div key={point} className="flex items-start gap-3 rounded-xl bg-[#f4f8f5] px-4 py-3 text-sm leading-6">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                <span>{point}</span>
-              </div>
-            ))}
-          </div>
+        <div className="px-5 py-5">
+          <p className="text-sm leading-7 text-muted-foreground">{step.description}</p>
 
-          <div className="mt-7 flex gap-1.5" aria-label="Tour progress">
+          <div className="mt-5 flex gap-1" aria-label="Tour progress">
             {tourSteps.map((tourStep, index) => (
               <span
-                key={tourStep.title}
-                className={`h-1.5 flex-1 rounded-full transition ${index <= stepIndex ? "bg-primary" : "bg-muted"}`}
+                key={tourStep.target}
+                className={`h-1 flex-1 rounded-full ${index <= stepIndex ? "bg-primary" : "bg-muted"}`}
               />
             ))}
           </div>
 
-          <div className="mt-7 flex flex-col-reverse justify-between gap-3 sm:flex-row sm:items-center">
-            <button type="button" onClick={closeTour} className="px-2 text-sm font-medium text-muted-foreground hover:text-foreground">
-              Skip tour
+          <div className="mt-5 flex items-center justify-between gap-3">
+            <button type="button" onClick={closeTour} className="text-sm font-medium text-muted-foreground hover:text-foreground">
+              Skip
             </button>
             <div className="flex gap-2">
               {stepIndex > 0 ? (
-                <Button type="button" variant="outline" onClick={() => setStepIndex((index) => index - 1)}>
+                <Button type="button" variant="outline" size="sm" onClick={() => setStepIndex((index) => index - 1)}>
                   <ChevronLeft aria-hidden />
-                  Previous
+                  Back
                 </Button>
               ) : null}
               {stepIndex < tourSteps.length - 1 ? (
-                <Button type="button" onClick={() => setStepIndex((index) => index + 1)}>
+                <Button type="button" size="sm" onClick={() => setStepIndex((index) => index + 1)}>
                   Next
                   <ChevronRight aria-hidden />
                 </Button>
               ) : (
-                <Button type="button" onClick={closeTour}>
-                  Finish tour
+                <Button type="button" size="sm" onClick={closeTour}>
+                  Finish
                   <CheckCircle2 aria-hidden />
                 </Button>
               )}

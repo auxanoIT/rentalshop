@@ -66,7 +66,7 @@ const adminNavSections = [
   }
 ];
 
-const TOUR_STORAGE_KEY = "itshop-admin-tour-v1";
+const TOUR_STORAGE_KEY = "itshop-admin-spotlight-tour-v2";
 
 function AdminNavigation({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
   return (
@@ -81,6 +81,7 @@ function AdminNavigation({ pathname, onNavigate }: { pathname: string; onNavigat
                 <Link
                   key={item.href}
                   href={item.href}
+                  data-admin-tour={item.href.replace("/admin/", "")}
                   onClick={onNavigate}
                   aria-current={active ? "page" : undefined}
                   className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${
@@ -115,6 +116,7 @@ export function AdminShell({
   useEffect(() => {
     const timer = window.setTimeout(() => {
       if (window.localStorage.getItem(TOUR_STORAGE_KEY) !== "completed") {
+        if (window.innerWidth < 1024) setMobileMenuOpen(true);
         setTourOpen(true);
       }
     }, 250);
@@ -125,6 +127,17 @@ export function AdminShell({
   function closeTour() {
     window.localStorage.setItem(TOUR_STORAGE_KEY, "completed");
     setTourOpen(false);
+    if (window.innerWidth < 1024) setMobileMenuOpen(false);
+  }
+
+  function startTour() {
+    if (window.innerWidth < 1024) {
+      setMobileMenuOpen(true);
+      window.setTimeout(() => setTourOpen(true), 100);
+      return;
+    }
+
+    setTourOpen(true);
   }
 
   return (
@@ -149,7 +162,7 @@ export function AdminShell({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <Button type="button" variant="ghost" size="sm" onClick={() => setTourOpen(true)} className="hidden sm:inline-flex">
+            <Button type="button" variant="ghost" size="sm" onClick={startTour} className="hidden sm:inline-flex">
               <HelpCircle aria-hidden />
               Quick tour
             </Button>
@@ -205,7 +218,10 @@ export function AdminShell({
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                setTourOpen(true);
+                window.setTimeout(() => {
+                  setMobileMenuOpen(true);
+                  setTourOpen(true);
+                }, 50);
               }}
               className="mt-7 flex w-full items-center gap-3 rounded-xl border border-white/10 px-3 py-3 text-sm font-medium text-white/75"
             >

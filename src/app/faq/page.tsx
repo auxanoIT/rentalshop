@@ -10,13 +10,27 @@ import {
   Users
 } from "lucide-react";
 import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
 
 import { JsonLd } from "@/components/json-ld";
 import { buttonVariants } from "@/components/ui/button";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const faqGroups = [
+type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+type FaqGroup = {
+  id: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  items: readonly FaqItem[];
+};
+
+const faqGroups: readonly FaqGroup[] = [
   {
     id: "getting-started",
     title: "Getting started",
@@ -194,7 +208,7 @@ const faqGroups = [
   }
 ] as const;
 
-const faqs = faqGroups.flatMap((group) => group.items);
+const faqs = faqGroups.flatMap((group) => [...group.items]);
 
 export const metadata = buildMetadata({
   title: "Laptop Rental FAQ Nigeria | ITShop Equipment Leasing",

@@ -48,6 +48,7 @@ const footerSections = [
   {
     title: "Resources",
     links: [
+      { href: "/guides", label: "Rental guides" },
       {
         href: "/guides/how-to-rent-laptops-for-training-in-nigeria",
         label: "Training rental guide",

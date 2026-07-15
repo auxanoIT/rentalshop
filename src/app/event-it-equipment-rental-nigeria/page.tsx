@@ -2,10 +2,9 @@ import { UseCasePageTemplate } from "@/components/seo/use-case-page-template";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title:
-    "Event IT Equipment Rental in Nigeria | Laptops, Projectors, Monitors and Printers",
+  title: "Event IT Equipment Rental Nigeria | ITShop",
   description:
-    "Rent laptops, projectors, monitors, printers, scanners, and event IT equipment in Nigeria. ITShop supports conferences, seminars, exhibitions, registrations, and corporate events.",
+    "Rent laptops, projectors, monitors, printers, and scanners for conferences, exhibitions, registration desks, seminars, and corporate events in Nigeria.",
   path: "/event-it-equipment-rental-nigeria",
 });
 

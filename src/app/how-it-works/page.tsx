@@ -22,7 +22,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "How IT Equipment Rental Works in Nigeria | ITShop",
   description:
-    "Learn how to rent laptops and IT equipment from ITShop Equipment Leasing. Choose equipment, submit details, pay securely, verify documents, receive delivery, and return when done.",
+    "See how to rent laptops and IT equipment in Nigeria, from choosing a device and secure payment to document review, delivery, tracking, and return.",
   path: "/how-it-works",
 });
 

@@ -2,10 +2,9 @@ import { UseCasePageTemplate } from "@/components/seo/use-case-page-template";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title:
-    "Business Laptop Rental in Nigeria | Rent Laptops for Corporate Projects",
+  title: "Business Laptop Rental Nigeria | ITShop",
   description:
-    "Rent laptops and IT equipment for businesses in Nigeria. ITShop supports corporate projects, temporary staff, office expansion, meetings, onboarding, and bulk laptop rental with flexible rental periods.",
+    "Rent laptops for corporate projects, temporary staff, onboarding, meetings, and office expansion in Nigeria with flexible terms and bulk support.",
   path: "/business-laptop-rental-nigeria",
 });
 

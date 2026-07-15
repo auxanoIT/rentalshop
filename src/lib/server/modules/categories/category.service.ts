@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   createCategory,
   findPublicCategoryBySlug,
+  listActiveCategoryPaths,
   listCategories,
   listPublicCategories,
   listPublicCategoryParams,
@@ -34,6 +35,10 @@ export async function getPublicCategory(slug: string) {
 
 export async function getPublicCategoryParams() {
   return listPublicCategoryParams();
+}
+
+export async function getActiveCategoryPaths() {
+  return listActiveCategoryPaths();
 }
 
 export async function createAdminCategory(payload: unknown) {

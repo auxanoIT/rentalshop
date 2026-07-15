@@ -6,13 +6,71 @@ import { JsonLd } from "@/components/json-ld";
 import { GuideArticleBody } from "@/components/seo/guide-article-body";
 import { Button } from "@/components/ui/button";
 import { guideArticles } from "@/lib/catalog";
-import { buildMetadata, faqJsonLd } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, buildMetadata, faqJsonLd } from "@/lib/seo";
 import { getGuideArticleFromSanity } from "@/lib/sanity/queries";
 
-const fallbackBody = [
-  "Start by confirming quantity, rental dates, delivery city, software requirements, and the specification level each participant needs. For business and training rentals, standardising specifications reduces setup friction.",
-  "Use the calculator on product pages to estimate rental charges, then submit checkout details with the rental agreement accepted. Admin review covers documents, delivery, and return logistics."
-];
+const fallbackGuideSections: Record<string, Array<{ title: string; paragraphs: string[] }>> = {
+  "how-to-rent-laptops-for-training-in-nigeria": [
+    {
+      title: "Confirm the training requirement first",
+      paragraphs: [
+        "Write down the training dates, delivery city, participant count, software, internet needs, and the tasks learners will complete. This prevents paying for specifications the class does not need or discovering too late that the selected laptops cannot run the training software.",
+        "Standardising the processor, memory, storage, and operating system across the class also makes setup and facilitation easier. Allow spare capacity for facilitators, replacements, and late additions."
+      ]
+    },
+    {
+      title: "Choose specifications around the workload",
+      paragraphs: [
+        "Core i5 laptops with 8GB RAM are generally suitable for browser-based learning, office applications, CBT practice, and basic digital-skills classes. Courses involving development tools, data work, design applications, or heavy multitasking may need 16GB RAM or a higher-performance processor.",
+        "Share every required application before confirmation. The rental team can then review compatibility, installation responsibilities, administrator access, and any licensing requirements."
+      ]
+    },
+    {
+      title: "Plan delivery, setup, and collection",
+      paragraphs: [
+        "Keep a setup window before the first class for delivery checks, charging, connectivity tests, and seating allocation. For larger cohorts, label devices and record which participant receives each unit.",
+        "Confirm the return date, collection window, accessories included, and the person responsible for handover. A clear equipment register reduces delays when the programme closes."
+      ]
+    },
+    {
+      title: "Complete checkout and admin review",
+      paragraphs: [
+        "Use the product page to compare available laptops and estimate the rental cost. Checkout records the quantity, dates, identity or organisation documents, delivery address, and payment details.",
+        "Payment does not bypass operational review. ITShop confirms documents, stock, delivery, and the final handover plan before equipment is prepared."
+      ]
+    }
+  ],
+  "bulk-laptop-rental-checklist": [
+    {
+      title: "Order and specification checklist",
+      paragraphs: [
+        "Confirm the exact quantity, preferred laptop specification, acceptable alternatives, rental start and return dates, delivery address, and the purpose of the rental. State whether every user needs the same configuration.",
+        "List required software, accounts, internet access, accessories, and administrator permissions. Identify any applications that need licences or installation before delivery."
+      ]
+    },
+    {
+      title: "Delivery and handover checklist",
+      paragraphs: [
+        "Nominate one person to receive the complete order and verify quantities, serial records, chargers, and visible condition. Provide venue access instructions, a working phone number, and a realistic delivery window.",
+        "For training rooms and events, reserve time to test power, Wi-Fi, projectors, printers, or scanners before participants arrive."
+      ]
+    },
+    {
+      title: "Usage and support checklist",
+      paragraphs: [
+        "Keep an internal assignment list showing who has each laptop. Report faults promptly and avoid unapproved repairs, operating-system changes, or software that conflicts with the rental agreement.",
+        "Save the private tracking link so the team can follow document approval, payment, delivery, rental dates, and return progress without creating customer accounts."
+      ]
+    },
+    {
+      title: "Return checklist",
+      paragraphs: [
+        "Before collection, gather every laptop and accessory, remove personal files, sign out of user accounts, and compare the equipment with the original handover list. Confirm the collection contact and make the equipment available at the agreed time.",
+        "ITShop records the return and inspection before closing the rental. Any issue identified during inspection is handled against the agreed rental terms."
+      ]
+    }
+  ]
+};
 
 const fallbackRelatedPages = [
   { href: "/equipment/laptops", label: "View laptops" },
@@ -31,9 +89,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     ...buildMetadata({
-      title: `${guide.title} | ITShop Equipment Leasing`,
+      title: `${guide.title} | ITShop`,
       description: guide.excerpt,
-      path: `/guides/${slug}`
+      path: `/guides/${slug}`,
+      openGraphType: "article",
+      publishedTime: sanityGuide?.publishedAt
     }),
     authors: [{ name: sanityGuide?.author?.trim() || "ITShop Team" }],
     keywords: sanityGuide?.primaryKeyword ? [sanityGuide.primaryKeyword] : undefined
@@ -61,12 +121,30 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (!guide) notFound();
 
   const hasRichBody = Boolean(sanityGuide?.body.length);
+  const fallbackSections = fallbackGuideSections[slug] ?? [];
   const relatedPages = sanityGuide?.relatedPages.length ? sanityGuide.relatedPages : fallbackRelatedPages;
   const publishedDate = formatPublishedDate(sanityGuide?.publishedAt);
   const author = sanityGuide?.author?.trim() || "ITShop Team";
 
   return (
     <main className="min-h-screen bg-[#f4f8f5]">
+      <JsonLd
+        data={articleJsonLd({
+          title: guide.title,
+          description: guide.excerpt,
+          path: `/guides/${slug}`,
+          author,
+          publishedAt: sanityGuide?.publishedAt,
+          image: "/opengraph-image"
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "Guides", href: "/guides" },
+          { name: guide.title, href: `/guides/${slug}` }
+        ])}
+      />
       {sanityGuide?.faqs.length ? <JsonLd data={faqJsonLd(sanityGuide.faqs)} /> : null}
 
       <header className="relative overflow-hidden border-b bg-[#073d2d] text-white">
@@ -107,11 +185,18 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               {hasRichBody && sanityGuide ? (
                 <GuideArticleBody value={sanityGuide.body} />
               ) : (
-                <div className="grid gap-5">
-                  {fallbackBody.map((paragraph) => (
-                    <p key={paragraph} className="text-[1.0625rem] leading-8 text-[#465149]">
-                      {paragraph}
-                    </p>
+                <div className="grid gap-10">
+                  {fallbackSections.map((section) => (
+                    <section key={section.title}>
+                      <h2 className="text-2xl font-semibold tracking-tight text-foreground">{section.title}</h2>
+                      <div className="mt-4 grid gap-4">
+                        {section.paragraphs.map((paragraph) => (
+                          <p key={paragraph} className="text-[1.0625rem] leading-8 text-[#465149]">
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    </section>
                   ))}
                 </div>
               )}

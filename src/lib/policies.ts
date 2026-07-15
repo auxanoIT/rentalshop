@@ -83,7 +83,8 @@ export const fallbackPolicyPages: Record<string, PolicyPageContent> = {
     title: "Rental Agreement",
     slug: "rental-agreement",
     seoTitle: "Rental Agreement | ITShop Equipment Leasing",
-    seoDescription: "Read the rental agreement terms for ITShop Equipment Leasing.",
+    seoDescription:
+      "Read ITShop's laptop and IT equipment rental agreement, including customer responsibilities, payment, equipment care, returns, inspection, and fees.",
     lastUpdated: "2026-07-07",
     version: "1.0",
     body: [

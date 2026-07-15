@@ -14,7 +14,7 @@ export function formatNaira(amount: number) {
 }
 
 export function getSiteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "https://rent.itshop.ng";
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rent.itshop.ng").replace(/\/+$/, "");
 }
 
 export function daysBetween(startDate: string | Date, returnDate: string | Date) {

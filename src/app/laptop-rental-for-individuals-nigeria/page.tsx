@@ -2,10 +2,9 @@ import { UseCasePageTemplate } from "@/components/seo/use-case-page-template";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title:
-    "Laptop Rental for Individuals in Nigeria | Rent a Laptop for Work, Exams and Projects",
+  title: "Laptop Rental for Individuals in Nigeria | ITShop",
   description:
-    "Rent a laptop in Nigeria for work, exams, interviews, freelance jobs, coding, design, business tasks, travel, and urgent personal use. Flexible daily, weekly, and monthly rental options.",
+    "Rent a laptop in Nigeria for work, exams, interviews, freelance projects, coding, design, travel, and urgent tasks with flexible rental periods.",
   path: "/laptop-rental-for-individuals-nigeria",
 });
 

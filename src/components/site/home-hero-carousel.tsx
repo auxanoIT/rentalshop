@@ -83,9 +83,15 @@ export function HomeHeroCarousel() {
                   </div>
                   <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,#fff_0%,rgba(255,255,255,0.96)_32%,rgba(255,255,255,0.68)_43%,transparent_58%)] md:block" />
                   <div className="relative z-10 flex flex-col justify-center p-6 sm:p-8 md:min-h-[520px] md:max-w-[560px] lg:p-12">
-                    <h1 className="max-w-xl text-4xl font-semibold leading-tight text-foreground md:text-5xl lg:text-6xl">
-                      {slide.title}
-                    </h1>
+                    {index === 0 ? (
+                      <h1 className="max-w-xl text-4xl font-semibold leading-tight text-foreground md:text-5xl lg:text-6xl">
+                        {slide.title}
+                      </h1>
+                    ) : (
+                      <h2 className="max-w-xl text-4xl font-semibold leading-tight text-foreground md:text-5xl lg:text-6xl">
+                        {slide.title}
+                      </h2>
+                    )}
                     <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
                       {slide.body}
                     </p>

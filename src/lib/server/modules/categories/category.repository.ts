@@ -75,6 +75,37 @@ export async function listPublicCategoryParams() {
   return categories.map((category) => ({ categorySlug: category.slug }));
 }
 
+export async function listActiveCategoryPaths() {
+  if (!hasDatabaseUrl()) {
+    return launchCategories
+      .filter((category) => category.status === "ACTIVE")
+      .map((category) => ({
+        categorySlug: category.slug,
+        lastModified: undefined as Date | undefined
+      }));
+  }
+
+  try {
+    const prisma = getPrisma();
+    const categories = await prisma.category.findMany({
+      where: { status: "ACTIVE" },
+      select: { slug: true, updatedAt: true }
+    });
+
+    return categories.map((category) => ({
+      categorySlug: category.slug,
+      lastModified: category.updatedAt
+    }));
+  } catch {
+    return launchCategories
+      .filter((category) => category.status === "ACTIVE")
+      .map((category) => ({
+        categorySlug: category.slug,
+        lastModified: undefined as Date | undefined
+      }));
+  }
+}
+
 export async function createCategory(data: {
   name: string;
   slug: string;

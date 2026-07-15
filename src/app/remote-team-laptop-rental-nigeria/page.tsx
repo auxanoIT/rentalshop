@@ -2,10 +2,9 @@ import { UseCasePageTemplate } from "@/components/seo/use-case-page-template";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title:
-    "Remote Team Laptop Rental in Nigeria | Rent Devices for Staff and Field Teams",
+  title: "Remote Team Laptop Rental Nigeria | ITShop",
   description:
-    "Rent laptops for remote teams, temporary staff, freelancers, consultants, and field workers in Nigeria. ITShop helps businesses equip distributed teams with flexible device rental.",
+    "Rent laptops for remote teams, temporary staff, consultants, and field workers in Nigeria with flexible periods, delivery support, and order tracking.",
   path: "/remote-team-laptop-rental-nigeria",
 });
 

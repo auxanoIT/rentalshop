@@ -405,9 +405,11 @@ export const staticSeoRoutes = [
   "/how-it-works",
   "/sustainability",
   "/faq",
+  "/guides",
   "/rental-agreement",
   "/terms-and-conditions",
   "/delivery-return-policy",
+  "/privacy-policy",
   "/contact",
   "/business-laptop-rental-nigeria",
   "/laptop-rental-for-training-centres-nigeria",
@@ -520,7 +522,7 @@ export const seoLandingPages: Record<string, SeoLandingPage> = {
     links: [
       { href: "/equipment/laptops", label: "Laptop catalogue" },
       {
-        href: "/solutions/training-centres",
+        href: "/laptop-rental-for-training-centres-nigeria",
         label: "Training centre solutions",
       },
       { href: "/how-it-works", label: "How rental works" },

@@ -25,7 +25,7 @@ import { HomeRentalEstimator } from "@/components/site/home-rental-estimator";
 import { LeadMagnetPopup } from "@/components/site/lead-magnet-popup";
 import { UseCaseStrip } from "@/components/site/use-case-strip";
 import { Button } from "@/components/ui/button";
-import { faqJsonLd, organizationJsonLd } from "@/lib/seo";
+import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { getActiveLeadMagnetFromSanity } from "@/lib/sanity/queries";
 import { getPublicProducts } from "@/lib/server/modules/products/product.service";
 
@@ -97,6 +97,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
       <JsonLd data={faqJsonLd(homeRentalFaqs)} />
       <main>
         <HomeHeroCarousel />

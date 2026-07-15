@@ -2,10 +2,9 @@ import { UseCasePageTemplate } from "@/components/seo/use-case-page-template";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title:
-    "Laptop Rental for Training Centres in Nigeria | Bulk Laptops for Workshops",
+  title: "Laptop Rental for Training Centres Nigeria | ITShop",
   description:
-    "Rent laptops for training centres, bootcamps, workshops, seminars, and digital skills programmes in Nigeria. ITShop provides bulk laptop rental with flexible duration and reliable delivery.",
+    "Rent laptops for training centres, bootcamps, workshops, seminars, and digital skills programmes in Nigeria with flexible periods and bulk support.",
   path: "/laptop-rental-for-training-centres-nigeria",
 });
 

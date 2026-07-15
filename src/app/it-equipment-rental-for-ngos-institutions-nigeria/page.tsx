@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "IT Equipment Rental for NGOs and Institutions in Nigeria",
   description:
-    "Rent laptops and IT equipment for NGOs, institutions, development projects, field research, community training, digital inclusion programmes, and donor-funded activities in Nigeria.",
+    "Rent laptops and IT equipment for NGO projects, field research, community training, digital inclusion programmes, and institutions across Nigeria.",
   path: "/it-equipment-rental-for-ngos-institutions-nigeria",
 });
 

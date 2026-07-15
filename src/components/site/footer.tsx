@@ -58,7 +58,6 @@ const footerSections = [
         label: "Bulk rental checklist",
       },
       { href: "/faq", label: "FAQs" },
-      { href: "/admin/login", label: "Admin login" },
     ],
   },
 ];
@@ -77,7 +76,10 @@ export function SiteFooter() {
             offices, events, and short-term projects.
           </p>
           <address className="mt-5 flex max-w-md items-start gap-3 text-sm not-italic leading-6 text-muted-foreground">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+            <MapPin
+              className="mt-0.5 h-5 w-5 shrink-0 text-primary"
+              aria-hidden
+            />
             <span>
               26A Adeshina Street, Off Oluwole Phillips, Obafemi Awolowo Way,
               Ikeja, Lagos, Nigeria.

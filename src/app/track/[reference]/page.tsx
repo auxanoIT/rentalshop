@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { Badge } from "@/components/ui/badge";
+import { TrackingPayButton } from "@/components/checkout/tracking-pay-button";
 import { getPublicTrackedOrder, getTrackingUrl } from "@/lib/server/modules/orders/tracking.service";
 import { buildMetadata } from "@/lib/seo";
 import { formatNaira } from "@/lib/utils";
@@ -202,6 +203,11 @@ export default async function TrackOrderPage({
                 <span>{formatNaira(Number(order.total))}</span>
               </div>
             </div>
+            {["PENDING", "FAILED"].includes(order.paymentStatus) ? (
+              <div className="mt-4 border-t pt-4">
+                <TrackingPayButton orderId={order.id} checkoutToken={order.trackingToken} />
+              </div>
+            ) : null}
           </div>
 
           <div className="rounded-lg border bg-card p-5">

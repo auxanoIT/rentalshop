@@ -147,16 +147,16 @@ enum NotificationStatus {
 }
 
 model AdminUser {
-  id           String     @id @default(cuid())
-  name         String
-  email        String     @unique
-  passwordHash String
-  role         AdminRole  @default(ADMIN)
-  isActive     Boolean    @default(true)
-  auditLogs    AuditLog[]
+  id              String                 @id @default(cuid())
+  name            String
+  email           String                 @unique
+  passwordHash    String
+  role            AdminRole              @default(ADMIN)
+  isActive        Boolean                @default(true)
+  auditLogs       AuditLog[]
   identityReviews IdentityVerification[] @relation("IdentityReviewAdmin")
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
 }
 
 model AuditLog {
@@ -295,36 +295,36 @@ model PricingRule {
 }
 
 model RentalOrder {
-  id                  String               @id @default(cuid())
-  reference           String               @unique
-  trackingToken       String               @unique
-  customerId          String
-  customer            Customer             @relation(fields: [customerId], references: [id])
-  status              OrderStatus          @default(SUBMITTED)
-  paymentStatus       PaymentStatus        @default(PENDING)
-  rentalStartDate     DateTime
-  returnDate          DateTime
-  rentalDays          Int
-  deliveryAddress     String
-  city                String?
-  state               String?
-  purpose             String?
-  subtotal            Decimal              @db.Decimal(12, 2)
-  discount            Decimal              @default(0) @db.Decimal(12, 2)
-  deliveryFeeEstimate Decimal              @default(0) @db.Decimal(12, 2)
-  total               Decimal              @db.Decimal(12, 2)
-  agreementAccepted   Boolean              @default(false)
-  adminNotes          String?
-  items               RentalOrderItem[]
-  payments            Payment[]
-  documents           CustomerDocument[]
-  delivery            Delivery?
-  returnRecord        ReturnRecord?
-  timelineEvents      OrderTimelineEvent[]
-  notificationLogs    NotificationLog[]
+  id                   String                @id @default(cuid())
+  reference            String                @unique
+  trackingToken        String                @unique
+  customerId           String
+  customer             Customer              @relation(fields: [customerId], references: [id])
+  status               OrderStatus           @default(SUBMITTED)
+  paymentStatus        PaymentStatus         @default(PENDING)
+  rentalStartDate      DateTime
+  returnDate           DateTime
+  rentalDays           Int
+  deliveryAddress      String
+  city                 String?
+  state                String?
+  purpose              String?
+  subtotal             Decimal               @db.Decimal(12, 2)
+  discount             Decimal               @default(0) @db.Decimal(12, 2)
+  deliveryFeeEstimate  Decimal               @default(0) @db.Decimal(12, 2)
+  total                Decimal               @db.Decimal(12, 2)
+  agreementAccepted    Boolean               @default(false)
+  adminNotes           String?
+  items                RentalOrderItem[]
+  payments             Payment[]
+  documents            CustomerDocument[]
+  delivery             Delivery?
+  returnRecord         ReturnRecord?
+  timelineEvents       OrderTimelineEvent[]
+  notificationLogs     NotificationLog[]
   identityVerification IdentityVerification?
-  createdAt           DateTime             @default(now())
-  updatedAt           DateTime             @updatedAt
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
 
   @@index([customerId])
   @@index([status])
@@ -360,22 +360,22 @@ model Payment {
 }
 
 model CustomerDocument {
-  id           String               @id @default(cuid())
-  customerId   String
-  customer     Customer             @relation(fields: [customerId], references: [id])
-  orderId      String?
-  order        RentalOrder?         @relation(fields: [orderId], references: [id])
+  id                     String                @id @default(cuid())
+  customerId             String
+  customer               Customer              @relation(fields: [customerId], references: [id])
+  orderId                String?
+  order                  RentalOrder?          @relation(fields: [orderId], references: [id])
   identityVerificationId String?
-  identityVerification IdentityVerification? @relation(fields: [identityVerificationId], references: [id])
-  documentType String
-  fileKey      String
-  fileName     String
-  mimeType     String
-  sizeBytes    Int
-  reviewStatus DocumentReviewStatus @default(PENDING)
-  adminNote    String?
-  createdAt    DateTime             @default(now())
-  updatedAt    DateTime             @updatedAt
+  identityVerification   IdentityVerification? @relation(fields: [identityVerificationId], references: [id])
+  documentType           String
+  fileKey                String
+  fileName               String
+  mimeType               String
+  sizeBytes              Int
+  reviewStatus           DocumentReviewStatus  @default(PENDING)
+  adminNote              String?
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
 
   @@index([customerId])
   @@index([orderId])
@@ -404,6 +404,7 @@ model IdentityVerification {
   dateOfBirthMatch    Boolean?
   providerReference   String?
   failureCategory     String?
+  uploadCount         Int                        @default(0)
   consentAt           DateTime
   verifiedAt          DateTime?
   reviewedAt          DateTime?

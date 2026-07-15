@@ -34,6 +34,7 @@ CREATE TABLE "IdentityVerification" (
     "dateOfBirthMatch" BOOLEAN,
     "providerReference" TEXT,
     "failureCategory" TEXT,
+    "uploadCount" INTEGER NOT NULL DEFAULT 0,
     "consentAt" TIMESTAMP(3) NOT NULL,
     "verifiedAt" TIMESTAMP(3),
     "reviewedAt" TIMESTAMP(3),

@@ -40,6 +40,7 @@ const footerSections = [
       { href: "/terms-and-conditions", label: "Terms and conditions" },
       { href: "/rental-agreement", label: "Rental agreement" },
       { href: "/delivery-return-policy", label: "Delivery and returns" },
+      { href: "/privacy-policy", label: "Privacy policy" },
       { href: "/contact", label: "Contact" },
     ],
   },

@@ -17,9 +17,9 @@ const identityDocumentSchema = z.object({
 
 export const createOrderSchema = z.object({
   customerType: z.enum(["INDIVIDUAL", "COMPANY", "INSTITUTION"]),
-  name: z.string().min(2),
-  companyName: z.string().optional(),
-  contactName: z.string().optional(),
+  name: z.string().trim().min(2),
+  companyName: z.string().trim().optional(),
+  contactName: z.string().trim().optional(),
   phone: z
     .string()
     .trim()
@@ -54,7 +54,7 @@ export const createOrderSchema = z.object({
   }
   if (
     input.customerType !== "INDIVIDUAL" &&
-    !["REGISTRATION_DOCUMENT", "AUTHORIZATION_LETTER", "REPRESENTATIVE_ID"].every((type) => documentTypes.has(type as never))
+    !(["REGISTRATION_DOCUMENT", "AUTHORIZATION_LETTER", "REPRESENTATIVE_ID"] as const).every((type) => documentTypes.has(type))
   ) {
     context.addIssue({ code: "custom", path: ["identityDocuments"], message: "Registration evidence, an authorization letter, and representative ID are required" });
   }

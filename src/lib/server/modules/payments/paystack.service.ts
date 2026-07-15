@@ -4,7 +4,12 @@ import { z } from "zod";
 
 import { getPrisma, hasDatabaseUrl } from "@/lib/server/db/prisma";
 import { badRequest, conflict, notFound, unauthorized } from "@/lib/server/errors";
-import { createPaystackPaymentRecord, markPaymentPaid } from "@/lib/server/modules/payments/payment.repository";
+import {
+  markPaymentPaid,
+  releasePaystackReservation,
+  reservePaystackPaymentRecord,
+  savePaystackInitialization
+} from "@/lib/server/modules/payments/payment.repository";
 
 export const paystackInitiateSchema = z.object({
   orderId: z.string().min(1),
@@ -15,6 +20,7 @@ export async function initiatePaystackPayment(payload: unknown) {
   const input = paystackInitiateSchema.parse(payload);
   let amount = 0;
   let email = "";
+  let orderReference = "";
   if (hasDatabaseUrl()) {
     const order = await getPrisma().rentalOrder.findUnique({
       where: { id: input.orderId },
@@ -41,18 +47,29 @@ export async function initiatePaystackPayment(payload: unknown) {
     }
     amount = Number(order.total);
     email = order.customer.email;
+    orderReference = order.reference;
   } else {
     throw new Error("DATABASE_URL is required to initialize payment");
   }
-  const reference = `PS-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+  const reference = `PS-${orderReference}`;
+  const reservation = await reservePaystackPaymentRecord({ orderId: input.orderId, amount, reference });
+  if (!reservation.created) {
+    const rawResponse = reservation.payment?.rawResponse;
+    if (rawResponse && typeof rawResponse === "object") {
+      const response = rawResponse as { data?: { authorization_url?: unknown } };
+      if (typeof response.data?.authorization_url === "string") {
+        return { reference, authorizationUrl: response.data.authorization_url, reused: true };
+      }
+    }
+    throw conflict("Payment initialization is already in progress. Try again shortly.");
+  }
 
   if (!process.env.PAYSTACK_SECRET_KEY) {
-    await createPaystackPaymentRecord({
-      orderId: input.orderId,
-      amount,
-      reference,
-      rawResponse: { mock: true }
-    });
+    if (process.env.NODE_ENV === "production") {
+      await releasePaystackReservation(reference);
+      throw new Error("PAYSTACK_SECRET_KEY is required in production");
+    }
+    await markPaymentPaid(reference, { mock: true });
     return {
       reference,
       authorizationUrl: `/payment/success?paystackReference=${encodeURIComponent(reference)}`,
@@ -60,35 +77,37 @@ export async function initiatePaystackPayment(payload: unknown) {
     };
   }
 
-  const response = await fetch("https://api.paystack.co/transaction/initialize", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      email,
-      amount: Math.round(amount * 100),
-      reference,
-      callback_url: `${process.env.NEXT_PUBLIC_SITE_URL}/payment/success?paystackReference=${encodeURIComponent(reference)}`
-    })
-  });
-
-  const data = await response.json();
+  let response: Response;
+  let data: Record<string, unknown>;
+  try {
+    response = await fetch("https://api.paystack.co/transaction/initialize", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email,
+        amount: Math.round(amount * 100),
+        reference,
+        callback_url: `${process.env.NEXT_PUBLIC_SITE_URL}/payment/success?paystackReference=${encodeURIComponent(reference)}`
+      })
+    });
+    data = await response.json();
+  } catch (error) {
+    await releasePaystackReservation(reference);
+    throw error;
+  }
   if (!response.ok || !data.status) {
+    await releasePaystackReservation(reference);
     throw badRequest("Unable to initialize Paystack payment", data);
   }
 
-  await createPaystackPaymentRecord({
-    orderId: input.orderId,
-    amount,
-    reference,
-    rawResponse: data
-  });
+  await savePaystackInitialization(reference, data);
 
   return {
     reference,
-    authorizationUrl: data.data.authorization_url
+    authorizationUrl: (data.data as { authorization_url: string }).authorization_url
   };
 }
 

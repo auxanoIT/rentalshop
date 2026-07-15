@@ -68,6 +68,7 @@ export function CheckoutIdentitySection({
             <Input
               id="nin"
               name="nin"
+              type={locked ? "password" : "text"}
               inputMode="numeric"
               autoComplete="off"
               minLength={11}

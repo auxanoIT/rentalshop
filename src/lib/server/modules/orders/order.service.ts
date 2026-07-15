@@ -14,8 +14,7 @@ import {
   getTrackingUrl,
   sendCustomerTrackingUpdate
 } from "@/lib/server/modules/orders/tracking.service";
-import { finalizePrivateIdentityUpload } from "@/lib/server/modules/storage/r2.service";
-import { getPrivateSignedUrl } from "@/lib/server/modules/storage/r2.service";
+import { finalizePrivateIdentityUpload, getPrivateSignedUrl } from "@/lib/server/modules/storage/r2.service";
 
 function makeReference() {
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, "");
@@ -266,8 +265,12 @@ export async function createGuestOrder(payload: unknown) {
     return dbOrder;
   });
 
-  await sendOrderConfirmation({ to: input.email, name: customerName, reference, total, trackingUrl });
-  await sendAdminOrderAlert({ reference, customerName, total });
+  // Notification delivery must not make a successfully committed order look
+  // failed to the customer. Resend idempotency handles later retries.
+  await Promise.allSettled([
+    sendOrderConfirmation({ to: input.email, name: customerName, reference, total, trackingUrl }),
+    sendAdminOrderAlert({ reference, customerName, total })
+  ]);
 
   return { ...order, checkoutToken: trackingToken, trackingUrl };
 }

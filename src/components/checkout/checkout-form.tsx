@@ -220,6 +220,9 @@ export function CheckoutForm() {
           : "Your NIN details matched. Upload the NIN document for the final admin review."
       );
     } catch (verificationError) {
+      // A rejected or invalid attempt must not pin the next correction to the
+      // same provider idempotency key.
+      identityRequestId.current = "";
       setIdentityState("error");
       setIdentityMessage(verificationError instanceof Error ? verificationError.message : "Identity verification failed");
     }
@@ -357,7 +360,13 @@ export function CheckoutForm() {
         })
       });
       const paymentData = await paymentResponse.json();
-      if (!paymentResponse.ok) throw new Error(paymentData?.error?.message ?? "Unable to start payment");
+      if (!paymentResponse.ok) {
+        if (typeof orderData.order.trackingUrl === "string") {
+          window.location.href = `${orderData.order.trackingUrl}&paymentError=1`;
+          return;
+        }
+        throw new Error(paymentData?.error?.message ?? "Unable to start payment");
+      }
       clear();
       window.location.href = paymentData.payment.authorizationUrl;
     } catch (submissionError) {
@@ -401,7 +410,8 @@ export function CheckoutForm() {
       <form ref={formRef} onSubmit={handleSubmit} className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="grid gap-6">
           <section className="rounded-lg border bg-card p-5">
-            <h2 className="text-lg font-semibold">Rental dates</h2>
+            <p className="text-xs font-semibold uppercase text-primary">Step 1</p>
+            <h2 className="mt-1 text-lg font-semibold">Rental details</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               <div className="grid gap-2">
                 <Label htmlFor="startDate">Start date</Label>
@@ -437,27 +447,26 @@ export function CheckoutForm() {
           </section>
 
           <section className="rounded-lg border bg-card p-5">
-            <h2 className="text-lg font-semibold">Customer details</h2>
+            <p className="text-xs font-semibold uppercase text-primary">Step 2</p>
+            <h2 className="mt-1 text-lg font-semibold">Customer details</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="grid gap-2">
                 <Label htmlFor="customerType">Customer type</Label>
-                <Select id="customerType" name="customerType" required>
+                <Select
+                  id="customerType"
+                  name="customerType"
+                  value={customerType}
+                  disabled={Boolean(identityToken)}
+                  onChange={(event) => {
+                    setCustomerType(event.target.value as CustomerType);
+                    resetIdentity();
+                  }}
+                  required
+                >
                   <option value="INDIVIDUAL">Individual</option>
                   <option value="COMPANY">Company</option>
                   <option value="INSTITUTION">Institution</option>
                 </Select>
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="name">Name</Label>
-                <Input id="name" name="name" required />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="companyName">Company or institution</Label>
-                <Input id="companyName" name="companyName" />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="contactName">Contact person</Label>
-                <Input id="contactName" name="contactName" />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="phone">Phone</Label>
@@ -481,8 +490,19 @@ export function CheckoutForm() {
             </div>
           </section>
 
+          <CheckoutIdentitySection
+            customerType={customerType}
+            state={identityState}
+            message={identityMessage}
+            locked={Boolean(identityToken)}
+            onVerify={() => void verifyIdentity()}
+            onReset={resetIdentity}
+            onIdentityFieldChange={handleIdentityFieldChange}
+          />
+
           <section className="rounded-lg border bg-card p-5">
-            <h2 className="text-lg font-semibold">Delivery and verification</h2>
+            <p className="text-xs font-semibold uppercase text-primary">Step 4</p>
+            <h2 className="mt-1 text-lg font-semibold">Delivery details</h2>
             <div className="mt-4 grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="deliveryAddress">Delivery address</Label>
@@ -499,19 +519,6 @@ export function CheckoutForm() {
                 </div>
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="documentFile">Verification document</Label>
-                <Input
-                  id="documentFile"
-                  name="documentFile"
-                  type="file"
-                  accept=".pdf,.jpg,.jpeg,.png,.webp"
-                  required
-                />
-                <p className="text-xs leading-5 text-muted-foreground">
-                  Upload a PDF or image verification document to continue.
-                </p>
-              </div>
-              <div className="grid gap-2">
                 <Label htmlFor="notes">Notes</Label>
                 <Textarea id="notes" name="notes" />
               </div>
@@ -520,7 +527,8 @@ export function CheckoutForm() {
         </div>
 
         <aside className="h-fit rounded-lg border bg-card p-5">
-          <h2 className="text-lg font-semibold">Order summary</h2>
+          <p className="text-xs font-semibold uppercase text-primary">Step 5</p>
+          <h2 className="mt-1 text-lg font-semibold">Payment and order summary</h2>
           <div className="mt-4 grid gap-3 text-sm">
             {items.map((item) => {
               const itemKey = getCartItemKey(item);
@@ -609,10 +617,15 @@ export function CheckoutForm() {
             <Button
               type="button"
               onClick={handleSubmitClick}
-              disabled={state === "submitting" || effectivePricingState !== "ready" || rentalDays <= 0}
+              disabled={
+                state === "submitting" ||
+                effectivePricingState !== "ready" ||
+                rentalDays <= 0 ||
+                !identityToken
+              }
             >
               {state === "submitting" ? <Loader2 className="animate-spin" aria-hidden /> : null}
-              {hasStockRequest ? "Submit stock request" : "Submit rental order"}
+              {hasStockRequest ? "Pay now and submit stock request" : "Pay now"}
             </Button>
           </div>
         </aside>

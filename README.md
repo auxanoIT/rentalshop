@@ -47,6 +47,11 @@ Use `.env.example` as the complete launch checklist. Required production values 
 - `RESEND_API_KEY`
 - `PAYSTACK_SECRET_KEY`
 - `PAYSTACK_WEBHOOK_SECRET`
+- `DOJAH_APP_ID`
+- `DOJAH_SECRET_KEY`
+- `DOJAH_BASE_URL`
+- `DOJAH_IDENTITY_HASH_SECRET`
+- `DOJAH_VERIFICATION_ENABLED`
 - `R2_ACCOUNT_ID`
 - `R2_ACCESS_KEY_ID`
 - `R2_SECRET_ACCESS_KEY`
@@ -128,7 +133,14 @@ Seed data creates:
 
 Sanity schemas live in `src/sanity/schemas`. The current `/studio` route is a setup placeholder; use the schemas with a Sanity project or add the full embedded Studio package when you are ready to manage content inside this app.
 
-R2 document uploads validate file type and size before writing to the private bucket.
+Checkout identity documents use five-minute presigned PUT URLs so files travel directly from the browser to the private R2 bucket. The server verifies type and size with `HeadObject`, moves accepted files out of the staging prefix, and exposes them to admin only through short-lived signed URLs.
+
+Configure the private R2 bucket before testing checkout:
+
+1. Add a CORS rule allowing `PUT` and the `Content-Type` header from `http://localhost:3000` and the production site origin.
+2. Add an Object Lifecycle Rule for the prefix `identity-staging/` that expires objects after one day. This removes abandoned uploads without a Vercel cron job.
+
+Dojah NIN lookup is server-only. Create an application in the Dojah dashboard, place the sandbox App ID and secret in the local environment, and use `DOJAH_BASE_URL=https://sandbox.dojah.io`. The documented sandbox NIN is `70123456789`; use the matching sandbox identity details returned by Dojah. If Dojah is unavailable, checkout creates a clearly marked manual-review identity session. A real NIN mismatch never falls back to payment.
 
 Paystack webhooks verify `x-paystack-signature` when `PAYSTACK_WEBHOOK_SECRET` is set and update payment/order status by payment reference.
 

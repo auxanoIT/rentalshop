@@ -109,6 +109,9 @@ export async function createPrivateUploadUrl(params: {
   expiresIn?: number;
 }) {
   if (!hasR2Config()) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("Cloudflare R2 is required for production identity uploads");
+    }
     return { uploadUrl: null, key: params.key, mock: true };
   }
 
@@ -143,6 +146,9 @@ export async function finalizePrivateIdentityUpload(params: {
 
   const destinationKey = `documents/identity/${params.verificationId}/${params.sourceKey.slice(expectedPrefix.length)}`;
   if (!hasR2Config()) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("Cloudflare R2 is required for production identity uploads");
+    }
     return { key: destinationKey, sizeBytes: 0, mimeType: params.mimeType, mock: true };
   }
 

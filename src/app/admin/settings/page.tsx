@@ -1,4 +1,5 @@
 import { updateSettingsAction } from "@/app/admin/actions";
+import { AdminPushNotifications } from "@/components/admin/admin-push-notifications";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -90,6 +91,7 @@ export default async function AdminSettingsPage({
           Save settings
         </Button>
       </form>
+      <AdminPushNotifications />
     </AdminShell>
   );
 }

@@ -3,6 +3,7 @@ import { getPrisma, hasDatabaseUrl } from "@/lib/server/db/prisma";
 import { AppError, conflict, notFound } from "@/lib/server/errors";
 import { MAX_IDENTITY_FILE_SIZE } from "@/lib/server/modules/identity/identity-document.service";
 import { getUsableIdentityVerification } from "@/lib/server/modules/identity/identity.service";
+import { sendAdminPushNotification } from "@/lib/server/modules/notifications/admin-push.service";
 import {
   sendAdminOrderAlert,
   sendOrderConfirmation
@@ -269,7 +270,13 @@ export async function createGuestOrder(payload: unknown) {
   // failed to the customer. Resend idempotency handles later retries.
   await Promise.allSettled([
     sendOrderConfirmation({ to: input.email, name: customerName, reference, total, trackingUrl }),
-    sendAdminOrderAlert({ reference, customerName, total })
+    sendAdminOrderAlert({ reference, customerName, total }),
+    sendAdminPushNotification({
+      title: "New rental order",
+      body: `${reference} has been submitted and is ready for admin review.`,
+      url: `/admin/orders/${order.id}`,
+      tag: `order-${order.id}`
+    })
   ]);
 
   return { ...order, checkoutToken: trackingToken, trackingUrl };

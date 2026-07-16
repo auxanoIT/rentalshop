@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { getPrisma, hasDatabaseUrl } from "@/lib/server/db/prisma";
+import { sendAdminPushNotification } from "@/lib/server/modules/notifications/admin-push.service";
 import { sendAdminOrderAlert } from "@/lib/server/modules/notifications/resend.service";
 
 const contactSchema = z.object({
@@ -24,11 +25,19 @@ export async function createContactSubmission(payload: unknown) {
   }
 
   const submission = await getPrisma().contactSubmission.create({ data: input });
-  await sendAdminOrderAlert({
-    reference: submission.id,
-    customerName: input.name,
-    total: 0
-  });
+  await Promise.allSettled([
+    sendAdminOrderAlert({
+      reference: submission.id,
+      customerName: input.name,
+      total: 0
+    }),
+    sendAdminPushNotification({
+      title: "New customer enquiry",
+      body: "A new message was submitted through the contact page.",
+      url: "/admin/enquiries",
+      tag: `contact-${submission.id}`
+    })
+  ]);
 
   return submission;
 }

@@ -314,19 +314,19 @@ Checkout requires a database, an accepted rental agreement, a valid price window
 
 1. Select `Individual` at checkout.
 2. Enter first name, optional middle name, last name, date of birth, and the 11-digit NIN.
-3. Accept identity-processing consent and choose **Verify identity**.
+3. Accept identity-processing consent and choose **Confirm identity details**.
 4. If Dojah is enabled, the server checks the returned name and date of birth. Customers must be at least 18.
 5. Upload the NIN slip/card as PDF, JPEG, PNG, or WebP, no larger than 8 MB.
 6. Complete contact, address, purpose, dates, and rental-agreement fields.
 7. Choose **Pay now**.
 
-A successful lookup means the submitted record matched; the uploaded document still receives final admin review. When the provider is unavailable or verification is intentionally disabled, the server may create a clearly marked manual-review session. A real mismatch or underage result is rejected.
+A successful lookup means the submitted record matched; the uploaded document still receives final admin review. When the provider is unavailable or verification is intentionally disabled, the server creates an internal manual-review session and still permits immediate payment. A real mismatch or underage result is rejected when provider verification is enabled.
 
 ### Company or institution
 
 1. Select `Company` or `Institution`.
 2. Enter the legal organisation name, optional registration number, and representative's name.
-3. Accept consent and choose **Continue with manual review**.
+3. Accept consent and choose **Confirm identity details**.
 4. Upload all three required documents: registration evidence, authorization letter, and representative ID.
 5. Complete the order and payment fields.
 

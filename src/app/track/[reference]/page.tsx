@@ -47,6 +47,22 @@ function statusLabel(status: string) {
   return status.replace(/_/g, " ").toLowerCase();
 }
 
+function identityStatusLabel(status?: string | null) {
+  switch (status) {
+    case "VERIFIED":
+    case "MANUAL_REVIEW":
+      return "details received";
+    case "ADMIN_APPROVED":
+      return "approved";
+    case "REJECTED":
+      return "action required";
+    case "PENDING":
+      return "processing";
+    default:
+      return statusLabel(status ?? "not submitted");
+  }
+}
+
 export default async function TrackOrderPage({
   params,
   searchParams
@@ -77,12 +93,12 @@ export default async function TrackOrderPage({
           <Badge variant="success">Secure tracking link</Badge>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight">Track rental {order.reference}</h1>
           <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
-            Follow your rental request, identity review, delivery, rental duration, and return progress.
+            Follow your rental request, payment, delivery, rental duration, and return progress.
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
               { label: "Order", value: statusLabel(order.status), icon: CheckCircle2 },
-              { label: "Identity", value: statusLabel(order.identityVerification?.status ?? "not submitted"), icon: ShieldCheck },
+              { label: "Identity", value: identityStatusLabel(order.identityVerification?.status), icon: ShieldCheck },
               { label: "Payment", value: statusLabel(order.paymentStatus), icon: ShieldCheck },
               { label: "Delivery", value: statusLabel(order.delivery?.status ?? "not ready"), icon: Truck },
               { label: "Return", value: statusLabel(order.returnRecord?.status ?? "not due"), icon: PackageCheck }
@@ -96,7 +112,7 @@ export default async function TrackOrderPage({
           </div>
           {order.paymentStatus === "PAID" && order.identityVerification?.status !== "ADMIN_APPROVED" ? (
             <div className="mt-4 rounded-md border border-[#f0d48a] bg-[#fff9e8] p-3 text-sm leading-6 text-[#6f4a00]">
-              Payment is confirmed. Your identity documents are still being reviewed before delivery can be prepared.
+              Payment is confirmed. We will contact you if any additional information is needed before delivery.
             </div>
           ) : null}
           {order.paymentStatus === "REFUND_PENDING" ? (

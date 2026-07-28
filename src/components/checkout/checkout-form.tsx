@@ -177,7 +177,7 @@ export function CheckoutForm() {
     if (!reportIdentityFields(customerType === "INDIVIDUAL" ? individualFields : organisationFields)) return;
 
     const data = new FormData(form);
-    setIdentityState("verifying");
+    setIdentityState("processing");
     setIdentityMessage("");
 
     try {
@@ -211,20 +211,16 @@ export function CheckoutForm() {
         }
       );
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result?.error?.message ?? "Unable to verify identity");
+      if (!response.ok) throw new Error(result?.error?.message ?? "Unable to confirm identity details");
       setIdentityToken(result.verification.identityToken);
-      setIdentityState(result.verification.requiresManualReview ? "manual" : "verified");
-      setIdentityMessage(
-        result.verification.requiresManualReview
-          ? "You can pay now. ITShop team will contact you immediately for your verify location"
-          : "Your NIN details matched. Upload the NIN document for the final admin review."
-      );
+      setIdentityState("ready");
+      setIdentityMessage("Your details have been received. Upload the required identity document to continue.");
     } catch (verificationError) {
       // A rejected or invalid attempt must not pin the next correction to the
       // same provider idempotency key.
       identityRequestId.current = "";
       setIdentityState("error");
-      setIdentityMessage(verificationError instanceof Error ? verificationError.message : "Identity verification failed");
+      setIdentityMessage(verificationError instanceof Error ? verificationError.message : "Unable to confirm identity details");
     }
   }
 
@@ -232,7 +228,7 @@ export function CheckoutForm() {
     file: File,
     documentType: UploadedIdentityDocument["documentType"]
   ): Promise<UploadedIdentityDocument> {
-    if (!identityToken) throw new Error("Verify identity before uploading documents");
+    if (!identityToken) throw new Error("Confirm identity details before uploading documents");
     if (file.size > 8 * 1024 * 1024) throw new Error(`${file.name} exceeds the 8MB limit`);
     const allowedTypes = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
     if (!allowedTypes.includes(file.type)) throw new Error(`${file.name} must be a PDF, JPG, PNG, or WebP file`);
@@ -301,7 +297,7 @@ export function CheckoutForm() {
       return;
     }
 
-    if (!identityToken || !["verified", "manual"].includes(identityState)) {
+    if (!identityToken || identityState !== "ready") {
       setState("error");
       setError("Complete the identity step before payment.");
       return;

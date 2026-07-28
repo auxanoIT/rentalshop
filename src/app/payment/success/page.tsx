@@ -27,9 +27,9 @@ export default async function PaymentSuccessPage({
     <main className="container-page py-16">
       <div className="max-w-2xl rounded-lg border bg-card p-6">
         <p className="text-sm font-semibold text-primary">Order received</p>
-        <h1 className="mt-2 text-3xl font-semibold">Your rental request is in review</h1>
+        <h1 className="mt-2 text-3xl font-semibold">Your rental request is being processed</h1>
         <p className="mt-3 leading-7 text-muted-foreground">
-          Admin will verify payment, documents, inventory, delivery, and deposit details before fulfilment.
+          We are confirming payment, documents, inventory, delivery, and deposit details before fulfilment.
         </p>
         {reference ? (
           <p className="mt-4 rounded-md bg-secondary p-3 font-mono text-sm">Reference: {reference}</p>

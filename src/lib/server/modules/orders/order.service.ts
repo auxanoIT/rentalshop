@@ -188,10 +188,8 @@ export async function createGuestOrder(payload: unknown) {
           create: [
             {
               key: "identity-submitted",
-              title: identity.status === "VERIFIED" ? "NIN record verified" : "Identity submitted for manual review",
-              body: identity.status === "VERIFIED"
-                ? "Your NIN name and date of birth matched. ITShop will also review the uploaded document."
-                : "Automated verification was unavailable or not required. ITShop will review the uploaded documents."
+              title: "Identity details received",
+              body: "Your identity details and uploaded documents were received successfully."
             },
             {
               key: "order-submitted",

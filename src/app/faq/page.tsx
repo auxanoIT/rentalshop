@@ -116,17 +116,17 @@ const faqGroups: readonly FaqGroup[] = [
       {
         question: "Does ITShop store my complete NIN?",
         answer:
-          "No. The complete NIN is sent securely to Dojah for lookup and is not stored by ITShop. We retain a protected hash and the last four digits for security and audit purposes."
+          "No. ITShop does not store your complete NIN. We retain a protected hash and the last four digits for security and audit purposes. When automated verification is enabled, the complete number is sent securely to the identity provider only for the lookup."
       },
       {
-        question: "Why is my NIN document reviewed after an automated match?",
+        question: "Why do I need to upload my NIN document?",
         answer:
-          "A database match confirms that the identity details exist, but it does not prove who is operating the browser. Admin review of the uploaded document remains required before delivery."
+          "The NIN slip or card supports identity confirmation and helps protect rental equipment. ITShop will contact you if a clearer or corrected document is needed before delivery."
       },
       {
         question: "What documents do companies and institutions provide?",
         answer:
-          "Organisation rentals use manual review. They provide registration evidence, a representative ID, and an authorisation letter connecting the representative to the rental."
+          "Organisation rentals require registration evidence, a representative ID, and an authorisation letter connecting the representative to the rental."
       },
       {
         question: "Which identity-document file formats are accepted?",
@@ -149,7 +149,7 @@ const faqGroups: readonly FaqGroup[] = [
       {
         question: "How can I track my order without an account?",
         answer:
-          "After checkout, ITShop displays and emails a private tracking link. It shows payment, identity review, preparation, delivery, active rental, and return updates."
+          "After checkout, ITShop displays and emails a private tracking link. It shows payment, preparation, delivery, active rental, and return updates."
       },
       {
         question: "How long does delivery take?",

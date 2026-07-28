@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Loader2,
   ShieldCheck,
-  TriangleAlert,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -14,9 +13,8 @@ import { Label } from "@/components/ui/label";
 
 export type IdentityUiState =
   | "idle"
-  | "verifying"
-  | "verified"
-  | "manual"
+  | "processing"
+  | "ready"
   | "error";
 
 export function CheckoutIdentitySection({
@@ -49,8 +47,8 @@ export function CheckoutIdentitySection({
           <h2 className="mt-1 text-lg font-semibold">Identity and documents</h2>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">
             {individual
-              ? "Verify your NIN record, then upload the NIN slip or card for ITShop review."
-              : "Organisation rentals are reviewed manually. Provide the representative and supporting documents."}
+              ? "Enter your identity details, then upload your NIN slip or card."
+              : "Provide the organisation representative and supporting documents."}
           </p>
         </div>
       </div>
@@ -201,25 +199,19 @@ export function CheckoutIdentitySection({
           <Button
             type="button"
             onClick={onVerify}
-            disabled={state === "verifying"}
+            disabled={state === "processing"}
           >
-            {state === "verifying" ? (
+            {state === "processing" ? (
               <Loader2 className="animate-spin" aria-hidden />
             ) : (
               <ShieldCheck aria-hidden />
             )}
-            {individual ? "Verify identity" : "Continue with manual review"}
+            Confirm identity details
           </Button>
         )}
-        {state === "verified" ? (
+        {state === "ready" ? (
           <p className="flex items-center gap-2 text-sm font-medium text-[#166534]">
-            <CheckCircle2 className="h-4 w-4" /> NIN record matched
-          </p>
-        ) : null}
-        {state === "manual" ? (
-          <p className="flex items-center gap-2 text-sm font-medium text-[#7a4a00]">
-            <TriangleAlert className="h-4 w-4" /> Manual document review
-            required
+            <CheckCircle2 className="h-4 w-4" /> Identity details confirmed
           </p>
         ) : null}
       </div>

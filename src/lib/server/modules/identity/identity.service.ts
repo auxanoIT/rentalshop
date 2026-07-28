@@ -10,7 +10,6 @@ import {
   ninVerificationSchema,
   organisationVerificationSchema,
   type NinVerificationInput,
-  type OrganisationVerificationInput
 } from "@/lib/server/modules/identity/identity.validation";
 
 const dojahResponseSchema = z.object({
@@ -84,10 +83,7 @@ async function sessionResponse(verification: {
 
   return {
     identityToken,
-    status: verification.status,
-    method: verification.method,
-    requiresManualReview: verification.status === "MANUAL_REVIEW",
-    failureCategory: verification.failureCategory ?? undefined,
+    ready: true,
     expiresAt: verification.expiresAt.toISOString()
   };
 }
@@ -190,11 +186,11 @@ export async function verifyNinIdentity(payload: unknown, ipAddress: string) {
     throw conflict("Identity verification is already processing");
   }
 
-  if (
-    process.env.DOJAH_VERIFICATION_ENABLED !== "true" ||
-    !process.env.DOJAH_APP_ID ||
-    !process.env.DOJAH_SECRET_KEY
-  ) {
+  if (process.env.DOJAH_VERIFICATION_ENABLED !== "true") {
+    return sessionResponse(await markTechnicalFallback(pending.id, "PROVIDER_DISABLED"));
+  }
+
+  if (!process.env.DOJAH_APP_ID || !process.env.DOJAH_SECRET_KEY) {
     return sessionResponse(await markTechnicalFallback(pending.id, "PROVIDER_NOT_CONFIGURED"));
   }
 

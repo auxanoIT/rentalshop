@@ -28,6 +28,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-NG" data-scroll-behavior="smooth">
+      <head>
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="preconnect" href="https://cdn.sanity.io" />
+        <link rel="dns-prefetch" href="https://embed.tawk.to" />
+      </head>
       <body className="min-h-screen antialiased">
         <AppShell>{children}</AppShell>
         <Script id="tawk-to-widget" strategy="afterInteractive">

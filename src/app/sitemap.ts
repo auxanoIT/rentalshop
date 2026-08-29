@@ -51,10 +51,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     resolveWithin(getPublishedIndexableSanityPaths(), [])
   ]);
   const entries = new Map<string, SitemapEntry>();
+  const now = new Date();
 
   for (const route of staticSeoRoutes) {
     addEntry(entries, {
       url: absoluteUrl(route),
+      lastModified: now,
       changeFrequency: route === "/" ? "daily" : "weekly",
       priority: route === "/" ? 1 : 0.8
     });
@@ -63,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const category of rentalCategoryCards) {
     addEntry(entries, {
       url: absoluteUrl(`/equipment/${category.slug}`),
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.75
     });
@@ -71,7 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const category of categoryPaths) {
     addEntry(entries, {
       url: absoluteUrl(`/equipment/${category.categorySlug}`),
-      ...(category.lastModified ? { lastModified: category.lastModified } : {}),
+      lastModified: category.lastModified ? new Date(category.lastModified) : now,
       changeFrequency: "weekly",
       priority: 0.75
     });
@@ -80,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const product of productPaths) {
     addEntry(entries, {
       url: absoluteUrl(`/equipment/${product.categorySlug}/${product.productSlug}`),
-      ...(product.lastModified ? { lastModified: product.lastModified } : {}),
+      lastModified: product.lastModified ? new Date(product.lastModified) : now,
       changeFrequency: "weekly",
       priority: 0.75
     });
@@ -89,6 +92,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const guide of guideArticles) {
     addEntry(entries, {
       url: absoluteUrl(`/guides/${guide.slug}`),
+      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.65
     });

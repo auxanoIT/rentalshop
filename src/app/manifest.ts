@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "ITShop Equipment Leasing",
     short_name: "ITShop",
     description: "ITShop rental operations and admin notifications.",
-    start_url: "/admin/dashboard",
+    start_url: "/",
     display: "standalone",
     background_color: "#f2f5f3",
     theme_color: "#087443",

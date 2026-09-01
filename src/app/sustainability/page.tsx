@@ -133,7 +133,7 @@ export default function SustainabilityPage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg">
-                  <Link href="/equipment/computers?filter=rentalPlan%3D24">
+                  <Link href="/equipment/computers">
                     Rent equipment
                     <ArrowRight aria-hidden />
                   </Link>

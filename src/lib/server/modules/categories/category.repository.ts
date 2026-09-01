@@ -78,7 +78,7 @@ export async function listPublicCategoryParams() {
 export async function listActiveCategoryPaths() {
   if (!hasDatabaseUrl()) {
     return launchCategories
-      .filter((category) => category.status === "ACTIVE")
+      .filter((category) => ["ACTIVE", "REQUEST_ONLY"].includes(category.status))
       .map((category) => ({
         categorySlug: category.slug,
         lastModified: undefined as Date | undefined
@@ -88,7 +88,7 @@ export async function listActiveCategoryPaths() {
   try {
     const prisma = getPrisma();
     const categories = await prisma.category.findMany({
-      where: { status: "ACTIVE" },
+      where: { status: { in: ["ACTIVE", "REQUEST_ONLY"] } },
       select: { slug: true, updatedAt: true }
     });
 
@@ -98,7 +98,7 @@ export async function listActiveCategoryPaths() {
     }));
   } catch {
     return launchCategories
-      .filter((category) => category.status === "ACTIVE")
+      .filter((category) => ["ACTIVE", "REQUEST_ONLY"].includes(category.status))
       .map((category) => ({
         categorySlug: category.slug,
         lastModified: undefined as Date | undefined

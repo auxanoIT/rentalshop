@@ -302,7 +302,7 @@ export async function listPublicProductParams() {
 
 export async function listActiveProductPaths() {
   if (!hasDatabaseUrl()) {
-    return getActiveProducts().map((product) => ({
+    return listFallbackPublicProducts().map((product) => ({
       categorySlug: product.categorySlug,
       productSlug: product.slug,
       lastModified: undefined as Date | undefined
@@ -313,8 +313,8 @@ export async function listActiveProductPaths() {
     const prisma = getPrisma();
     const products = await prisma.product.findMany({
       where: {
-        status: "ACTIVE",
-        category: { status: "ACTIVE" }
+        status: { in: ["ACTIVE", "REQUEST_ONLY"] },
+        category: { status: { in: ["ACTIVE", "REQUEST_ONLY"] } }
       },
       select: {
         slug: true,
@@ -329,7 +329,7 @@ export async function listActiveProductPaths() {
       lastModified: product.updatedAt
     }));
   } catch {
-    return getActiveProducts().map((product) => ({
+    return listFallbackPublicProducts().map((product) => ({
       categorySlug: product.categorySlug,
       productSlug: product.slug,
       lastModified: undefined as Date | undefined

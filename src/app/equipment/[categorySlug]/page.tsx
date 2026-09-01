@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ categoryS
       category?.seoDescription ??
       "Rent IT equipment in Nigeria with flexible terms and admin-reviewed fulfilment.",
     path: `/equipment/${rentalCategory?.slug ?? category?.slug}`,
-    noIndex: category ? category.status !== "ACTIVE" : false
+    noIndex: category ? ["COMING_SOON", "HIDDEN"].includes(category.status) : false
   });
 }
 

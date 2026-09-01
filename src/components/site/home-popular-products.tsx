@@ -9,7 +9,7 @@ type HomePopularProductsProps = {
   products: LaunchProduct[];
 };
 
-const showAllHref = "/equipment/computers?filter=rentalPlan%3D24";
+const showAllHref = "/equipment/computers";
 
 export function HomePopularProducts({ products }: HomePopularProductsProps) {
   return (

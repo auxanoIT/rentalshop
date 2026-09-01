@@ -19,7 +19,7 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
   {
     name: "Computer",
     slug: "computers",
-    href: "/equipment/computers?filter=rentalPlan%3D24",
+    href: "/equipment/computers",
     image: "/images/categories/computers.webp",
     imageAlt: "Business laptops available for computer rental in Nigeria",
     productCategorySlugs: ["computers", "laptops"],
@@ -68,7 +68,7 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
   {
     name: "TV & Projector",
     slug: "tv-projector",
-    href: "/equipment/tv-projector?filter=rentalPlan%3D24",
+    href: "/equipment/tv-projector",
     image: "/images/categories/tv-projector.webp",
     imageAlt: "TV and projector equipment for rental presentations and events",
     productCategorySlugs: ["tv-projector", "projectors"],
@@ -114,7 +114,7 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
   {
     name: "Gaming & VR",
     slug: "gaming-vr",
-    href: "/equipment/gaming-vr?filter=rentalPlan%3D24",
+    href: "/equipment/gaming-vr",
     image: "/images/categories/gaming-vr.webp",
     imageAlt: "Gaming and VR devices available for event rental",
     productCategorySlugs: ["gaming-vr"],
@@ -160,7 +160,7 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
   {
     name: "WiFi Rental",
     slug: "wifi-rental",
-    href: "/equipment/wifi-rental?filter=rentalPlan%3D24",
+    href: "/equipment/wifi-rental",
     image: "/images/categories/wifi-rental.webp",
     imageAlt: "WiFi router and MiFi devices for temporary internet rental",
     productCategorySlugs: ["wifi-rental", "networking-devices"],
@@ -206,7 +206,7 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
   {
     name: "Printer",
     slug: "printer",
-    href: "/equipment/printer?filter=rentalPlan%3D24",
+    href: "/equipment/printer",
     image: "/images/categories/printer.webp",
     imageAlt: "Office printer available for business equipment rental",
     productCategorySlugs: ["printer", "printers"],
@@ -252,7 +252,7 @@ export const rentalCategoryCards: RentalCategoryConfig[] = [
   {
     name: "Barcode Scanner",
     slug: "barcode-scanner",
-    href: "/equipment/barcode-scanner?filter=rentalPlan%3D24",
+    href: "/equipment/barcode-scanner",
     image: "/images/categories/barcode-scanner.webp",
     imageAlt: "Barcode scanner and label device for retail and inventory rental",
     productCategorySlugs: ["barcode-scanner", "barcode-scanners"],

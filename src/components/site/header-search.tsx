@@ -103,7 +103,7 @@ export function HeaderSearch({ products, categories }: HeaderSearchProps) {
       return;
     }
 
-    router.push("/equipment/computers?filter=rentalPlan%3D24");
+    router.push("/equipment/computers");
   }
 
   return (

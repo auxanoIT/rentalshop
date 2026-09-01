@@ -125,7 +125,7 @@ export async function generateMetadata({
       description: product.seoDescription,
       path: `/equipment/${product.categorySlug}/${product.slug}`,
       image: product.image,
-      noIndex: product.status !== "ACTIVE"
+      noIndex: ["INACTIVE", "COMING_SOON"].includes(product.status)
     });
   } catch {
     return {};

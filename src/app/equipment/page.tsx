@@ -6,8 +6,9 @@ import { buildMetadata } from "@/lib/seo";
 import { getPublicCategories } from "@/lib/server/modules/categories/category.service";
 
 export const metadata = buildMetadata({
-  title: "Equipment Rental Categories | ITShop Equipment Leasing",
-  description: "Browse laptop rental and request IT equipment categories from ITShop Equipment Leasing.",
+  title: "Equipment Rental Categories | ITShop Equipment Leasing in Nigeria",
+  description:
+    "Browse ITShop rental categories for laptops, projectors, printers, WiFi devices, barcode scanners, gaming gear, and other IT equipment across Nigeria.",
   path: "/equipment"
 });
 

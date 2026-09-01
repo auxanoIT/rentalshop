@@ -107,7 +107,7 @@ export const fallbackPolicyPages: Record<string, PolicyPageContent> = {
     slug: "delivery-return-policy",
     seoTitle: "Delivery and Return Policy | ITShop Equipment Leasing",
     seoDescription:
-      "Delivery, return, inspection, and closure policy for ITShop Equipment Leasing rentals.",
+      "Read ITShop delivery and return policy for laptop and IT equipment rentals in Nigeria, including timing, inspection, overdue returns, and order closure.",
     lastUpdated: "2026-07-07",
     version: "1.0",
     body: [
@@ -129,7 +129,8 @@ export const fallbackPolicyPages: Record<string, PolicyPageContent> = {
     title: "Privacy Policy",
     slug: "privacy-policy",
     seoTitle: "Privacy Policy | ITShop Equipment Leasing",
-    seoDescription: "How ITShop collects, uses, protects, and retains customer and identity information.",
+    seoDescription:
+      "Learn how ITShop protects rental customer data, identity documents, payment records, and contact details for laptop and IT equipment orders in Nigeria.",
     lastUpdated: "2026-07-14",
     version: "1.0",
     body: [

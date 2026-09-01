@@ -8,9 +8,9 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "ITShop Equipment Leasing | IT Equipment Rental in Nigeria",
+    title: "Laptop Computer Rentals in Nigeria | cheap cost Only",
     description:
-      "Rent laptops and IT equipment in Nigeria for training, exams, offices, events, and temporary teams.",
+      "Laptop and IT equipment rental in Nigeria for offices, training, CBT exams, events, gaming, and temporary teams. Clear pricing and flexible terms.",
     path: "/"
   }),
   icons: {

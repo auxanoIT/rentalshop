@@ -837,7 +837,7 @@ export const guideArticles = [
     slug: "bulk-laptop-rental-checklist",
     title: "Bulk laptop rental checklist",
     excerpt:
-      "A practical checklist for teams renting 10 or more laptops for exams, training, and events.",
+      "Use this bulk laptop rental checklist to plan quantities, specs, delivery, documents, power, internet, and returns for trainings, exams, and events in Nigeria.",
   },
 ];
 

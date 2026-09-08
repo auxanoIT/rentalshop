@@ -305,6 +305,10 @@ export async function listActiveProductPaths() {
     return listFallbackPublicProducts().map((product) => ({
       categorySlug: product.categorySlug,
       productSlug: product.slug,
+      images: [
+        product.image,
+        ...(product.galleryImages?.map((image) => image.src) ?? [])
+      ].filter(Boolean),
       lastModified: undefined as Date | undefined
     }));
   }
@@ -319,19 +323,28 @@ export async function listActiveProductPaths() {
       select: {
         slug: true,
         updatedAt: true,
-        category: { select: { slug: true } }
+        category: { select: { slug: true } },
+        images: {
+          orderBy: { sortOrder: "asc" },
+          select: { url: true }
+        }
       }
     });
 
     return products.map((product) => ({
       categorySlug: product.category.slug,
       productSlug: product.slug,
+      images: product.images.map((image) => image.url),
       lastModified: product.updatedAt
     }));
   } catch {
     return listFallbackPublicProducts().map((product) => ({
       categorySlug: product.categorySlug,
       productSlug: product.slug,
+      images: [
+        product.image,
+        ...(product.galleryImages?.map((image) => image.src) ?? [])
+      ].filter(Boolean),
       lastModified: undefined as Date | undefined
     }));
   }

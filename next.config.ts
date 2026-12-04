@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      { source: "/itshop", destination: "/pre-owned", permanent: true },
+      { source: "/itshop/:productId", destination: "/pre-owned/:productId", permanent: true },
       {
         source: "/solutions/businesses",
         destination: "/business-laptop-rental-nigeria",

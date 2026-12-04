@@ -395,6 +395,7 @@ export const launchProducts: LaunchProduct[] = [
 ];
 
 export const staticSeoRoutes = [
+  "/pre-owned",
   "/",
   "/equipment",
   "/equipment/laptops",

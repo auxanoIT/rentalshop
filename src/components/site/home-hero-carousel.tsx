@@ -3,7 +3,7 @@
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -50,11 +50,6 @@ export function HomeHeroCarousel() {
     []
   );
 
-  useEffect(() => {
-    const interval = window.setInterval(controls.next, 6500);
-    return () => window.clearInterval(interval);
-  }, [controls]);
-
   return (
     <section className="overflow-hidden border-b bg-[#f6fbf8]">
       <div className="container-page pt-5 md:pt-8">
@@ -69,6 +64,7 @@ export function HomeHeroCarousel() {
                   key={slide.title}
                   className="relative min-w-full overflow-hidden rounded-lg border bg-card shadow-sm md:min-h-[520px]"
                   aria-hidden={activeIndex !== index}
+                  inert={activeIndex !== index}
                 >
                   <div className="relative min-h-[230px] bg-[#eaf7f0] md:absolute md:inset-0 md:min-h-0">
                     <Image
@@ -76,7 +72,7 @@ export function HomeHeroCarousel() {
                       alt={slide.alt}
                       fill
                       priority={index === 0}
-                      quality={90}
+                      fetchPriority={index === 0 ? "high" : "low"}
                       className="object-cover object-center md:object-cover"
                       sizes="(min-width: 768px) 1180px, 100vw"
                     />
@@ -97,13 +93,13 @@ export function HomeHeroCarousel() {
                     </p>
                     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                       <Button asChild size="lg">
-                        <Link href={slide.href}>
+                        <Link prefetch={false} href={slide.href}>
                           {slide.cta}
                           <ArrowRight aria-hidden />
                         </Link>
                       </Button>
                       <Button asChild size="lg" variant="outline">
-                        <Link href="/bulk-laptop-rental">Bulk rental</Link>
+                        <Link prefetch={false} href="/bulk-laptop-rental">Bulk rental</Link>
                       </Button>
                     </div>
                   </div>
@@ -121,12 +117,10 @@ export function HomeHeroCarousel() {
                 key={slide.title}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className={`h-2.5 rounded-full transition-all ${
-                  activeIndex === index ? "w-8 bg-primary" : "w-2.5 bg-white ring-1 ring-primary/30"
-                }`}
+                className="flex h-7 w-8 items-center justify-center rounded-full"
                 aria-label={`Show slide ${index + 1}: ${slide.title}`}
                 aria-current={activeIndex === index}
-              />
+              ><span className={`h-2.5 rounded-full transition-all ${activeIndex === index ? "w-8 bg-primary" : "w-2.5 bg-white ring-1 ring-primary/30"}`} /></button>
             ))}
           </div>
 

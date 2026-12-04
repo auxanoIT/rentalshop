@@ -36,6 +36,7 @@ const footerSections = [
   {
     title: "Company",
     links: [
+      { href: "/pre-owned", label: "ITshop — Buy laptops" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/sustainability", label: "Sustainability" },
       { href: "/terms-and-conditions", label: "Terms and conditions" },
@@ -67,7 +68,7 @@ export function SiteFooter() {
     <footer id="site-footer" className="border-t bg-card">
       <div className="container-page grid gap-8 py-10 md:grid-cols-[1.4fr_2fr]">
         <div>
-          <Link href="/" className="inline-flex">
+          <Link prefetch={false} href="/" className="inline-flex">
             <SiteLogo imageClassName="h-12" />
           </Link>
           <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
@@ -92,7 +93,7 @@ export function SiteFooter() {
               <p className="text-sm font-semibold">{section.title}</p>
               <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
                 {section.links.map((link) => (
-                  <Link
+                  <Link prefetch={false}
                     key={link.href}
                     href={link.href}
                     className="hover:text-foreground"

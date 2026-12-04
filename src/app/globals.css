@@ -41,6 +41,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep server-rendered content searchable while deferring offscreen layout/paint. */
+.home-page > section:nth-child(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 550px;
+}
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);

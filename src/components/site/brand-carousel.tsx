@@ -66,10 +66,13 @@ export function BrandCarousel() {
     const element = scrollRef.current;
     if (!element) return;
 
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) updateProgress(); });
+    observer.observe(element);
     element.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress);
 
     return () => {
+      observer.disconnect();
       element.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
     };

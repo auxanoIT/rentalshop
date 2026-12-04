@@ -8,6 +8,7 @@ import { launchProducts } from "@/lib/catalog";
 import { rentalCategoryCards } from "@/lib/rental-categories";
 
 const navItems = [
+  { href: "/pre-owned", label: "ITshop — Buy laptops" },
   { href: "/equipment/laptops", label: "Laptops" },
   { href: "/laptop-rental-lagos", label: "Lagos" },
   { href: "/bulk-laptop-rental", label: "Bulk rental" },
@@ -18,8 +19,8 @@ const navItems = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
-      <div className="container-page flex min-h-[92px] flex-wrap items-center justify-between gap-4 py-3 lg:flex-nowrap">
-        <Link href="/" className="flex shrink-0 items-center">
+      <div className="container-page flex min-h-[92px] flex-wrap items-center justify-between gap-4 py-3 xl:flex-nowrap">
+        <Link prefetch={false} href="/" className="flex shrink-0 items-center">
           <SiteLogo imageClassName="h-12" />
         </Link>
 
@@ -34,22 +35,25 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <div className="order-3 w-full lg:order-none lg:flex lg:flex-1 lg:justify-center">
+        <div className="order-3 min-w-0 w-full xl:order-none xl:flex xl:flex-1 xl:justify-center">
           <HeaderSearch products={launchProducts} categories={rentalCategoryCards} />
         </div>
 
         <div className="hidden shrink-0 items-center gap-2 md:flex">
           <Button asChild variant="outline">
-            <Link href="/how-it-works">How it works</Link>
+            <Link prefetch={false} href="/pre-owned">ITshop</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/cart">
+            <Link prefetch={false} href="/how-it-works">How it works</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link prefetch={false} href="/cart">
               <ShoppingCart aria-hidden />
               Cart
             </Link>
           </Button>
           <Button asChild>
-            <Link href="/checkout">Checkout</Link>
+            <Link prefetch={false} href="/checkout">Checkout</Link>
           </Button>
         </div>
 
@@ -61,17 +65,17 @@ export function SiteHeader() {
           <div className="absolute right-0 mt-3 w-72 rounded-lg border bg-card p-3 shadow-lg">
             <div className="grid gap-1">
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-md px-3 py-2 text-sm hover:bg-muted">
+                <Link prefetch={false} key={item.href} href={item.href} className="rounded-md px-3 py-2 text-sm hover:bg-muted">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/how-it-works" className="rounded-md px-3 py-2 text-sm hover:bg-muted">
+              <Link prefetch={false} href="/how-it-works" className="rounded-md px-3 py-2 text-sm hover:bg-muted">
                 How it works
               </Link>
-              <Link href="/cart" className="rounded-md px-3 py-2 text-sm hover:bg-muted">
+              <Link prefetch={false} href="/cart" className="rounded-md px-3 py-2 text-sm hover:bg-muted">
                 Cart
               </Link>
-              <Link href="/checkout" className="rounded-md px-3 py-2 text-sm hover:bg-muted">
+              <Link prefetch={false} href="/checkout" className="rounded-md px-3 py-2 text-sm hover:bg-muted">
                 Checkout
               </Link>
             </div>

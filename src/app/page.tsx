@@ -11,6 +11,7 @@ import {
   Truck,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 import { JsonLd } from "@/components/json-ld";
 import { HowItWorksSteps } from "@/components/seo/how-it-works-steps";
@@ -92,14 +93,13 @@ export default async function HomePage() {
       product.categorySlug === "laptops" &&
       ["ACTIVE", "REQUEST_ONLY"].includes(product.status),
   );
-  const popularProducts = rentalProducts.slice(0, 4);
 
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
       <JsonLd data={faqJsonLd(homeRentalFaqs)} />
-      <main>
+      <main className="home-page">
         <HomeHeroCarousel />
 
         <section className="border-b bg-card">
@@ -120,7 +120,14 @@ export default async function HomePage() {
 
         <UseCaseStrip />
 
-        <HomePopularProducts products={popularProducts} />
+        <HomePopularProducts />
+
+        <section className="container-page my-10 overflow-hidden rounded-xl border bg-[#edf7f1]" aria-labelledby="pre-owned-promo">
+          <div className="grid items-center gap-4 md:grid-cols-2">
+            <div className="p-6 md:p-10"><p className="text-sm font-semibold text-primary">ITshop · Pre-owned collection</p><h2 id="pre-owned-promo" className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Your next laptop.<br /><span className="text-primary">Yours to keep.</span></h2><p className="mt-4 max-w-lg leading-7 text-muted-foreground">Buy a pre-owned Dell, HP, Lenovo or Apple laptop. Find the configuration and price that work for you, with each device’s condition listed.</p><div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium"><span className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-primary" aria-hidden />90-day warranty</span><span>Charger included</span></div><Button asChild className="mt-6"><Link prefetch={false} href="/pre-owned">Shop pre-owned laptops <ArrowRight aria-hidden /></Link></Button></div>
+            <div className="relative aspect-[3/2]"><Image src="/images/hero/pre-owned-laptops.webp" alt="Pre-owned business laptops in the ITshop collection" fill sizes="(max-width: 768px) 100vw, 600px" className="object-contain mix-blend-multiply" /></div>
+          </div>
+        </section>
 
         <BrandCarousel />
 
@@ -182,7 +189,7 @@ export default async function HomePage() {
                 size="lg"
                 className="min-h-14 bg-white px-7 text-base text-[#075b37] shadow-lg shadow-black/10 hover:bg-[#e9f5ef]"
               >
-                <Link href="/contact">
+                <Link prefetch={false} href="/contact">
                   Send request
                   <ArrowRight aria-hidden />
                 </Link>

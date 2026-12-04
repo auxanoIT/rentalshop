@@ -95,10 +95,13 @@ export function UseCaseStrip() {
     const element = scrollRef.current;
     if (!element) return;
 
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) updateProgress(); });
+    observer.observe(element);
     element.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress);
 
     return () => {
+      observer.disconnect();
       element.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
     };
@@ -165,7 +168,7 @@ export function UseCaseStrip() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {uc.copy}
                 </p>
-                <Link
+                <Link prefetch={false}
                   href={uc.href}
                   className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                 >

@@ -1,0 +1,100 @@
+[
+  {
+    "model": "Lenovo ThinkPad X1 Carbon",
+    "prompt": "Use case: product-mockup. Create a clean photorealistic catalogue illustration of one Lenovo ThinkPad X1 Carbon 6th generation era black 14-inch business laptop, open at 105 degrees, three-quarter front view, accurate recognizable ThinkPad chassis and red TrackPoint, centered fully visible on an off-white studio background with soft shadow. Screen dark neutral. No captions or watermarks. Illustrative model image, not a photograph of a specific used unit.",
+    "path": "public/images/shop/lenovo-thinkpad-x1-carbon.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Dell Latitude 3420",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Dell Latitude 3420 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/dell-latitude-3420.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "HP ProBook 440 G8",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic HP ProBook 440 G8 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/hp-probook-440-g8.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Dell Latitude 5420",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Dell Latitude 5420 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/dell-latitude-5420.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Dell Latitude 7420",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Dell Latitude 7420 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/dell-latitude-7420.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "HP EliteBook 840 G8",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic HP EliteBook 840 G8 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/hp-elitebook-840-g8.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Dell Latitude 5400",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Dell Latitude 5400 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/dell-latitude-5400.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Dell Latitude 5430",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Dell Latitude 5430 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/dell-latitude-5430.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Dell XPS 15 9570",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Dell XPS 15 9570 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/dell-xps-15-9570.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "HP EliteBook 840 G9",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic HP EliteBook 840 G9 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/hp-elitebook-840-g9.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Apple MacBook Pro 13 2020 Intel",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Apple MacBook Pro 13 2020 Intel laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/apple-macbook-pro-13.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Dell Precision 5570",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Dell Precision 5570 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/dell-precision-5570.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Dell Precision 5560",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Dell Precision 5560 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/dell-precision-5560.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  },
+  {
+    "model": "Dell Latitude 5550",
+    "prompt": "Use case: product-mockup. Asset type: ITshop laptop catalogue model illustration. Create one photorealistic Dell Latitude 5550 laptop with accurate model-specific chassis, screen proportions, keyboard layout and finish. Open at 105 degrees, three-quarter front view, fully visible and centered on off-white studio background, soft natural shadow, screen dark neutral. Product only, no captions, extra objects or watermark. Illustrative model rendering, not a photo of any specific used device.",
+    "path": "public/images/shop/dell-latitude-5550.webp",
+    "tool": "built-in image_gen",
+    "processing": "Resized to maximum 1200px width and encoded as WebP quality 85."
+  }
+]

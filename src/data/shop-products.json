@@ -1,0 +1,1410 @@
+[
+  {
+    "id": "lenovo-thinkpad-x1-carbon-101103",
+    "model": "Lenovo ThinkPad X1 Carbon",
+    "modelSlug": "lenovo-thinkpad-x1-carbon",
+    "stockId": "101103",
+    "price": 258500,
+    "description": "Intel(R) Core(TM) i7-6600U@ 2.60GHz 2.81GHz Processor, 6th Gen, 14 inches screen, Windows 11 Pro, Intel UHD Graphics 620, 8GB RAM, 256GB SSD, Backlit Keyboard Tested webcam, Battery Health: Grade A (80-100%), SSD Health: Excellent(75-100%), ,  B5",
+    "notes": "There's a crack on the trackpad",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/lenovo-thinkpad-x1-carbon.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 7
+    }
+  },
+  {
+    "id": "dell-latitude-3420-101042",
+    "model": "Dell Latitude 3420",
+    "modelSlug": "dell-latitude-3420",
+    "stockId": "101042",
+    "price": 315000,
+    "description": "Intel(R) Core(TM) i5-1145G7 @2.60GHz processor, 11th Gen, 14 Inches Screen, , 8GB RAM, 256GB SSD, SSD Health: Excellent(75-100%), No Backlit keyboard, Tested webcam, Battery Health: Grade A (80-100%), Windows 11pro , - A5",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-3420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 8
+    }
+  },
+  {
+    "id": "dell-latitude-3420-100983",
+    "model": "Dell Latitude 3420",
+    "modelSlug": "dell-latitude-3420",
+    "stockId": "100983",
+    "price": 315000,
+    "description": "Intel Core i5-1135G7 @ 2.40GHz 1.38GHz processor, intel(R) Iris Xe Graphics,11th Gen, 14 Inches Screen, 8GB RAM, 256GB SSD, Windows 11 Pro, Non-Backlit Keyboard, Tested Webcam, Battery Health: Grade B (65-79%), SSD Health:Excellent(75-100%),   - A2",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-3420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 9
+    }
+  },
+  {
+    "id": "hp-probook-440-g8-sheet-1-row-10",
+    "model": "HP ProBook 440 G8",
+    "modelSlug": "hp-probook-440-g8",
+    "stockId": "sheet-1-row-10",
+    "price": 315000,
+    "description": "Intel(R) Core(TM) i5- 1135G7@2.40GHZ, 11th Gen, 14 Inches, 8 GB RAM, 256GB SSD,  Backlit Keyboard, SSD Health: Excellent, Battery Health: Grade B, Tested Webcam Windows 11 Pro,  Battery Status: Yes, Grade B (68-74% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-probook-440-g8.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 10
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101274",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101274",
+    "price": 319000,
+    "description": "Intel(R) Core (TM )i5-1135G7@2.40GHz(1.38GHz),11th Gen , 14 Inches 8GB RAM, 256GB SSD, Backlight Keyboard, Tested webcam, Windows 11 pro version 25H2,  SSD Health: Grade A Excellent(75-100%), Battery Health: Grade C( 50-64%),",
+    "notes": "slight hinge problem",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 11
+    }
+  },
+  {
+    "id": "hp-probook-440-g8-sheet-1-row-12",
+    "model": "HP ProBook 440 G8",
+    "modelSlug": "hp-probook-440-g8",
+    "stockId": "sheet-1-row-12",
+    "price": 323000,
+    "description": "Intel(R) Core(TM) i5- 1135G7@2.40GHZ, 11th Gen, 14 Inches, 8 GB RAM, 256GB SSD,  Backlit keyboard, SSD Health: Excellent, Battery Health: Grade A, Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-probook-440-g8.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 12
+    }
+  },
+  {
+    "id": "hp-probook-440-g8-sheet-1-row-14",
+    "model": "HP ProBook 440 G8",
+    "modelSlug": "hp-probook-440-g8",
+    "stockId": "sheet-1-row-14",
+    "price": 323000,
+    "description": "Intel(R) Core(TM) i5- 1135G7@2.40GHZ, 11th Gen, 14 Inches, 8 GB RAM, 256GB SSD,  Backlit keyboard, SSD Health: Excellent, Battery Health: Grade A, Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-probook-440-g8.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 14
+    }
+  },
+  {
+    "id": "hp-probook-440-g8-sheet-1-row-15",
+    "model": "HP ProBook 440 G8",
+    "modelSlug": "hp-probook-440-g8",
+    "stockId": "sheet-1-row-15",
+    "price": 323000,
+    "description": "Intel(R) Core(TM) i5- 1135G7@2.40GHZ, 11th Gen, 14 Inches, 8 GB RAM, 256GB SSD,  Backlit keyboard, SSD Health: Excellent, Battery Health: Grade A, Tested Webcam Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-probook-440-g8.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 15
+    }
+  },
+  {
+    "id": "hp-probook-440-g8-sheet-1-row-16",
+    "model": "HP ProBook 440 G8",
+    "modelSlug": "hp-probook-440-g8",
+    "stockId": "sheet-1-row-16",
+    "price": 323000,
+    "description": "Intel(R) Core(TM) i5- 1135G7@2.40GHZ, 11th Gen, 14 Inches, 8 GB RAM, 256GB SSD,  Backlit keyboard, SSD Health: Excellent, Battery Health: Grade A, Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-probook-440-g8.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 16
+    }
+  },
+  {
+    "id": "hp-probook-440-g8-sheet-1-row-17",
+    "model": "HP ProBook 440 G8",
+    "modelSlug": "hp-probook-440-g8",
+    "stockId": "sheet-1-row-17",
+    "price": 323000,
+    "description": "Intel(R) Core(TM) i5- 1135G7@2.40GHZ, 11th Gen, 14 Inches, 8 GB RAM, 256GB SSD,  Backlit keyboard, SSD Health: Excellent, Battery Health: Grade A, Tested Webcam Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-probook-440-g8.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 17
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101311",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101311",
+    "price": 335000,
+    "description": "Intel(R) Core(TM) i5-1135G7@2.40GHz 11th Gen, Intel(R) Iris Xe Graphics, 14 Inches Screen 16 GB RAM, 256GB SSD SSD Health:Good(51-74%),  Backlight Keyboard, Battery Health: Grade C(50-64%), Tested Webcam,",
+    "notes": "slightly scratched back case\nbehind the screen",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 18
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101299",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101299",
+    "price": 335000,
+    "description": "Intel(R) Core (TM )i5-1145G7@2.60GHz(1.50GHz),11th Gen, 14 Inches, 8GB RAM, 256GB SSD, Backlight Keyboard, Tested webcam, Windows 11 pro version 25H2,  SSD Health: Grade A Excellent(75-100%), Battery Health:  Grade C( 50-64%),",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 19
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101310",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101310",
+    "price": 335000,
+    "description": "Intel(R) Core(TM) i5-1135G7@2.40GHz 11th Gen, Intel(R) Iris Xe Graphics, 14 Inches, 16 GB RAM, 256GB SSD Excellent(75-100%), Backlight Keyboard, Battery Health: Grade C(50-64%) , Tested Webcam,Windows 11 pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 20
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101135",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101135",
+    "price": 335000,
+    "description": "Intel (R) Iris(R) Xe Graphics GPU, Intel(R) Core(TM) i5- 1145G7 @2.6GHz 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health: Excellent, Battery Health: Grade C (50-64%), Tested Webcam, Windows 11 Pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 21
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101210",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101210",
+    "price": 338000,
+    "description": "Intel(R) Core(TM) i5-1135G7@2.40GHz 11th Gen, Intel(R) Iris Xe Graphics, 14 Inches, 16 GB RAM, 256GB SSD,SSD Health:Excellent(75-100%), Backlight Keyboard, Battery Health: Grade C(50-64%), Tested Webcam,Windows 11 pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 22
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101223",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101223",
+    "price": 345000,
+    "description": "Intel(R) Core(TM) i5-1135G7@2.40GHz 11th Gen, Intel(R) Iris Xe Graphics, 14 Inches Screen 16 GB RAM, 256GB SSD,  Backlight Keyboard, Battery Health: Grade C (50-64%), SSD Health:Excellent(75-100%), Tested Webcam,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 23
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101283",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101283",
+    "price": 352495,
+    "description": "Intel(R) Core (TM )i5-1145G7@2.60GHz(1.50GHz),11th Gen, 14 Inches, 16GB RAM, 256GB SSD,Backlight Keyboard, Tested webcam, Windows 11 pro version 25H2,SSD Health: 68%, Battery Health: 78.5%,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 24
+    }
+  },
+  {
+    "id": "dell-latitude-7420-101301",
+    "model": "Dell Latitude 7420",
+    "modelSlug": "dell-latitude-7420",
+    "stockId": "101301",
+    "price": 373000,
+    "description": "Intel(R) Core(TM) i5- 1145G7 @2.60GHz(1.50GHz), 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: Excellent, Battery Health: Excellent, Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade B (75-75% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-7420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 26
+    }
+  },
+  {
+    "id": "dell-latitude-7420-101303",
+    "model": "Dell Latitude 7420",
+    "modelSlug": "dell-latitude-7420",
+    "stockId": "101303",
+    "price": 373000,
+    "description": "Intel(R) Core(TM) i5- 1145G7 @2.60GHz(1.50GHz), 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: Excellent, Battery Health: Excellent, Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade B (50-75% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-7420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 27
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101212",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101212",
+    "price": 375100,
+    "description": "Intel(R) Core(TM) i5-1135G7@2.40GHz 11th Gen, Intel(R) Iris Xe Graphics, 14 Inches, 16 GB RAM, 256GB SSD, SSD Health:Excellent(75-100%), Backlight Keyboard, Battery Health:Grade A(80-100%), Tested Webcam,Windows 11 pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 28
+    }
+  },
+  {
+    "id": "dell-latitude-5420-100936",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "100936",
+    "price": 375440,
+    "description": "Intel Core i5 1135G7 @ 2.40GHz,11th Gen, 14 inches, , 8GB RAM, 256GB SSD, SSD Health: Excellent(75-100%), Backlight Keyboard, Tested Webcam, Battery Health - Grade A (80-100%), Windows 11 Pro,  - A7",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 29
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101279",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101279",
+    "price": 380000,
+    "description": "Intel(R) Core (TM )i5-1145G7@2.60GHz(1.50GHz),11th Gen, 14 Inches, 16GB RAM, 256GB SSD, Backlight Keyboard, Tested webcam, Windows 11 Pro version 25H2, SSD Health: Excellent, Battery Health: Excellent,  Battery Status: Yes, Grade A (90-100% OEM charge)",
+    "notes": "Stiff Trackpad\nNo storage replaced ssd · Stiff Trackpad",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 30
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101280",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101280",
+    "price": 380000,
+    "description": "Intel(R) Core (TM )i5-1135G7@2.40GHz(1.38GHz),11th Gen, 14 Inches, 16GB RAM, 256GB SSD, Backlight Keyboard, Tested webcam, Windows 11 Pro version 25H2, SSD Health: Excellent, Battery Health: Excellent,  Battery Status: Yes, Grade A (90-100% OEM charge)",
+    "notes": "No storage replaced ssd",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 31
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101290",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101290",
+    "price": 380000,
+    "description": "Intel(R) Core (TM )i5-1145G7@2.60GHz(1.50GHz),11th Gen, 14 Inches, 16GB RAM, 256GB SSD,Backlight Keyboard, Tested webcam, Windows 11 pro version 25H2,SSD Health: Excellent, Battery Health: Excellent,  Battery Status: Yes, Grade A (90-100% OEM charge)",
+    "notes": "No storage replaced ssd\nSSD Health: 36%\nUpdate pending",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 32
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101286",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101286",
+    "price": 380000,
+    "description": "Intel(R) Core (TM )i5-1145G7@2.60GHz(1.50GHz),11th Gen, 14 Inches, 16GB RAM, 256GB SSD,Backlight Keyboard, Tested webcam, Windows 11 pro version 25H2,SSD Health: Excellent, Battery Health: Excellent,  Battery Status: Yes, Grade A (90-100% OEM charge)",
+    "notes": "No storage replaced ssd\nBrightness not done",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 33
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101314",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101314",
+    "price": 380000,
+    "description": "Intel(R) Core(TM) i5-1135G7@2.40GHz 11th Gen, Intel(R) Iris Xe Graphics, 14 Inches, 16 GB RAM, 256GB SSD, SSD Health: Excellent(75-100%), Backlight Keyboard, Battery Health: Grade A(80-100%), Tested Webcam,Windows 11 pro,",
+    "notes": "Shift, ctrl, a and alt keys are scratched\nScratched back cover",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 34
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101220",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101220",
+    "price": 380000,
+    "description": "Intel(R) Core(TM) i5-1135G7@2.40GHz 11th Gen, Intel(R) Iris Xe Graphics, 14 Inches, 16 GB RAM, 256GB SSD,SSD Health:Excellent(75-100%), Backlight Keyboard, Battery Health: Grade A(80-100%), Tested Webcam,Windows 11 pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 35
+    }
+  },
+  {
+    "id": "dell-latitude-7420-101300",
+    "model": "Dell Latitude 7420",
+    "modelSlug": "dell-latitude-7420",
+    "stockId": "101300",
+    "price": 382500,
+    "description": "Intel(R) Core(TM) i5- 1145G7 @2.60GHz(1.50GHz), 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: Excellent, Battery Health: Excellent, Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-7420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 36
+    }
+  },
+  {
+    "id": "dell-latitude-7420-101302",
+    "model": "Dell Latitude 7420",
+    "modelSlug": "dell-latitude-7420",
+    "stockId": "101302",
+    "price": 382500,
+    "description": "Intel(R) Core(TM) i5- 1145G7 @2.60GHz(1.50GHz), 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: Excellent, Battery Health: Excellent, Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-7420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 37
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101281",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101281",
+    "price": 384144,
+    "description": "Intel(R) Core (TM) i5- 1145G7 (2.60GHz), 11th Gen, 16GB RAM, SSD 256GB, Backlight Keyboard, Tested webcam, Windows 11 Pro Version 25H2, Battery Health: Excellent, SSD Health: Excellent,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "Watermark on the top right of the screen · Watermark at the top right hand of the screen",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 38
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101017",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101017",
+    "price": 385000,
+    "description": "Intel Core i5-1145G7 @2.60GHz 1.50GHz processor, 11th Gen, 14 Inches Screen, Intel Iris® Xe GRAPHICS, 8GB RAM, 256GB SSD, Windows 11pro, SSD HEALTH: Excellent(75-100%), Backlit Keyboard, Tested Webcam, Battery Health: Grade A (80-100%),  - A6",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 39
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101048",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101048",
+    "price": 385640,
+    "description": "11th Gen Intel(R)Core(TM) i5 - 1145G7  @ 2.60 GHz  1.50GHz ,  Intel (R) Iris Xe Graphics -14 Inches Screen, Windows 11 Pro, 16GB RAM, NVMe 256GB , SSD Health:Excellent(75-100%),Tested Webcam, Backlit Keyboard, Battery BIOS Status: Grade C(50-64%),  - C4",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 40
+    }
+  },
+  {
+    "id": "dell-latitude-5400-101245",
+    "model": "Dell Latitude 5400",
+    "modelSlug": "dell-latitude-5400",
+    "stockId": "101245",
+    "price": 390157,
+    "description": "Intel (R) UHD Graphics 620 GPUIntel(R) Core(TM) i7- 8665U @1.90GHz 8th Gen 16 GB RAM, 256GB SSD, Backlight Keyboard,SSD Health:Excellent(75-100%), Battery Health: Grade A (80-100%), Tested Webcam,Windows 11 pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5400.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 42
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101217",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101217",
+    "price": 393000,
+    "description": "Intel(R) Core(TM) i5-1145G7@2.60GHz 11th Gen, Intel(R) Iris Xe Graphics, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, Battery Health:Grade A(80-100%), Tested Webcam,Windows 11 pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 43
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101270",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101270",
+    "price": 410930,
+    "description": "Intel(R) Core(TM) i5- 1145G7@1.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: Excellent, Battery Health: Excellent, Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "slight deformity on the carcass\nslight deformity on the bottom right bezel",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 47
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101133",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101133",
+    "price": 414840,
+    "description": "Intel Core i5-1135G7 2.40GHz processor , Intel(R)Iris(R) Xe Graphics,  11th Gen , 14inches, 8GB RAM, SSD: 256GB, Backlight Keyboard, Tested Webcam,  Battery health: Grade A(80-100%), SSD Health: Excellent(75-100%), Windows 11 pro , . The laptop is in excellent cosmetic condition, A3",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 49
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101298",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101298",
+    "price": 433000,
+    "description": "Intel(R) Core (TM ) i7-1165G7@2.80GHz(1.69GHz),11th Gen, 14 Inches, 16GB RAM, 512GB SSD,Backlight Keyboard, Tested webcam, Windows 11 pro version 25H2,SSD Health: Excellent, Battery Health: Excellent,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 50
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101239",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101239",
+    "price": 445000,
+    "description": "Intel (R) Iris(R) Xe Graphics GPU, Intel(R) Core(TM) i7- 1185G7 @3.00GHz 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, Battery Health: Grade A (80-100%), SSD Health:Excellent(75-100%), Tested Webcam, Windows 11 Pro,",
+    "notes": "SCRATCHED KEYPAD\n(LETTER E)",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 51
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101313",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101313",
+    "price": 455000,
+    "description": "Intel (R) Iris(R) Xe Graphics GPU, Intel(R) Core(TM) i7- 1185G7 @3.00GHz 11th Gen, Grade C No AC, 14 Inches, 16GB RAM, 512GB SSD, Backlight Keyboard, SSD Health: Excellent(75-100%), Battery Health:Grade A (80-100%), Tested Webcam, Windows 11 Pro,",
+    "notes": "Rough Back cover sticker",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 52
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101237",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101237",
+    "price": 475000,
+    "description": "Intel (R) Iris(R) Xe Graphics GPU, Intel(R) Core(TM) i7- 1185G7 @3.00GHz 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health:Excellent(75-100%), Battery Health: Grade B (65-79%), Tested Webcam, Windows 11 Pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 53
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101240",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101240",
+    "price": 487989,
+    "description": "Intel (R) Iris(R) Xe Graphics GPU, Intel(R) Core(TM) i7- 1185G7 @3.00GHz 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: Excellent(75-100%), Battery Health: Grade A (80-100%), Tested Webcam,  Windows 11 Pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 54
+    }
+  },
+  {
+    "id": "dell-latitude-5430-101269",
+    "model": "Dell Latitude 5430",
+    "modelSlug": "dell-latitude-5430",
+    "stockId": "101269",
+    "price": 488177,
+    "description": "Intel(R) Core(TM) i5-1235U (1.30 GHz), 12th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: Excellent, Battery Health: Excellent, Tested Webcam, Windows 11 Pro,  w/ AC Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/dell-latitude-5430.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 55
+    }
+  },
+  {
+    "id": "dell-latitude-5430-101273",
+    "model": "Dell Latitude 5430",
+    "modelSlug": "dell-latitude-5430",
+    "stockId": "101273",
+    "price": 488177,
+    "description": "Intel(R) Core(TM) i5- 1235U(1.30GHz) ,12th Gen, 14 Inches, 16 GB RAM, 256GB SSD,Backlight Keyboard,,SSD Health: Excellent, Battery Health: Excellent,Tested Webcam,Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/dell-latitude-5430.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 57
+    }
+  },
+  {
+    "id": "dell-latitude-5430-101277",
+    "model": "Dell Latitude 5430",
+    "modelSlug": "dell-latitude-5430",
+    "stockId": "101277",
+    "price": 488177,
+    "description": "Intel(R) Core (TM) i5-1235U(1.30 GHz), 12th Gen, 16GB RAM, SSD 256GB, Backlight Keyboard, Tested webcam, Windows 11 Pro Version 25H2, Battery Health: Excellent, SSD HEALTH: Excellent,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/dell-latitude-5430.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 58
+    }
+  },
+  {
+    "id": "dell-latitude-5430-101268",
+    "model": "Dell Latitude 5430",
+    "modelSlug": "dell-latitude-5430",
+    "stockId": "101268",
+    "price": 488177,
+    "description": "Intel(R) Core (TM) i5-1235U(1.30 GHz), 12th Gen, 16GB RAM, SSD 256GB, Backlight Keyboard, Tested webcam, Windows 11 Pro Version 25H2, Battery Health: Excellent, SSD HEALTH: Excellent,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/dell-latitude-5430.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 59
+    }
+  },
+  {
+    "id": "dell-latitude-5420-101238",
+    "model": "Dell Latitude 5420",
+    "modelSlug": "dell-latitude-5420",
+    "stockId": "101238",
+    "price": 495000,
+    "description": "Intel (R) Iris(R) Xe Graphics GPU, Touch- Screen, Intel(R) Core(TM) i7-114G7, 2.60 GHz 11th Gen, 14 Inches, 16GB RAM, 512GB SSD, Backlight Keyboard, SSD Health: Excellent(75-100%), Battery Health: Grade A (80-100%), Tested Webcam, Windows 11 Pro,",
+    "notes": "Slight scratch on shift and A keys · Keyboard keys A and SHIFT are scratched",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/dell-latitude-5420.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 60
+    }
+  },
+  {
+    "id": "dell-xps-15-9570-sheet-1-row-61",
+    "model": "Dell XPS 15 9570",
+    "modelSlug": "dell-xps-15-9570",
+    "stockId": "sheet-1-row-61",
+    "price": 475000,
+    "description": "8th Gen Intel Core i5-8300H 2.3GHz, 16GB RAM 512GB SSD Nvidia GeForce RTX 1050 4GB 15.6 inches Screen, Windows 11",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-xps-15-9570.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 61
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g9-101296",
+    "model": "HP EliteBook 840 G9",
+    "modelSlug": "hp-elitebook-840-g9",
+    "stockId": "101296",
+    "price": 546650,
+    "description": "Intel(R) Core (TM) i5- 1245U (1.60GHz), 12th Gen, 16GB RAM, SSD 256GB, Backlight Keyboard, Tested webcam, Windows 11 Pro Version 25H2, Battery Health: Excellent,  Battery Status: Yes, Grade A (85-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g9.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 62
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g9-101291",
+    "model": "HP EliteBook 840 G9",
+    "modelSlug": "hp-elitebook-840-g9",
+    "stockId": "101291",
+    "price": 556075,
+    "description": "Intel(R) Core (TM) i5- 1245U (1.60GHz), 12th Gen, 16GB RAM, SSD 256GB, Backlight Keyboard, Tested webcam, Windows 11 Pro Version 25H2, Battery Health: Excellent, SSD Health: Excellent,  Battery Status: Yes, Grade A (85-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g9.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 63
+    }
+  },
+  {
+    "id": "apple-macbook-pro-13-101261",
+    "model": "Apple MacBook Pro 13",
+    "modelSlug": "apple-macbook-pro-13",
+    "stockId": "101261",
+    "price": 681000,
+    "description": "Intel 10th Gen Core i5-1038NG7 Quad-Core 2.0GHz, 512GB SSD, 16GB RAM, 13.3-inch LED-backlit IPS display, Integrated \"Touch Bar\" w/Touch ID login support, Battery Grade A (80-100%), Tested Webcam. MPN - MWP72LL/A,  (A2251)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/apple-macbook-pro-13.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 65
+    }
+  },
+  {
+    "id": "dell-latitude-5430-101234",
+    "model": "Dell Latitude 5430",
+    "modelSlug": "dell-latitude-5430",
+    "stockId": "101234",
+    "price": 685000,
+    "description": "Intel (R) Iris(R) Xe Graphics GPU, Intel(R) Core(TM) i7- 1255U, 1.70GHz 12th Gen, 14 Inches, 16GB RAM, 512GB SSD, Backlight Keyboard, SSD Health: Excellent(75-100%), Battery Health: Grade A (80-100%), Tested Webcam, Windows 11 pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5430.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 66
+    }
+  },
+  {
+    "id": "dell-latitude-5430-101231",
+    "model": "Dell Latitude 5430",
+    "modelSlug": "dell-latitude-5430",
+    "stockId": "101231",
+    "price": 685000,
+    "description": "Intel (R) Iris(R) Xe Graphics GPU, Intel Core i7-1255U, 1700Mhz, 12th Gen 16GB RAM, 512GB SSD,  Windows 11 Pro, 14 Inches, Backlight Keyboard, SSD Health: Excellent(75-100%), Battery Health: Grade A (80-100%), Tested Webcam, Windows 11 Pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5430.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 67
+    }
+  },
+  {
+    "id": "dell-latitude-5430-101232",
+    "model": "Dell Latitude 5430",
+    "modelSlug": "dell-latitude-5430",
+    "stockId": "101232",
+    "price": 685000,
+    "description": "Intel (R) Iris(R) Xe Graphics GPU, Intel(R) Core(TM) i7-1255U@1.70GHz 12th Gen, 14 Inches, 16 GB RAM, 512GB SSD, Backlight Keyboard, Battery Health: Grade A (80-100%), SSD Health: Excellent(75-100%), Tested Webcam, Windows 11 Pro,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5430.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 68
+    }
+  },
+  {
+    "id": "dell-precision-5570-101257",
+    "model": "Dell Precision 5570",
+    "modelSlug": "dell-precision-5570",
+    "stockId": "101257",
+    "price": 1065000,
+    "description": "Intel Core i7-12800H, 14-Core, 2.4 GHz, 12th Gen, 512GB SSD, 15 Inches, NVIDIA RTX A1000 4GB GDDR6 Dedicated Graphics, 32GB RAM, Windows 11 Pro, Excellent Battery - Grade A, Tested Webcam.",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-precision-5570.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 69
+    }
+  },
+  {
+    "id": "dell-precision-5560-101309",
+    "model": "Dell Precision 5560",
+    "modelSlug": "dell-precision-5560",
+    "stockId": "101309",
+    "price": 1281800,
+    "description": "Intel(R) Core (TM) i9-11950H(2.60 GHz), 111th Gen, 32GB RAM, 512GB M. 2 NVMe, NVIDIA RTX A2000 (4GB Dedicated Graphics), Backlight Keyboard,Tested webcam, Windows 11 Pro Version 25H2, Battery Health: 89.8%, SSD HEALTH: 94%,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/dell-precision-5560.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 71
+    }
+  },
+  {
+    "id": "dell-latitude-5550-101315",
+    "model": "Dell Latitude 5550",
+    "modelSlug": "dell-latitude-5550",
+    "stockId": "101315",
+    "price": 878000,
+    "description": "Intel Core Ultra 7-155U 2.10GHz 15th Gen, Intel(R) Graphics, 16GB RAM DDR5, 512GB SSD, M.2 NVMe, Backlit Keyboard Tested Webcam, Windows 11 Pro 25H2,  Battery Health 100%,  SSD health 100%,",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5550.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 72
+    }
+  },
+  {
+    "id": "dell-latitude-5550-101316",
+    "model": "Dell Latitude 5550",
+    "modelSlug": "dell-latitude-5550",
+    "stockId": "101316",
+    "price": 878000,
+    "description": "Intel Core Ultra 7-155U 2.10GHz 15th Gen, Intel(R) Graphics, 16GB RAM DDR5,  512GB SSD, M.2 NVMe, Backlight Keyboard, Tested Webcam, Windows 11 Pro 25H2,  Battery Health 100%, SSD health 100%,  C2V7X14",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/dell-latitude-5550.webp",
+    "source": {
+      "sheet": "Laptop Price List",
+      "row": 73
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101317",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101317",
+    "price": 400896,
+    "description": "Intel Core i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16GB RAM , 256   SSD, Backlight Keyboard, SSD Health:99% Battery Health: 79.2%  Tested Webcam,Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 10
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101318",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101318",
+    "price": 400896,
+    "description": "Intel Core i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16GB RAM , 256   SSD, Backlight Keyboard, SSD Health:90% Battery Health: 78.9%  Tested Webcam,Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 11
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101321",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101321",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 95% , Battery Health: 80.7% , Tested Webcam,Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 12
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101330",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101330",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 93% , Battery Health:78.1% , Tested Webcam,Windows 11 pro,   Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 13
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101334",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101334",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 96% , Battery Health:82.2% , Tested Webcam,Windows 11 pro,   Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 14
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101319",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101319",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 86% , Battery Health:76% , Tested Webcam,Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 15
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101335",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101335",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health: 99%, Battery Health:81.2% , Tested Webcam, Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 16
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101336",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101336",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health: 81%, Battery Health:75.3% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 17
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101326",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101326",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health: 85%, Battery Health:75.2% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 18
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101350",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101350",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:63%, Battery Health::77.8% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 21
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101349",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101349",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:96%, Battery Health:76.8% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 22
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101339",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101339",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health: 97%, Battery Health:79.5% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 23
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101344",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101344",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:74%, Battery Health:79.4% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 24
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101345",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101345",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:89%, Battery Health:79.8% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": false,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 25
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101346",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101346",
+    "price": 400896,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:93%, Battery Health:91.7% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 26
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101320",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101320",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard,SSD Health: 97% , Battery Health: 81.1% , Tested Webcam,Windows 11 pro,    Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 27
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101327",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101327",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 96% , Battery Health: 77.6% , Tested Webcam,Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 28
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101325",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101325",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 95% , Battery Health: 80.8% , Tested Webcam,Windows 11 pro,   Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 29
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101324",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101324",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 99% , Battery Health: 76.8% , Tested Webcam,Windows 11 pro,   Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 30
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101328",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101328",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 95% , Battery Health: 82.7% , Tested Webcam,Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 31
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101322",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101322",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 97% , Battery Health: 96.9% , Tested Webcam,Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 32
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101323",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101323",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 97% , Battery Health:78.7% , Tested Webcam,Windows 11 pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 33
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101331",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101331",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ , 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlight Keyboard, SSD Health: 94% , Battery Health:76.6% , Tested Webcam,Windows 11 pro,   Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 34
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101337",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101337",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health: 99%, Battery Health:77.1% , Tested Webcam, Windows 11 Pro,   Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 35
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101332",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101332",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health: 99%, Battery Health:76.4% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 37
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101341",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101341",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:100%, Battery Health:79.4% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 39
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101333",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101333",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:96%, Battery Health:78.6% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 40
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101343",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101343",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:98%, Battery Health:78.1% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 42
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101347",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101347",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:95%, Battery Health:78.4% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 43
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101342",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101342",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:93%, Battery Health::77.3% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 44
+    }
+  },
+  {
+    "id": "hp-elitebook-840-g8-101351",
+    "model": "HP EliteBook 840 G8",
+    "modelSlug": "hp-elitebook-840-g8",
+    "stockId": "101351",
+    "price": 428736,
+    "description": "Intel(R) Core(TM) i5- 1145G7@2.60GHZ, 11th Gen, 14 Inches, 16 GB RAM, 256GB SSD, Backlit Keyboard, SSD Health:96%, Battery Health:76.7% , Tested Webcam, Windows 11 Pro,  Battery Status: Yes, Grade A (75-100% OEM charge)",
+    "notes": "",
+    "condition": "Pre-owned",
+    "touchscreen": true,
+    "image": "/images/shop/hp-elitebook-840-g8.webp",
+    "source": {
+      "sheet": "ELITEBOOK LAPTOPS",
+      "row": 45
+    }
+  }
+]

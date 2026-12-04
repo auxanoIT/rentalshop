@@ -37,10 +37,13 @@ export function CategoryCarousel() {
     const element = scrollRef.current;
     if (!element) return;
 
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) updateProgress(); });
+    observer.observe(element);
     element.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress);
 
     return () => {
+      observer.disconnect();
       element.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
     };
@@ -80,7 +83,7 @@ export function CategoryCarousel() {
           className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {rentalCategoryCards.map((category, index) => (
-            <Link
+            <Link prefetch={false}
               key={category.slug}
               href={category.href}
               data-category-card

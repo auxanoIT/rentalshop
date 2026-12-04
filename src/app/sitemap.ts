@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { shopProducts } from "@/lib/shop";
 
 import { guideArticles, staticSeoRoutes } from "@/lib/catalog";
 import { rentalCategoryCards } from "@/lib/rental-categories";
@@ -136,6 +137,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   const entries = new Map<string, SitemapEntry>();
   const now = new Date();
+
+  for (const product of shopProducts) {
+    addEntry(entries, {url: absoluteUrl(`/pre-owned/${product.id}`), lastModified: new Date("2026-12-01"), changeFrequency: "weekly", priority: 0.7, images: absoluteImages([product.image])});
+  }
 
   for (const route of staticSeoRoutes) {
     const images = imagesForRoute(route);

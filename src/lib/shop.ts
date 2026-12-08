@@ -3,9 +3,12 @@ import { formatNaira } from "@/lib/utils";
 
 export { products as shopProducts };
 export type ShopProduct = (typeof products)[number];
+export const SALES_PHONE = "+234 817 979 3275";
+export const SALES_PHONE_HREF = "tel:+2348179793275";
+export const SALES_EMAIL = "support@itshop.ng";
 
 export function salesEnquiryUrl(product: ShopProduct) {
-  return `https://wa.me/2348060620007?text=${encodeURIComponent(`Hello ITshop, I am interested in buying the ${product.model}, stock reference ${product.stockId}, listed at ${formatNaira(product.price)}. Please confirm availability, condition and share actual device photos.`)}`;
+  return `https://wa.me/2348179793275?text=${encodeURIComponent(`Hello ITshop, I am interested in buying the ${product.model}, stock reference ${product.stockId}, listed at ${formatNaira(product.price)}. Please confirm availability, condition and share actual device photos.`)}`;
 }
 
 export function shopSpecs(product: ShopProduct) {

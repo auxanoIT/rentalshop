@@ -1,6 +1,16 @@
 # ITshop sales catalogue
 
-The `/pre-owned` route is separate from rental checkout and the estimator. Header, homepage and footer links make it discoverable. Enquiries go to the sales number provided in the inventory workbook, +234 806 062 0007. No sales payment is collected online.
+The `/pre-owned` route is separate from rental checkout and the estimator. Header, homepage and footer links make it discoverable. The current sales phone and WhatsApp number is +234 817 979 3275. No sales payment is collected online.
+
+## Purchase enquiries
+
+`/pre-owned/enquire` provides a dedicated purchase enquiry form, linked from the catalogue and each product page. A `product` query parameter preselects the device. Customers provide name, email, phone, city, quantity, contact preference and a message. Product and pricing information is resolved on the server, not trusted from the browser.
+
+The form posts to `/api/pre-owned/enquiries`. Requests are validated, include a honeypot and use the existing per-instance rate limiter. A stable submission UUID prevents duplicate database records and provides a Resend idempotency key. With `DATABASE_URL` configured, enquiries are saved to the existing `ContactSubmission` model and appear at `/admin/enquiries`; no migration is required.
+
+Notifications are sent using the existing Resend provider to **support@itshop.ng**, with the customer's email as Reply-To. Required server settings are `RESEND_API_KEY` and `RESEND_FROM_EMAIL` (a verified sender). Zoho can remain the receiving mailbox; inbox browser access is not an outbound website-mail configuration. Verify that support@itshop.ng exists or is a working alias in Zoho. No inbox credentials are stored in the site.
+
+Without database or working email, the API returns an error rather than claiming receipt. When the database save succeeds but notification fails, the enquiry remains visible in admin and the customer receives an enquiry reference. Errors are logged without the message or contact details. Email-provider acceptance does not prove inbox delivery; verify delivery using the configured deployment before launching ads. The form is noindex and is omitted from the sitemap.
 
 The catalogue supports model/specification search, brand filtering, price sorting and incremental loading in groups of 12. Each device has a shareable `/pre-owned/[productId]` detail page, metadata and a sitemap entry. Summary specifications are extracted from the original description; full condition text remains visible on the detail page.
 

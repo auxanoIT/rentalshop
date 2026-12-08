@@ -48,7 +48,7 @@ export default async function AdminEnquiriesPage({
           <p className="text-sm font-semibold text-primary">Customer contact</p>
           <h2 className="mt-1 text-2xl font-semibold">Enquiries</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Messages submitted through the website contact form. Open an
+            Messages submitted through the contact and pre-owned enquiry forms. Open an
             enquiry to read the complete request and reply directly.
           </p>
         </div>

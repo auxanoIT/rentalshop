@@ -19,7 +19,7 @@ test("does not claim success when neither storage nor email is configured",async
 test("rejects unknown products before making outbound requests",async()=>{
   await assert.rejects(()=>createPreOwnedEnquiry({...input,productId:"unknown-device"}),/no longer listed/);
 });
-test("sends canonical product details only to support with customer Reply-To and stable idempotency",async()=>{
+test("sends canonical product details to both sales inboxes with customer Reply-To and stable idempotency",async()=>{
   process.env.RESEND_API_KEY="re_test_local_mock";process.env.RESEND_FROM_EMAIL="ITshop <sales@itshop.ng>";
   let sent:Record<string,unknown>|undefined;
   let headers:Headers|undefined;
@@ -31,6 +31,7 @@ test("sends canonical product details only to support with customer Reply-To and
   const result=await createPreOwnedEnquiry({...input,to:"attacker@example.com",price:1});
   assert.equal(result.notificationSent,true);
   assert.ok(JSON.stringify(sent?.to).includes("support@itshop.ng"));
+  assert.deepEqual(sent?.to,["support@itshop.ng","elijaho@auxanosolutions.net"]);
   assert.equal(sent?.reply_to,input.email);
   assert.ok(String(sent?.text).includes(shopProducts[0].stockId));
   assert.ok(String(sent?.text).includes(input.phone));

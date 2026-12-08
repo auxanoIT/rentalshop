@@ -35,10 +35,6 @@ const guideBenefits = [
   "Avoid last-minute rental delays"
 ];
 
-function storageKey(offerId: string) {
-  return `itshop-lead-magnet:${offerId}:last-shown`;
-}
-
 export function LeadMagnetPopup({ offer }: LeadMagnetPopupProps) {
   const [open, setOpen] = useState(false);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
@@ -50,41 +46,15 @@ export function LeadMagnetPopup({ offer }: LeadMagnetPopupProps) {
   const triggerSourceRef = useRef("lead_magnet_popup");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const delayHours = Math.max(1, offer?.delayHours ?? 2);
-
-  const markSeen = useCallback(
-    (hours = delayHours) => {
-      if (!offer) return;
-      try {
-        window.localStorage.setItem(storageKey(offer.id), String(Date.now()));
-        window.localStorage.setItem(`${storageKey(offer.id)}:delay-hours`, String(hours));
-      } catch {
-        // The offer can still work when browser storage is unavailable.
-      }
-    },
-    [delayHours, offer]
-  );
-
   const closePopup = useCallback(() => {
-    markSeen();
     setOpen(false);
-  }, [markSeen]);
+  }, []);
 
   useEffect(() => {
     if (!offer) return;
 
-    const canShow = () => {
-      try {
-        const lastShown = window.localStorage.getItem(storageKey(offer.id));
-        if (!lastShown) return true;
-        return Date.now() - Number(lastShown) > delayHours * 60 * 60 * 1000;
-      } catch {
-        return true;
-      }
-    };
-
     const showPopup = (source: string) => {
-      if (hasTriggeredRef.current || !canShow()) return;
+      if (hasTriggeredRef.current) return;
       hasTriggeredRef.current = true;
       triggerSourceRef.current = source;
       setOpen(true);
@@ -114,7 +84,7 @@ export function LeadMagnetPopup({ offer }: LeadMagnetPopupProps) {
       window.removeEventListener("mousemove", handleMouseMove);
       observer?.disconnect();
     };
-  }, [delayHours, offer]);
+  }, [offer]);
 
   useEffect(() => {
     if (!open) return;
@@ -164,7 +134,6 @@ export function LeadMagnetPopup({ offer }: LeadMagnetPopupProps) {
         return;
       }
 
-      markSeen(data?.submission?.delayHours ?? delayHours);
       setSuccessCopy({
         title: data?.submission?.successTitle ?? offer.successTitle,
         message: data?.submission?.successMessage ?? offer.successMessage

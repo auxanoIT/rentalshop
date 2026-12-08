@@ -52,7 +52,7 @@ export async function createPreOwnedEnquiry(payload: unknown) {
     try {
       const response = await new Resend(process.env.RESEND_API_KEY).emails.send({
         from:process.env.RESEND_FROM_EMAIL!,
-        to:SALES_EMAIL,
+        to:[SALES_EMAIL,"elijaho@auxanosolutions.net"],
         replyTo:input.email,
         subject,
         text:`New ITshop sales lead\nReference: ${id}\n\nName: ${input.name}\nEmail: ${input.email}\nPhone: ${input.phone}\n\n${message}`,

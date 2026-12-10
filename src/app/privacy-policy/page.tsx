@@ -23,6 +23,6 @@ export default async function PrivacyPolicyPage() {
   return <PolicyPageTemplate page={{...page, body: [...page.body, {
     style: "h2", text: "Website analytics"
   }, {
-    text: "We use Google Analytics to understand visits to our public laptop sales pages, successful enquiry submissions, and clicks to call or open WhatsApp. Google Analytics may use cookies and process technical information about your browser and device. We do not include the name, email address, phone number, or message you enter in the enquiry form in our analytics events. Contact support@itshop.ng with questions about this use of data."
+    text: "We use Google Analytics to understand visits to our public laptop sales and rental landing pages, successful enquiry submissions, and clicks to call or open WhatsApp. Google Analytics may use cookies and process technical information about your browser and device. We do not include the name, email address, phone number, or message you enter in the enquiry form in our analytics events. Contact support@itshop.ng with questions about this use of data."
   }]}} />;
 }

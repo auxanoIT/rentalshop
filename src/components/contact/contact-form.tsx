@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { trackRentalLead } from "@/lib/analytics";
 
 type ContactFormProps = {
   defaultSubject?: string;
@@ -20,8 +21,10 @@ export function ContactForm({ defaultSubject = "" }: ContactFormProps) {
     event.preventDefault();
     setState("submitting");
     setError("");
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
+    try {
     const response = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -35,8 +38,13 @@ export function ContactForm({ defaultSubject = "" }: ContactFormProps) {
       return;
     }
 
-    event.currentTarget.reset();
+    form.reset();
     setState("success");
+    trackRentalLead();
+    } catch {
+      setState("error");
+      setError("Unable to connect. Please try again.");
+    }
   }
 
   return (

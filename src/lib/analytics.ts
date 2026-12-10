@@ -19,16 +19,24 @@ declare global {
   }
 }
 
-export function trackPreOwnedLead() {
+function trackLead(source: "pre_owned_enquiry" | "rental_enquiry", path: string) {
   if (typeof window === "undefined") return;
   try {
     window.gtag?.("event", "generate_lead", {
       send_to: GA_MEASUREMENT_ID,
-      lead_source: "pre_owned_enquiry",
-      page_location: window.location.origin + "/pre-owned/enquire",
+      lead_source: source,
+      page_location: window.location.origin + path,
       transport_type: "beacon"
     });
   } catch {
     // Measurement must never prevent an enquiry confirmation.
   }
+}
+
+export function trackPreOwnedLead() {
+  trackLead("pre_owned_enquiry", "/pre-owned/enquire");
+}
+
+export function trackRentalLead() {
+  trackLead("rental_enquiry", "/contact");
 }

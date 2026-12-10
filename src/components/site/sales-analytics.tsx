@@ -8,8 +8,8 @@ import { GA_MEASUREMENT_ID, salesPageLocation } from "@/lib/analytics";
 export function SalesAnalytics() {
   const pathname = usePathname();
   const lastPage = useRef<string | null>(null);
-  // Measure public sales pages, keeping account, checkout and admin pages out.
-  const isSalesPage = pathname === "/" || pathname === "/pre-owned" || pathname.startsWith("/pre-owned/");
+  // Measure campaign landing pages and enquiry forms, excluding private pages.
+  const isSalesPage = pathname === "/" || pathname === "/laptop-rental-lagos" || pathname === "/contact" || pathname === "/pre-owned" || pathname.startsWith("/pre-owned/");
   useEffect(() => {
     if (!isSalesPage || window.location.hostname !== "rent.itshop.ng") {
       lastPage.current = null;

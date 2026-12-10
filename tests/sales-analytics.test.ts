@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GA_MEASUREMENT_ID, salesPageLocation, trackPreOwnedLead } from "../src/lib/analytics";
+import { GA_MEASUREMENT_ID, salesPageLocation, trackPreOwnedLead, trackRentalLead } from "../src/lib/analytics";
 
 test("sales page URLs retain Ads attribution and drop arbitrary customer query data", () => {
   assert.equal(salesPageLocation("https://rent.itshop.ng", "/pre-owned", "?gclid=Ads_123-test&email=buyer@example.com&name=Buyer&product=anything"), "https://rent.itshop.ng/pre-owned?gclid=Ads_123-test");
@@ -22,6 +22,13 @@ test("lead tracking sends only the successful lead event and no customer data", 
       page_location: "https://rent.itshop.ng/pre-owned/enquire",
       transport_type: "beacon"
     }]]);
+    trackRentalLead();
+    assert.deepEqual(calls[1], ["event", "generate_lead", {
+      send_to: GA_MEASUREMENT_ID,
+      lead_source: "rental_enquiry",
+      page_location: "https://rent.itshop.ng/contact",
+      transport_type: "beacon"
+    }]);
     Object.defineProperty(globalThis, "window", {configurable: true, value: {
       gtag: () => { throw new Error("Blocked analytics"); }
     }});

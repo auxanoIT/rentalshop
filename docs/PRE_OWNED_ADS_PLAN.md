@@ -1,6 +1,22 @@
-# ITshop pre-owned laptop campaign
+# ITshop laptop sales and rental campaign
 
-Prepared 10 December 2026. A separate ITshop Search creation draft is saved in Google Ads at USD 1.20/day. It is unpublished. The dedicated Analytics property is created; website deployment and conversion verification remain outstanding.
+Updated 10 December 2026. The campaign is created and paused at USD 1.50/day total for sales and rentals. Campaign ID `24618255107`, Google Ads customer `979-312-6300`. A future start date (11 December) was used during creation; the paused status prevents spending. Do not enable it until final tracking and campaign-goal checks are complete.
+
+## Saved campaign configuration
+
+- Campaign: `ITshop | Laptop Sales & Rentals | Lagos`.
+- Two saved ad groups: `Pre-owned Laptop Sales` and `Laptop Rentals`.
+- Six phrases, each in exact and phrase match (12 keyword entries verified in Ads).
+- Sales: used laptops in lagos; buy used laptop; pre owned laptops; second hand laptops. Landing page: https://rent.itshop.ng/pre-owned.
+- Rentals: laptop rental; laptop rental near me. Landing page: https://rent.itshop.ng/laptop-rental-lagos.
+- Lagos state, Google Search only, presence targeting; no Display, Search Partners or AI Max.
+- Campaign negatives saved: repair, repairs, jobs, vacancy, download, drivers, plus phrases spare parts, replacement screen, replacement battery, free laptop, free laptops, rent to own.
+- The correct campaign phone asset is `08179793275`.
+- Analytics linked to Ads with auto-tagging; personalized advertising and expanded Analytics access from Ads disabled.
+- Imported conversion: `ITshop | Pre-owned Laptops (web) generate_lead`, ID `7938597977`, count One, no conversion value. Campaign-specific goal selection remains to be finalized; do not change the other businesses' campaign goals.
+- Rental tracking also measures successful `/contact` enquiries; it sends no form contents. Fixed the contact form's async form reference so a successful response can reset the form and show confirmation reliably.
+
+Rental Keyword Planner research: Lagos state, English, Google, December 2025–November 2026. Laptop rental: approximately 30 average monthly searches, low competition; laptop rental near me: approximately 10, low competition. Bid estimates were unavailable for these terms. These are rounded historical estimates, not guaranteed traffic or leads.
 
 ## Verified Keyword Planner findings
 
@@ -25,16 +41,16 @@ Analytics property ID: `569053507`, account `162469442`. Stream: `ITshop Website
 
 ## Campaign settings
 
-- Name: ITshop | Pre-owned Laptops | Lagos | Search
+- Name: ITshop | Laptop Sales & Rentals | Lagos
 - Landing page: https://rent.itshop.ng/pre-owned
-- Average daily budget: USD 1.20, separate from the existing Service Centre NG campaign.
+- Average daily budget: USD 1.50 total for both ad groups, separate from the existing Service Centre NG campaign.
 - Target: Lagos; select **Presence: people in or regularly in the targeted location**.
 - Language: English. Search only; initially disable Display and Search partners to concentrate the small budget.
 - Initial status: draft or paused. Verify tracking and review the campaign before enabling it.
-- Use one initial ad group, Pre-owned laptops, to avoid spreading this budget across multiple campaigns.
+- Use two ad groups with separate ads and landing pages under the one campaign budget.
 - Evaluate Maximize Clicks with a CPC limit using the account's Keyword Planner estimates before choosing a bid limit. No CPC, enquiry volume, or CPA forecast is verified yet.
 
-Google treats this as an average daily budget: most campaigns can spend up to USD 2.40 on a day and USD 36.48 in a full month at an unchanged USD 1.20 budget. This is not a strict USD 1.20 daily cap. Source: https://support.google.com/google-ads/answer/10486637
+Google treats this as an average daily budget: most campaigns can spend up to USD 3.00 on a day and USD 45.60 in a full month at an unchanged USD 1.50 budget. This is not a strict USD 1.50 daily cap. Source: https://support.google.com/google-ads/answer/10486637
 
 ## Initial keyword shortlist
 

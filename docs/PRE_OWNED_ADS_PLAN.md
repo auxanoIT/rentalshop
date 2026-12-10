@@ -1,0 +1,140 @@
+# ITshop pre-owned laptop campaign
+
+Prepared 10 December 2026. A separate ITshop Search creation draft is saved in Google Ads at USD 1.20/day. It is unpublished. The dedicated Analytics property is created; website deployment and conversion verification remain outstanding.
+
+## Verified Keyword Planner findings
+
+Observed in the signed-in Google Ads account on 10 December 2026. Scope: Lagos state, Nigeria; English; Google Search; December 2025–November 2026. These are rounded historical estimates including close variants, not unique buyers or guaranteed ad impressions. Bid ranges are historical top-of-page estimates, not promised CPCs.
+
+| Keyword | Average monthly searches | Competition | Top-of-page bid low–high (USD) |
+| --- | ---: | --- | --- |
+| used laptops | 40 | High | 0.01–0.11 |
+| second hand laptops | 30 | High | 0.01–0.04 |
+| pre owned laptops | 10 | Low | Not available |
+| used laptops in lagos | 10 | High | Not available |
+| buy used laptop | 10 | High | Not available |
+| used dell laptops | 10 | High | Not available |
+| used hp laptops | 10 | High | Not available |
+| used lenovo laptops | 10 | Medium | Not available |
+| uk used laptops | 170 | High | 0.01–0.49 |
+| refurbished laptops | 70 | High | 0.01–0.27 |
+
+Recommendation: retain used, second-hand and pre-owned variants with Lagos presence targeting. UK-used and refurbished searches show demand, but do not advertise those conditions or origins without inventory evidence. The small budget makes a focused exact/phrase launch appropriate; validate actual search terms and qualified enquiries before expanding.
+
+Analytics property ID: `569053507`, account `162469442`. Stream: `ITshop Website`, ID `16521687500`, measurement ID `G-FPKNGXQHK4`. Nigeria timezone; NGN; Computers & Electronics; 1–10 employees. Enhanced measurement is disabled in favor of explicit page, contact-click and successful lead events; no automatic form interaction events. `generate_lead` is registered as a key event, once per event, with no assumed monetary value. Website code is scoped to the homepage and pre-owned sales pages on the production hostname; it excludes form contents and query strings from the explicit event parameters. Google signals and ad personalization signals are disabled.
+
+## Campaign settings
+
+- Name: ITshop | Pre-owned Laptops | Lagos | Search
+- Landing page: https://rent.itshop.ng/pre-owned
+- Average daily budget: USD 1.20, separate from the existing Service Centre NG campaign.
+- Target: Lagos; select **Presence: people in or regularly in the targeted location**.
+- Language: English. Search only; initially disable Display and Search partners to concentrate the small budget.
+- Initial status: draft or paused. Verify tracking and review the campaign before enabling it.
+- Use one initial ad group, Pre-owned laptops, to avoid spreading this budget across multiple campaigns.
+- Evaluate Maximize Clicks with a CPC limit using the account's Keyword Planner estimates before choosing a bid limit. No CPC, enquiry volume, or CPA forecast is verified yet.
+
+Google treats this as an average daily budget: most campaigns can spend up to USD 2.40 on a day and USD 36.48 in a full month at an unchanged USD 1.20 budget. This is not a strict USD 1.20 daily cap. Source: https://support.google.com/google-ads/answer/10486637
+
+## Initial keyword shortlist
+
+These match types are the campaign shortlist. See the historical Keyword Planner findings above; not every long-tail variation has sufficient data for a bid estimate.
+
+Exact match:
+
+```text
+[used laptops in lagos]
+[buy used laptop lagos]
+[pre owned laptops lagos]
+[second hand laptops lagos]
+```
+
+Phrase match:
+
+```text
+"used laptops in lagos"
+"buy used laptop"
+"pre owned laptops"
+"second hand laptops"
+```
+
+Later tests, only after reviewing search terms and current inventory: used Dell Latitude, used HP EliteBook, and used Lenovo ThinkPad. Avoid broad match initially. UK-used and refurbished terms need care: do not imply UK origin or refurbishment unless verified for the stock.
+
+Initial negative keywords, reviewed as individual terms rather than blindly excluding all related searches:
+
+```text
+rental
+rentals
+rent
+lease
+leasing
+repair
+repairs
+replacement
+spare parts
+drivers
+download
+manual
+jobs
+vacancy
+free
+```
+
+## Responsive search ad draft
+
+Headlines, each within 30 characters:
+
+1. Pre-Owned Laptops in Lagos
+2. Shop Pre-Owned Laptops
+3. Find Your Next Laptop
+4. 90-Day Warranty Included
+5. Charger Included
+6. Compare Laptop Specifications
+7. Enquire Online With ITshop
+8. Laptops for Work and Study
+9. Talk to Our Laptop Sales Team
+10. Browse ITshop Laptops
+
+Descriptions, each within 90 characters:
+
+1. Browse pre-owned laptops. Compare specifications and prices, then enquire online.
+2. Find a laptop for work or study. Send your enquiry and our sales team will reach out.
+3. Shop pre-owned laptops with a 90-day warranty and charger included.
+4. Have a budget in mind? Tell our team what you need and explore suitable laptops.
+
+Verify warranty eligibility across advertised stock before using the warranty asset. Do not claim delivery speed, certification, condition, discounts, or stock quantities without evidence.
+
+Display path: `pre-owned/laptops`
+
+Sitelinks:
+
+- Browse Laptops: https://rent.itshop.ng/pre-owned
+- Make an Enquiry: https://rent.itshop.ng/pre-owned/enquire
+
+Sales number: +234 817 979 3275. Call asset scheduling must match staffed hours; hours have not been supplied. Do not use the account's unrelated Service Centre NG assets by default.
+
+## Analytics implementation and verification
+
+Inspect existing properties first; use a dedicated ITshop property if none already measures this site. Web stream URL: https://rent.itshop.ng. Reporting timezone: Africa/Lagos. Product currency: NGN. Google Ads billing remains USD.
+
+- Primary outcome: `generate_lead`, emitted only after the enquiry API confirms success. Mark it as a key event and use the imported event as the campaign's primary conversion.
+- Secondary outcomes: WhatsApp clicks and telephone clicks, measured separately from successfully submitted forms. Do not count both a submit click and its successful response as two leads.
+- Track page views across Next.js navigation once per navigation. Check existing tag installation before adding another tag.
+- Never send names, email addresses, phone numbers, enquiry messages, or form field values to Analytics.
+- Use the actual measurement ID from the verified web stream. No fabricated or placeholder ID should be deployed.
+- Review the site's analytics notice and consent settings before collection is enabled.
+- Verify a page view and successful form event in Realtime/DebugView, including navigation and failed-submit checks. Any live test enquiry needs explicit test details and recipient authorization.
+- Link the correct Analytics property and Ads account, enable auto-tagging, and confirm the correct lead conversion is selected for this campaign rather than account-wide unrelated goals.
+
+Recommended lead event: https://support.google.com/analytics/answer/9267735
+Location presence setting: https://support.google.com/google-ads/answer/1722038
+
+## Review and scaling
+
+Review actual search terms, qualified enquiries, sales outcomes, CPC and cost per qualified enquiry. Exclude irrelevant searches. Expand model-specific terms only for available products. Increase budget only after the user approves it and the lead quality supports the increase; no automatic budget increase is authorized.
+
+Public market research surfaced Lagos retailers using both used and pre-owned wording, including https://voltprime.com.ng/ and https://www.ictshop.com.ng/. This supports testing wording variants, but does not establish keyword volumes or likely performance.
+
+## Outstanding account work
+
+Browser access was restored using new tabs in the same Auxano profile. Google account verification was completed by the user. The creation draft was verified under Campaigns → Drafts in progress at USD 1.20/day. The existing Service Centre NG campaign has not been changed. Outstanding: final draft review (including campaign conversion goals, contact asset inheritance and bidding warning), negative keywords, Analytics deployment/verification, Ads linking/import, and launch review. The campaign has not been published.

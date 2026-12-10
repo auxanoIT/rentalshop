@@ -1,0 +1,57 @@
+"use client";
+
+import Script from "next/script";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+
+export function SalesAnalytics() {
+  const pathname = usePathname();
+  const lastPage = useRef<string | null>(null);
+  // Measure public sales pages, keeping account, checkout and admin pages out.
+  const isSalesPage = pathname === "/" || pathname === "/pre-owned" || pathname.startsWith("/pre-owned/");
+  useEffect(() => {
+    if (!isSalesPage || window.location.hostname !== "rent.itshop.ng") {
+      lastPage.current = null;
+      return;
+    }
+    window.dataLayer ??= [];
+    if (!window.gtag) {
+      // Use Google's standard arguments-object queue format for gtag.js.
+      // eslint-disable-next-line prefer-rest-params
+      window.gtag = function () { window.dataLayer!.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GA_MEASUREMENT_ID, {
+        send_page_view: false,
+        page_location: window.location.origin + pathname,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+    }
+    if (lastPage.current !== pathname) {
+      lastPage.current = pathname;
+      window.gtag("event", "page_view", {
+        send_to: GA_MEASUREMENT_ID,
+        page_location: window.location.origin + pathname,
+        page_title: document.title
+      });
+    }
+    function contactClick(event: MouseEvent) {
+      const anchor = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") || "";
+      const method = href.startsWith("https://wa.me/") ? "whatsapp" : href.startsWith("tel:") ? "phone" : null;
+      if (method) window.gtag?.("event", "contact_click", {
+        send_to: GA_MEASUREMENT_ID,
+        contact_method: method,
+        page_location: window.location.origin + pathname
+      });
+    }
+    document.addEventListener("click", contactClick);
+    return () => document.removeEventListener("click", contactClick);
+  }, [isSalesPage, pathname]);
+  if (!isSalesPage) return null;
+
+  return <Script id="itshop-ga-loader" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />;
+}

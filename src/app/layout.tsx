@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ChatWidget } from "@/components/site/chat-widget";
+import { SalesAnalytics } from "@/components/site/sales-analytics";
 
 import "./globals.css";
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-screen antialiased">
         <AppShell>{children}</AppShell>
         <ChatWidget />
+        <SalesAnalytics />
       </body>
     </html>
   );

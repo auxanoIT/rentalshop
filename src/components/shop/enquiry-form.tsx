@@ -10,6 +10,7 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { SALES_EMAIL, SALES_PHONE, SALES_PHONE_HREF, salesEnquiryUrl, type ShopProduct } from "@/lib/shop";
 import { EnquiryProductSummary } from "@/components/shop/enquiry-product-summary";
+import { trackPreOwnedLead } from "@/lib/analytics";
 
 type Option = {id:string;label:string};
 export function EnquiryForm({options,products,selectedProduct=""}: {options:Option[];products:ShopProduct[];selectedProduct?:string}) {
@@ -31,6 +32,7 @@ export function EnquiryForm({options,products,selectedProduct=""}: {options:Opti
       const data=await response.json().catch(()=>null);
       if(!response.ok) throw new Error(data?.error?.message || "Unable to send your enquiry. Please try again.");
       setReference(data.reference);setState("success");
+      trackPreOwnedLead();
     } catch(error) {
       setError(error instanceof Error ? error.message : "Unable to connect. Please try again.");setState("error");
     }

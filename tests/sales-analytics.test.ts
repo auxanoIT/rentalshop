@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GA_MEASUREMENT_ID, trackPreOwnedLead } from "../src/lib/analytics";
+import { GA_MEASUREMENT_ID, salesPageLocation, trackPreOwnedLead } from "../src/lib/analytics";
+
+test("sales page URLs retain Ads attribution and drop arbitrary customer query data", () => {
+  assert.equal(salesPageLocation("https://rent.itshop.ng", "/pre-owned", "?gclid=Ads_123-test&email=buyer@example.com&name=Buyer&product=anything"), "https://rent.itshop.ng/pre-owned?gclid=Ads_123-test");
+  assert.equal(salesPageLocation("https://rent.itshop.ng", "/pre-owned", "?gclid=buyer%40example.com"), "https://rent.itshop.ng/pre-owned");
+});
 
 test("lead tracking sends only the successful lead event and no customer data", () => {
   const calls: unknown[][] = [];

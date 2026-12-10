@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { GA_MEASUREMENT_ID, salesPageLocation } from "@/lib/analytics";
 
 export function SalesAnalytics() {
   const pathname = usePathname();
@@ -16,6 +16,7 @@ export function SalesAnalytics() {
       return;
     }
     window.dataLayer ??= [];
+    const pageLocation = salesPageLocation(window.location.origin, pathname, window.location.search);
     if (!window.gtag) {
       // Use Google's standard arguments-object queue format for gtag.js.
       // eslint-disable-next-line prefer-rest-params
@@ -23,7 +24,7 @@ export function SalesAnalytics() {
       window.gtag("js", new Date());
       window.gtag("config", GA_MEASUREMENT_ID, {
         send_page_view: false,
-        page_location: window.location.origin + pathname,
+        page_location: pageLocation,
         page_referrer: document.referrer ? new URL(document.referrer).origin : "",
         allow_google_signals: false,
         allow_ad_personalization_signals: false
@@ -33,7 +34,7 @@ export function SalesAnalytics() {
       lastPage.current = pathname;
       window.gtag("event", "page_view", {
         send_to: GA_MEASUREMENT_ID,
-        page_location: window.location.origin + pathname,
+        page_location: pageLocation,
         page_title: document.title
       });
     }

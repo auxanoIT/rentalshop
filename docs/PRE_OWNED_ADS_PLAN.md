@@ -1,6 +1,6 @@
 # ITshop laptop sales and rental campaign
 
-Updated 10 December 2026. The campaign is created and paused at USD 1.50/day total for sales and rentals. Campaign ID `24618255107`, Google Ads customer `979-312-6300`. A future start date (11 December) was used during creation; the paused status prevents spending. Do not enable it until final tracking and campaign-goal checks are complete.
+Updated 10 December 2026. The campaign is ENABLED at USD 1.50/day total for sales and rentals. Campaign ID `24618255107`, Google Ads customer `979-312-6300`. Start date changed to 10 December 2026. Google Ads reports Eligible (Learning). Actual impressions and enquiries are not yet established.
 
 ## Saved campaign configuration
 
@@ -157,10 +157,10 @@ Browser access was restored using new tabs in the same Auxano profile. Google ac
 
 ## Latest validation and activation status
 
-Follow-up: changed the website bootstrap to queue the Google tag configuration and the global `send_page_view: false` setting before appending the external gtag script. This addresses a possible loader/configuration race while retaining explicit page views and successful enquiry events. Live verification of this change is pending: local browser access became unavailable in the chat. The user has explicitly authorized activating this campaign at USD 1.50/day total after fixing tracking. On reconnect, verify one page view per load/navigation, change the future start date if needed, enable this campaign only, and verify its resulting delivery/review status. Do not describe the campaign as live until that is observed.
+Activated on 10 December 2026 after restoring browser access. Google Ads shows **Enabled**, **Eligible (Learning)**, USD 1.50/day total. Start date is 10 December 2026, with no end date. Two ad groups, two responsive search ads, twelve exact/phrase keyword entries and twelve campaign negatives remain saved. Only this ITshop campaign was enabled.
 
-The live gtag script loaded with HTTP 200 and Google accepted page-view requests with HTTP 204 for the correct stream. Two page views were observed per load, including an enhanced-measurement event. Browser-history collection was then explicitly disabled in the stream editor; duplicate requests still appeared on the immediate recheck. Do not assume the setting has propagated or enable spending until a subsequent check confirms one page view per navigation and successful lead collection. No fabricated live lead was submitted during this check.
+Tracking revision `3e09a32` uses the Google config command for the initial page view and explicit events only for later client-side navigation. Configuration is queued before the script loads. Enhanced measurement is now OFF for the dedicated ITshop stream, preventing overlapping automatic history tracking. Verified the deployed JavaScript and HTTP 204 acceptance for exactly one initial pre-owned page view, one client-side product-page view, and one rental landing-page view. No delayed duplicate appeared on the initial-load follow-up. The initial loader-order change alone did not resolve duplication; the final revision supersedes it.
 
-Campaign remains **Paused**, USD 1.50/day shared, two saved ad groups, two ads, twelve exact/phrase keyword entries and twelve campaign negatives. Both the six phrases and the paused status were verified in Ads.
+Successful enquiry event helpers, URL attribution/privacy tests, TypeScript and changed-file lint passed. No fabricated production lead was submitted, so end-to-end live enquiry conversion collection is not independently verified here. Analytics summary panels can lag; do not equate request acceptance with confirmed Ads-attributed conversions or claim enquiries/impressions before they appear.
 
-Rental tracking build, TypeScript, changed-file lint and analytics helper tests passed. Updated the remaining shared header, rental contact/FAQ links and structured-data phone numbers to +234 817 979 3275; TypeScript and changed-file lint passed.
+Dedicated Analytics property: ITshop | Pre-owned Laptops, property 569053507, measurement G-FPKNGXQHK4. It remains separate from Auxano's other property within the shared account. The campaign-specific ITshop Enquiry Submissions goal remains applied.

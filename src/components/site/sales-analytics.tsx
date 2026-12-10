@@ -1,6 +1,5 @@
 "use client";
 
-import Script from "next/script";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { GA_MEASUREMENT_ID, salesPageLocation } from "@/lib/analytics";
@@ -22,6 +21,7 @@ export function SalesAnalytics() {
       // eslint-disable-next-line prefer-rest-params
       window.gtag = function () { window.dataLayer!.push(arguments); };
       window.gtag("js", new Date());
+      window.gtag("set", "send_page_view", false);
       window.gtag("config", GA_MEASUREMENT_ID, {
         send_page_view: false,
         page_location: pageLocation,
@@ -29,6 +29,15 @@ export function SalesAnalytics() {
         allow_google_signals: false,
         allow_ad_personalization_signals: false
       });
+    }
+    // Queue the configuration before loading gtag.js. Loading it first can let
+    // the remote tag send an automatic view before our opt-out is processed.
+    if (!document.getElementById("itshop-ga-loader")) {
+      const script = document.createElement("script");
+      script.id = "itshop-ga-loader";
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+      document.head.appendChild(script);
     }
     if (lastPage.current !== pathname) {
       lastPage.current = pathname;
@@ -52,7 +61,5 @@ export function SalesAnalytics() {
     document.addEventListener("click", contactClick);
     return () => document.removeEventListener("click", contactClick);
   }, [isSalesPage, pathname]);
-  if (!isSalesPage) return null;
-
-  return <Script id="itshop-ga-loader" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />;
+  return null;
 }

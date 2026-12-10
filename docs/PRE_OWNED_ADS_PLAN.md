@@ -157,6 +157,8 @@ Browser access was restored using new tabs in the same Auxano profile. Google ac
 
 ## Latest validation and activation status
 
+Follow-up: changed the website bootstrap to queue the Google tag configuration and the global `send_page_view: false` setting before appending the external gtag script. This addresses a possible loader/configuration race while retaining explicit page views and successful enquiry events. Live verification of this change is pending: local browser access became unavailable in the chat. The user has explicitly authorized activating this campaign at USD 1.50/day total after fixing tracking. On reconnect, verify one page view per load/navigation, change the future start date if needed, enable this campaign only, and verify its resulting delivery/review status. Do not describe the campaign as live until that is observed.
+
 The live gtag script loaded with HTTP 200 and Google accepted page-view requests with HTTP 204 for the correct stream. Two page views were observed per load, including an enhanced-measurement event. Browser-history collection was then explicitly disabled in the stream editor; duplicate requests still appeared on the immediate recheck. Do not assume the setting has propagated or enable spending until a subsequent check confirms one page view per navigation and successful lead collection. No fabricated live lead was submitted during this check.
 
 Campaign remains **Paused**, USD 1.50/day shared, two saved ad groups, two ads, twelve exact/phrase keyword entries and twelve campaign negatives. Both the six phrases and the paused status were verified in Ads.

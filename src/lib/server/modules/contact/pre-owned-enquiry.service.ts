@@ -4,6 +4,7 @@ import { getPrisma, hasDatabaseUrl } from "@/lib/server/db/prisma";
 import { AppError, badRequest } from "@/lib/server/errors";
 import { SALES_EMAIL, shopProducts } from "@/lib/shop";
 import { formatNaira, getSiteUrl } from "@/lib/utils";
+import { enquiryAcknowledgement } from "./enquiry-acknowledgement";
 
 export const preOwnedEnquirySchema = z.object({
   submissionId: z.string().uuid(),
@@ -52,7 +53,7 @@ export async function createPreOwnedEnquiry(payload: unknown) {
     try {
       const response = await new Resend(process.env.RESEND_API_KEY).emails.send({
         from:process.env.RESEND_FROM_EMAIL!,
-        to:[SALES_EMAIL,"elijaho@auxanosolutions.net"],
+        to:SALES_EMAIL,
         replyTo:input.email,
         subject,
         text:`New ITshop sales lead\nReference: ${id}\n\nName: ${input.name}\nEmail: ${input.email}\nPhone: ${input.phone}\n\n${message}`,
@@ -64,5 +65,21 @@ export async function createPreOwnedEnquiry(payload: unknown) {
     }
   }
   if (!saved && !notificationSent) throw new AppError("Your enquiry could not be sent. Please try again or contact us on WhatsApp.",503,"ENQUIRY_SEND_FAILED");
-  return {reference:id,notificationSent};
+  let acknowledgementSent=false;
+  if(canEmail) {
+    try {
+      const response=await new Resend(process.env.RESEND_API_KEY).emails.send({
+        from:`ITshop Sales <${SALES_EMAIL}>`,
+        to:input.email,
+        replyTo:SALES_EMAIL,
+        subject:"We’ve received your enquiry | ITshop",
+        ...enquiryAcknowledgement({name:input.name,reference:id,model:product?.model}),
+      },{idempotencyKey:`${id}-acknowledgement`});
+      acknowledgementSent=Boolean(response.data?.id && !response.error);
+      if(!acknowledgementSent)console.error("Enquiry acknowledgement not accepted",{id,code:response.error?.name});
+    } catch {
+      console.error("Enquiry acknowledgement request failed",{id});
+    }
+  }
+  return {reference:id,notificationSent,acknowledgementSent};
 }

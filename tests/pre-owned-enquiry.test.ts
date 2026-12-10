@@ -19,23 +19,37 @@ test("does not claim success when neither storage nor email is configured",async
 test("rejects unknown products before making outbound requests",async()=>{
   await assert.rejects(()=>createPreOwnedEnquiry({...input,productId:"unknown-device"}),/no longer listed/);
 });
-test("sends canonical product details to both sales inboxes with customer Reply-To and stable idempotency",async()=>{
+test("sends one support alert and a separate customer acknowledgement with stable idempotency",async()=>{
   process.env.RESEND_API_KEY="re_test_local_mock";process.env.RESEND_FROM_EMAIL="ITshop <sales@itshop.ng>";
-  let sent:Record<string,unknown>|undefined;
-  let headers:Headers|undefined;
+  const messages:{body:Record<string,unknown>;headers:Headers}[]=[];
   globalThis.fetch=async(url,options)=>{
     assert.equal(String(url),"https://api.resend.com/emails");
-    sent=JSON.parse(String(options?.body));headers=new Headers(options?.headers);
+    messages.push({body:JSON.parse(String(options?.body)),headers:new Headers(options?.headers)});
     return new Response(JSON.stringify({id:"mock-email-id"}),{status:200,headers:{"Content-Type":"application/json"}});
   };
   const result=await createPreOwnedEnquiry({...input,to:"attacker@example.com",price:1});
   assert.equal(result.notificationSent,true);
-  assert.ok(JSON.stringify(sent?.to).includes("support@itshop.ng"));
-  assert.deepEqual(sent?.to,["support@itshop.ng","elijaho@auxanosolutions.net"]);
-  assert.equal(sent?.reply_to,input.email);
-  assert.ok(String(sent?.text).includes(shopProducts[0].stockId));
-  assert.ok(String(sent?.text).includes(input.phone));
-  assert.equal(headers?.get("idempotency-key"),`preowned-${input.submissionId}`);
+  assert.equal(result.acknowledgementSent,true);
+  assert.equal(messages.length,2);
+  const [alert,ack]=messages;
+  assert.equal(alert.body.to,"support@itshop.ng");
+  assert.equal(alert.body.reply_to,input.email);
+  assert.ok(String(alert.body.text).includes(shopProducts[0].stockId));
+  assert.ok(String(alert.body.text).includes(input.phone));
+  assert.equal(alert.headers.get("idempotency-key"),`preowned-${input.submissionId}`);
+  assert.equal(ack.body.to,input.email);
+  assert.equal(ack.body.from,"ITshop Sales <support@itshop.ng>");
+  assert.equal(ack.body.reply_to,"support@itshop.ng");
+  assert.ok(String(ack.body.text).includes("as soon as possible"));
+  assert.equal(ack.headers.get("idempotency-key"),`preowned-${input.submissionId}-acknowledgement`);
+  assert.ok(!JSON.stringify(messages).includes("elijaho@auxanosolutions.net"));
+});
+test("customer acknowledgement failure does not discard an accepted enquiry",async()=>{
+  process.env.RESEND_API_KEY="re_test_local_mock";process.env.RESEND_FROM_EMAIL="ITshop <sales@itshop.ng>";
+  let calls=0;
+  globalThis.fetch=async()=>{calls++;return calls===1 ? new Response(JSON.stringify({id:"accepted-alert"}),{status:200}) : new Response(JSON.stringify({name:"validation_error",message:"Mock sender failure"}),{status:422});};
+  const result=await createPreOwnedEnquiry(input);
+  assert.equal(result.notificationSent,true);assert.equal(result.acknowledgementSent,false);
 });
 test("returns an error when email provider fails and no database is available",async()=>{
   process.env.RESEND_API_KEY="re_test_local_mock";process.env.RESEND_FROM_EMAIL="ITshop <sales@itshop.ng>";

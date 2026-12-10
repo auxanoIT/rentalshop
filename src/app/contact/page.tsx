@@ -76,7 +76,7 @@ export default async function ContactPage({
 
           <div className="border-y border-white/15">
             <a
-              href="tel:+2348062218546"
+              href="tel:+2348179793275"
               className="group flex items-center gap-4 border-b border-white/15 px-6 py-4 transition-colors hover:bg-white/10 md:px-8"
             >
               <span className="grid h-10 w-10 shrink-0 place-items-center bg-white/10">
@@ -85,7 +85,7 @@ export default async function ContactPage({
               <span className="min-w-0 flex-1">
                 <span className="block text-xs text-white/60">Call us</span>
                 <span className="mt-0.5 block font-semibold">
-                  +234 806 221 8546
+                  +234 817 979 3275
                 </span>
               </span>
               <ArrowUpRight
@@ -95,7 +95,7 @@ export default async function ContactPage({
             </a>
 
             <a
-              href="https://wa.me/2348062218546?text=Hello%20ITShop%2C%20I%20want%20to%20make%20an%20equipment%20rental%20request."
+              href="https://wa.me/2348179793275?text=Hello%20ITShop%2C%20I%20want%20to%20make%20an%20equipment%20rental%20request."
               target="_blank"
               rel="noreferrer"
               className="group flex items-center gap-4 border-b border-white/15 px-6 py-4 transition-colors hover:bg-white/10 md:px-8"

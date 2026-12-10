@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
 const whatsappHref =
-  "https://wa.me/2348062218546?text=Hello%20ITShop%2C%20I%20need%20a%20custom%20equipment%20specification%20for%20rental.";
+  "https://wa.me/2348179793275?text=Hello%20ITShop%2C%20I%20need%20a%20custom%20equipment%20specification%20for%20rental.";
 
 export function HomeCustomSpecPromo() {
   return (

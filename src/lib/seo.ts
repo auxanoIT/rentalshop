@@ -65,7 +65,7 @@ export function organizationJsonLd() {
     url: siteUrl,
     logo: new URL("/itshop_logo.svg", siteUrl).toString(),
     email: "support@itshop.ng",
-    telephone: "+2348062218546",
+    telephone: "+2348179793275",
     address: {
       "@type": "PostalAddress",
       streetAddress: "26A Adeshina Street, Off Oluwole Phillips, Obafemi Awolowo Way",
@@ -83,7 +83,7 @@ export function organizationJsonLd() {
       "@type": "ContactPoint",
       contactType: "sales",
       email: "support@itshop.ng",
-      telephone: "+2348062218546",
+      telephone: "+2348179793275",
       areaServed: "NG"
     }
   };

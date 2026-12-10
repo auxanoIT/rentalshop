@@ -25,13 +25,13 @@ export function SiteHeader() {
         </Link>
 
         <a
-          href="tel:+2348062218546"
+          href="tel:+2348179793275"
           className="hidden shrink-0 items-center gap-3 text-sm font-medium xl:flex"
         >
           <Phone className="h-8 w-8" aria-hidden />
           <span className="leading-tight">
             <span className="block text-xs text-muted-foreground">Contact us 24/7</span>
-            <span className="block text-base font-semibold">+234 806 221 8546</span>
+            <span className="block text-base font-semibold">+234 817 979 3275</span>
           </span>
         </a>
 

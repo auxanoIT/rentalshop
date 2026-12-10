@@ -13,7 +13,7 @@ Updated 10 December 2026. The campaign is created and paused at USD 1.50/day tot
 - Campaign negatives saved: repair, repairs, jobs, vacancy, download, drivers, plus phrases spare parts, replacement screen, replacement battery, free laptop, free laptops, rent to own.
 - The correct campaign phone asset is `08179793275`.
 - Analytics linked to Ads with auto-tagging; personalized advertising and expanded Analytics access from Ads disabled.
-- Imported conversion: `ITshop | Pre-owned Laptops (web) generate_lead`, ID `7938597977`, count One, no conversion value. Campaign-specific goal selection remains to be finalized; do not change the other businesses' campaign goals.
+- Imported conversion: `ITshop | Pre-owned Laptops (web) generate_lead`, ID `7938597977`, count One, no conversion value. A custom goal, `ITshop Enquiry Submissions`, containing only this conversion is applied to this campaign. Other businesses' campaign goals remain unchanged.
 - Rental tracking also measures successful `/contact` enquiries; it sends no form contents. Fixed the contact form's async form reference so a successful response can reset the form and show confirmation reliably.
 
 Rental Keyword Planner research: Lagos state, English, Google, December 2025–November 2026. Laptop rental: approximately 30 average monthly searches, low competition; laptop rental near me: approximately 10, low competition. Bid estimates were unavailable for these terms. These are rounded historical estimates, not guaranteed traffic or leads.
@@ -37,7 +37,7 @@ Observed in the signed-in Google Ads account on 10 December 2026. Scope: Lagos s
 
 Recommendation: retain used, second-hand and pre-owned variants with Lagos presence targeting. UK-used and refurbished searches show demand, but do not advertise those conditions or origins without inventory evidence. The small budget makes a focused exact/phrase launch appropriate; validate actual search terms and qualified enquiries before expanding.
 
-Analytics property ID: `569053507`, account `162469442`. Stream: `ITshop Website`, ID `16521687500`, measurement ID `G-FPKNGXQHK4`. Nigeria timezone; NGN; Computers & Electronics; 1–10 employees. Enhanced measurement is disabled in favor of explicit page, contact-click and successful lead events; no automatic form interaction events. `generate_lead` is registered as a key event, once per event, with no assumed monetary value. Website code is scoped to the homepage and pre-owned sales pages on the production hostname; it excludes form contents and arbitrary query strings from explicit event parameters, retaining only validated Google Ads click identifiers for attribution. Google signals and ad personalization signals are disabled.
+Analytics property ID: `569053507`, account `162469442`. Stream: `ITshop Website`, ID `16521687500`, measurement ID `G-FPKNGXQHK4`. Nigeria timezone; NGN; Computers & Electronics; 1–10 employees. Automatic browser-history page views, form interactions, scrolls, outbound clicks, site search, video events and downloads are disabled in the stream settings. The site sends explicit page, contact-click and successful lead events. `generate_lead` is registered as a key event, once per event, with no assumed monetary value. Website code is scoped to the homepage and pre-owned sales pages on the production hostname; it excludes form contents and arbitrary query strings from explicit event parameters, retaining only validated Google Ads click identifiers for attribution. Google signals and ad personalization signals are disabled.
 
 ## Campaign settings
 
@@ -154,3 +154,11 @@ Public market research surfaced Lagos retailers using both used and pre-owned wo
 ## Outstanding account work
 
 Browser access was restored using new tabs in the same Auxano profile. Google account verification was completed by the user. The creation draft was verified under Campaigns → Drafts in progress at USD 1.20/day. The existing Service Centre NG campaign has not been changed. Outstanding: final draft review (including campaign conversion goals, contact asset inheritance and bidding warning), negative keywords, Analytics deployment/verification, Ads linking/import, and launch review. The campaign has not been published.
+
+## Latest validation and activation status
+
+The live gtag script loaded with HTTP 200 and Google accepted page-view requests with HTTP 204 for the correct stream. Two page views were observed per load, including an enhanced-measurement event. Browser-history collection was then explicitly disabled in the stream editor; duplicate requests still appeared on the immediate recheck. Do not assume the setting has propagated or enable spending until a subsequent check confirms one page view per navigation and successful lead collection. No fabricated live lead was submitted during this check.
+
+Campaign remains **Paused**, USD 1.50/day shared, two saved ad groups, two ads, twelve exact/phrase keyword entries and twelve campaign negatives. Both the six phrases and the paused status were verified in Ads.
+
+Rental tracking build, TypeScript, changed-file lint and analytics helper tests passed. Updated the remaining shared header, rental contact/FAQ links and structured-data phone numbers to +234 817 979 3275; TypeScript and changed-file lint passed.

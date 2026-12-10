@@ -253,7 +253,7 @@ export default function FaqPage() {
             </p>
             <div className="mt-5 grid gap-3">
               <a
-                href="https://wa.me/2348062218546"
+                href="https://wa.me/2348179793275"
                 target="_blank"
                 rel="noreferrer"
                 className={cn(buttonVariants(), "w-full")}

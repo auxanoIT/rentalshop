@@ -21,17 +21,18 @@ export function SalesAnalytics() {
       // eslint-disable-next-line prefer-rest-params
       window.gtag = function () { window.dataLayer!.push(arguments); };
       window.gtag("js", new Date());
-      window.gtag("set", "send_page_view", false);
       window.gtag("config", GA_MEASUREMENT_ID, {
-        send_page_view: false,
+        send_page_view: true,
         page_location: pageLocation,
         page_referrer: document.referrer ? new URL(document.referrer).origin : "",
         allow_google_signals: false,
         allow_ad_personalization_signals: false
       });
+      // The config command owns the initial view. Explicit events below are
+      // only for later client-side navigation, with history measurement off.
+      lastPage.current = pathname;
     }
-    // Queue the configuration before loading gtag.js. Loading it first can let
-    // the remote tag send an automatic view before our opt-out is processed.
+    // Queue configuration before loading the external Google tag.
     if (!document.getElementById("itshop-ga-loader")) {
       const script = document.createElement("script");
       script.id = "itshop-ga-loader";
